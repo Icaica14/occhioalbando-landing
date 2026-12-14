@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Occhio al Bando · L'ufficio bandi che impara il mestiere</title>
+<meta name="description" content="Occhio al Bando legge i bandi, li abbina agli enti che segui e prepara la pratica. Il progettista decide e firma. Prova gratuita di 14 giorni.">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4F0; --paper:#FFFFFF; --ink:#111111; --ink-2:#3A3A3A; --muted:#77736C; --faint:#C9C4BB; --line:#E4DFD6;
+  --o-900:#8A3F00; --o-700:#B65400; --o-600:#D96A00; --o-500:#F07F0A; --o-400:#F79A3B; --o-300:#FDBA74; --o-200:#FED7AA; --o-100:#FFEDD9; --o-50:#FFF6EC;
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 var(--pad)}
+section{position:relative;scroll-margin-top:72px}
+.label{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--o-700);text-transform:uppercase;margin-bottom:14px}
+.h2{font-size:34px;line-height:1.08;font-weight:300;letter-spacing:-.045em}
+.h2 strong{font-weight:600}
+.h2 em{font-style:normal;color:var(--o-600);font-weight:600}
+.lead{font-size:18px;color:var(--ink-2);margin-top:16px;max-width:34em}
+.muted{color:var(--muted)}
+.sec{padding:96px 0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:70;height:64px;display:flex;align-items:center;transition:background .3s,box-shadow .3s;padding-top:env(safe-area-inset-top)}
+.hdr.solid{background:rgba(246,244,240,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{width:100%;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;height:30px;margin-right:auto}
+.brand img{height:28px;width:auto}
+.pill-cta{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:var(--o-500);color:#fff;font-size:14.5px;font-weight:500;text-decoration:none;box-shadow:0 6px 18px -8px rgba(240,127,10,.8);transition:transform .2s,background .2s}
+.pill-cta:active{transform:scale(.96)}
+.pill-cta .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.burger{width:40px;height:40px;display:grid;place-items:center;position:relative;z-index:61}
+.burger i{position:absolute;width:24px;height:1.5px;background:var(--ink);transition:transform .35s var(--ease)}
+.burger i:first-child{transform:translateY(-4px)}.burger i:last-child{transform:translateY(4px)}
+.menu-open .burger i:first-child{transform:rotate(45deg)}.menu-open .burger i:last-child{transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:110px var(--pad) 40px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.menu-open .menu{opacity:1;pointer-events:auto}
+.menu a{font-size:44px;font-weight:300;letter-spacing:-.05em;line-height:1.25;text-decoration:none;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.menu-open .menu a{opacity:1;transform:none}
+.menu a:nth-child(2){transition-delay:.04s}.menu a:nth-child(3){transition-delay:.08s}.menu a:nth-child(4){transition-delay:.12s}.menu a:nth-child(5){transition-delay:.16s}.menu a:nth-child(6){transition-delay:.2s}
+.menu .menu-foot{margin-top:auto;font-size:15px;color:var(--muted)}
+.menu .menu-foot a{font-size:inherit;letter-spacing:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.menu-open .hdr{background:transparent;box-shadow:none;backdrop-filter:none}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:92px 0 40px;overflow:hidden}
+.hero .glow{position:absolute;width:520px;height:520px;right:-240px;top:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(247,154,59,.38),rgba(253,186,116,.16) 55%,transparent);filter:blur(6px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.hero .glow.b{left:-260px;right:auto;top:auto;bottom:-120px;width:440px;height:440px;background:radial-gradient(closest-side,rgba(254,215,170,.55),transparent);animation-duration:18s}
+@keyframes drift{to{transform:translate(-40px,40px) scale(1.08)}}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--o-900);background:var(--o-100);border:1px solid var(--o-200);padding:6px 12px 6px 10px;border-radius:999px}
+.status b{width:7px;height:7px;border-radius:50%;background:var(--o-500);box-shadow:0 0 0 3px rgba(240,127,10,.18)}
+.hero-logo{width:min(62%,300px);margin:26px 0 22px}
+.hero h1{font-size:40px;line-height:1.02;font-weight:300;letter-spacing:-.055em}
+.hero h1 strong{font-weight:600}
+.hero h1 .word{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);transition:all .9s var(--ease)}
+.hero.go h1 .word{opacity:1;transform:none;filter:none}
+.hero p{font-size:18px;color:var(--ink-2);margin-top:20px;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-orange{background:var(--o-500);color:#fff;box-shadow:0 10px 28px -12px rgba(240,127,10,.9)}
+.btn-ghost{border:1px solid var(--faint);background:rgba(255,255,255,.5)}
+.btn svg{width:16px;height:16px}
+.scroll-hint{margin-top:56px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.scroll-hint span{width:1px;height:34px;background:linear-gradient(var(--o-500),transparent);animation:hint 1.8s infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- visione ---------- */
+.vision{padding:120px 0 110px}
+.vision .ink{font-size:29px;line-height:1.24;font-weight:400;letter-spacing:-.035em}
+.vision .ink + .ink{margin-top:28px;font-size:23px;line-height:1.32}
+.vision .w{color:var(--faint);transition:color .25s linear}
+.vision .w.on{color:var(--ink)}
+.vision .w.hl.on{color:var(--o-600)}
+
+/* ---------- numeri ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+.stat{background:var(--paper);border-radius:var(--r-md);padding:20px 18px 18px;border:1px solid var(--line);display:flex;flex-direction:column;min-height:168px}
+.stat.wide{grid-column:span 2;min-height:0}
+.stat .n{font-size:44px;font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--ink)}
+.stat .n small{font-size:22px;letter-spacing:-.03em}
+.stat.o{background:linear-gradient(160deg,var(--o-500),var(--o-700));border:0;color:#fff}
+.stat.o .n,.stat.o p{color:#fff}
+.stat p{font-size:14.5px;line-height:1.35;color:var(--ink-2);margin-top:auto;padding-top:14px}
+.stat .src{font-size:12px;color:var(--muted);margin-top:6px}
+.stat.o .src{color:rgba(255,255,255,.75)}
+
+/* ---------- come funziona: nodi ---------- */
+.flow{position:relative;margin-top:44px;padding-left:46px}
+.flow .rail{position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.flow .rail i{position:absolute;inset:0;background:linear-gradient(var(--o-400),var(--o-600));transform-origin:top;transform:scaleY(var(--p,0))}
+.step{position:relative;padding:0 0 30px}
+.step:last-child{padding-bottom:0}
+.step .node{position:absolute;left:-46px;top:0;width:36px;height:36px;border-radius:50%;background:var(--bg);border:1.5px solid var(--faint);display:grid;place-items:center;transition:all .5s var(--ease)}
+.step .node svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.step.on .node{background:var(--o-500);border-color:var(--o-500);box-shadow:0 0 0 6px rgba(240,127,10,.14)}
+.step.on .node svg{stroke:#fff}
+.step .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 18px 16px;transition:box-shadow .5s,border-color .5s,transform .5s var(--ease)}
+.step.on .card{border-color:var(--o-200);box-shadow:0 18px 40px -26px rgba(182,84,0,.45)}
+.step h3{font-size:20px;font-weight:600;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px}
+.step h3 small{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.step p{font-size:15.5px;color:var(--ink-2);margin-top:6px;line-height:1.45}
+.chip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:500;padding:5px 10px;border-radius:999px;background:var(--o-50);color:var(--o-900);border:1px solid var(--o-100)}
+.step.loop .card{background:var(--ink);color:#fff;border-color:var(--ink)}
+.step.loop p{color:#d8d4cc}
+.step.loop h3 small{color:#a39e95}
+
+/* ---------- triangolo ---------- */
+.tri-box{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 6px 10px;position:relative;overflow:hidden}
+.tri-box svg{width:100%;height:auto;display:block}
+.tri .edge{fill:none;stroke:#B9B3A9;stroke-width:1.4}
+.tri .edge.hot{stroke:var(--o-500);stroke-width:2.6}
+.tri .flowdash{fill:none;stroke:var(--o-300);stroke-width:2.6;stroke-dasharray:3 10;stroke-linecap:round;animation:dash 1.2s linear infinite;opacity:.9}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.tri .lbl{font-size:10.5px;fill:var(--muted);font-weight:500;letter-spacing:.01em}
+.tri .lbl.hot{fill:var(--o-700);font-weight:600;font-size:11.5px}
+.tri .pole circle{fill:var(--bg);stroke:var(--faint);stroke-width:1.2;transition:all .4s}
+.tri .pole.center circle{fill:var(--ink);stroke:var(--ink)}
+.tri .pole text{font-size:11.5px;font-weight:600;text-anchor:middle;fill:var(--ink);letter-spacing:-.01em}
+.tri .pole text.s{font-size:9.5px;font-weight:400;fill:var(--muted)}
+.tri .pole.center text{fill:#fff}
+.tri .pole{cursor:pointer}
+.tri g.e{transition:opacity .4s}
+.tri.focus g.e{opacity:.15}
+.tri.focus g.e.lit{opacity:1}
+.tri .pole.sel circle{stroke:var(--o-500);stroke-width:2.4}
+.tri-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:6px 14px 4px}
+.tri-legend span{display:inline-flex;align-items:center;gap:6px}
+.tri-legend i{width:18px;height:2.6px;border-radius:2px;background:var(--o-500)}
+.tri-legend i.g{background:#B9B3A9;height:1.4px}
+.tri-note{font-size:14.5px;color:var(--ink-2);margin-top:18px}
+.hint-tap{font-size:12.5px;color:var(--muted);text-align:center;padding:2px 0 6px}
+
+/* ---------- per chi: 4 riquadri ---------- */
+.aud-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:30px;background:#ECE8E0;border-radius:22px;padding:5px}
+.aud-tab{min-height:50px;border-radius:17px;font-size:14px;font-weight:500;color:var(--muted);padding:6px 10px;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .35s var(--ease)}
+.aud-tab .num{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.aud-tab.on{background:var(--paper);color:var(--ink);box-shadow:0 4px 14px -6px rgba(0,0,0,.18)}
+.aud-tab.on .num{color:var(--o-600)}
+.aud-tab .soon{font-size:10px;font-weight:600;color:var(--o-700);background:var(--o-100);border-radius:6px;padding:1px 5px}
+.aud-card{margin-top:12px;background:var(--paper);border-radius:var(--r-lg);padding:24px 20px 20px;border:1px solid var(--line);min-height:388px;position:relative}
+.aud-panel{display:none}
+.aud-panel.on{display:block;animation:fadeup .6s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.aud-kicker{font-size:12.5px;font-weight:600;color:var(--o-700);letter-spacing:.02em;text-transform:uppercase}
+.aud-kicker.later{color:var(--muted)}
+.aud-lead{font-size:23px;line-height:1.2;font-weight:300;letter-spacing:-.035em;margin-top:8px}
+.aud-lead strong{font-weight:600}
+.aud-steps{list-style:none;margin-top:20px;display:grid;gap:8px}
+.aud-step{position:relative;display:flex;align-items:center;gap:12px;padding:12px 12px 14px;border-radius:16px;background:#F6F4F0;color:var(--muted);font-size:15px;line-height:1.3;overflow:hidden;transition:background .4s,color .4s}
+.aud-step .d{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:13px;color:var(--muted);transition:all .4s}
+.aud-step .bar{position:absolute;left:54px;right:14px;bottom:7px;height:2px;border-radius:2px;background:rgba(0,0,0,.06);overflow:hidden;opacity:0}
+.aud-step .bar i{position:absolute;inset:0;background:var(--o-500);transform:scaleX(0);transform-origin:left}
+.aud-step.on{background:var(--o-50);color:var(--ink)}
+.aud-step.on .d{background:var(--o-500);color:#fff}
+.aud-step.on .bar{opacity:1}
+.aud-step.on .bar i{animation:fill var(--step-ms,3200ms) linear forwards}
+.aud-step.done{color:var(--ink-2)}
+.aud-step.done .d{background:var(--ink);color:#fff}
+@keyframes fill{to{transform:scaleX(1)}}
+.aud-foot{font-size:13px;color:var(--muted);margin-top:16px}
+
+/* ---------- prova ---------- */
+.trial{padding:0 0 96px}
+.trial-card{position:relative;border-radius:32px;padding:34px 22px 26px;background:radial-gradient(120% 80% at 100% 0%,var(--o-400) 0%,var(--o-500) 35%,var(--o-700) 100%);color:#fff;overflow:hidden}
+.trial-card::after{content:"";position:absolute;inset:auto -80px -120px auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,237,217,.45),transparent)}
+.trial-card .label{color:var(--o-100)}
+.trial-card .big{font-size:76px;font-weight:300;letter-spacing:-.06em;line-height:.9}
+.trial-card .big small{font-size:24px;letter-spacing:-.03em;margin-left:6px}
+.trial-card h2{font-size:30px;line-height:1.1;font-weight:300;letter-spacing:-.045em;margin-top:18px}
+.trial-card h2 strong{font-weight:600}
+.trial-card p{color:#FFF3E6;margin-top:12px;font-size:16px;position:relative;z-index:1}
+.trial-list{list-style:none;margin:20px 0 26px;display:grid;gap:10px;position:relative;z-index:1}
+.trial-list li{display:flex;gap:10px;font-size:15.5px;line-height:1.4}
+.trial-list svg{flex:none;width:20px;height:20px;margin-top:1px}
+.trial-card .btn{background:#fff;color:var(--o-900);position:relative;z-index:1;width:100%}
+.trial-card .fine{font-size:12.5px;color:#FFE3C6;margin-top:12px;position:relative;z-index:1}
+
+/* ---------- tecnologia ---------- */
+.onto{margin-top:34px;background:#121110;border-radius:var(--r-lg);padding:16px 8px 8px;color:#fff;position:relative;overflow:hidden}
+.onto::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:14px 14px;pointer-events:none}
+.onto-head{display:flex;justify-content:space-between;align-items:center;padding:0 10px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8d877d;position:relative}
+.onto-head b{color:var(--o-300);font-weight:500}
+.onto svg{width:100%;height:auto;display:block;position:relative}
+.onto .ln{stroke:#3a3632;stroke-width:1.2;fill:none;transition:stroke .3s,stroke-width .3s}
+.onto .ln.lit{stroke:var(--o-400);stroke-width:1.8}
+.onto .pulse{fill:var(--o-300)}
+.onto .nd rect{fill:#1d1b19;stroke:#3a3632;stroke-width:1;transition:all .3s}
+.onto .nd text{font-size:10.5px;fill:#e9e5de;text-anchor:middle;font-weight:500}
+.onto .nd text.t{font-size:7.5px;fill:#8d877d;letter-spacing:.08em;font-weight:500}
+.onto .nd.mod rect{fill:#2a1a0b;stroke:var(--o-600)}
+.onto .nd.mod text.t{fill:var(--o-300)}
+.onto .nd.per rect{fill:#e9e5de;stroke:#e9e5de}
+.onto .nd.per text{fill:#111}
+.onto .nd.per text.t{fill:#6b665e}
+.onto .nd{cursor:pointer}
+.onto .nd.sel rect{stroke:var(--o-300);stroke-width:2}
+.onto .nd.dim{opacity:.35}
+.onto-info{position:relative;margin:4px 6px 6px;background:#1d1b19;border:1px solid #2f2b27;border-radius:16px;padding:14px 14px 13px;min-height:104px}
+.onto-info .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--o-300)}
+.onto-info h4{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.onto-info p{font-size:14.5px;color:#cfcac2;margin-top:4px;line-height:1.42}
+.onto-legend{display:flex;flex-wrap:wrap;gap:12px;padding:6px 12px 8px;font-size:11.5px;color:#8d877d;position:relative}
+.onto-legend span{display:inline-flex;align-items:center;gap:6px}
+.onto-legend i{width:10px;height:10px;border-radius:3px;background:#1d1b19;border:1px solid #5a544c}
+.onto-legend i.m{background:#2a1a0b;border-color:var(--o-600)}
+.onto-legend i.p{background:#e9e5de;border-color:#e9e5de}
+
+.berg{margin-top:56px}
+.berg h3{font-size:24px;font-weight:300;letter-spacing:-.04em;line-height:1.15}
+.berg h3 strong{font-weight:600}
+.berg-stack{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.layer{width:var(--w);border-radius:14px;padding:13px 14px;text-align:center;font-size:15px;font-weight:500;letter-spacing:-.01em;opacity:0;transform:translateY(18px) scaleX(.94);transition:all .8s var(--ease);transition-delay:var(--d)}
+.berg.in .layer{opacity:1;transform:none}
+.layer small{display:block;font-size:12px;font-weight:400;margin-top:2px;opacity:.75}
+.layer.l0{background:var(--ink);color:#fff;border-radius:18px 18px 14px 14px}
+.layer.l1{background:var(--o-600);color:#fff}
+.layer.l2{background:var(--o-400);color:#fff}
+.layer.l3{background:var(--o-200);color:var(--o-900)}
+.layer.l4{background:transparent;color:var(--muted);border:1.5px dashed var(--faint)}
+.water{width:100%;height:0;border-top:1.5px dashed var(--o-400);margin:6px 0;position:relative}
+.water::after{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(253,186,116,.14),transparent);pointer-events:none}
+.markets{margin-top:30px;display:grid;gap:8px}
+.mk{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;font-weight:500}
+.mk b{font-size:13px;color:var(--o-600);font-weight:600;width:20px}
+.mk span{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}
+.data-note{margin-top:28px;display:flex;gap:12px;padding:16px;border-radius:18px;background:var(--o-50);border:1px solid var(--o-100);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.data-note svg{flex:none;width:22px;height:22px;stroke:var(--o-700);fill:none;stroke-width:1.7}
+
+/* ---------- roadmap ---------- */
+.road{margin-top:36px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 10px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);scrollbar-width:none}
+.road::-webkit-scrollbar{display:none}
+.rm{flex:none;width:76%;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;min-height:200px}
+.rm .when{font-size:13px;font-weight:600;color:var(--o-700)}
+.rm h4{font-size:21px;font-weight:600;letter-spacing:-.03em;margin-top:6px;line-height:1.15}
+.rm p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.rm .tag{margin-top:auto;padding-top:14px;font-size:12px;color:var(--muted)}
+.rm.now{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rm.now p{color:#d8d4cc}.rm.now .when{color:var(--o-300)}.rm.now .tag{color:#a39e95}
+.road-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.road-dots i{width:6px;height:6px;border-radius:3px;background:var(--faint);transition:all .3s}
+.road-dots i.on{width:18px;background:var(--o-500)}
+
+/* ---------- FAQ (come move38lab.com) ---------- */
+.faq .h2 strong{color:#8A8378}
+.faq-list{margin-top:34px;border-top:1px solid var(--line)}
+.fg{border-bottom:1px solid var(--line)}
+.fg-head{width:100%;text-align:left;display:flex;align-items:center;gap:16px;padding:22px 0}
+.fg-head .tx{flex:1}
+.fg-head h3{font-size:22px;font-weight:300;letter-spacing:-.035em;line-height:1.15}
+.fg-head p{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+.pm{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--faint);display:grid;place-items:center;transition:all .35s var(--ease);background:transparent}
+.pm svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;transition:transform .35s var(--ease)}
+.fg.open > .fg-head .pm{background:var(--ink);border-color:var(--ink);color:#fff}
+.fg.open > .fg-head .pm svg{transform:rotate(45deg)}
+.fg-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.fg.open > .fg-body{grid-template-rows:1fr}
+.fg-body > div{overflow:hidden}
+.fq{margin-left:20px;border-top:1px solid var(--line)}
+.fq-head{width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:17px 0}
+.fq-head > span:first-child{flex:1;font-size:16.5px;line-height:1.3}
+.fq-head .pm{width:36px;height:36px}
+.fq.open .fq-head .pm{background:var(--ink);border-color:var(--ink);color:#fff}
+.fq.open .fq-head .pm svg{transform:rotate(45deg)}
+.fq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.fq.open .fq-body{grid-template-rows:1fr}
+.fq-body > div{overflow:hidden}
+.fq-body p{font-size:15px;color:var(--ink-2);padding:0 48px 18px 0;line-height:1.5}
+.fg-body .pad{height:10px}
+
+/* ---------- chiusura ---------- */
+.closing{padding:96px 0 40px;text-align:center}
+.closing .logos{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto}
+.closing .logos img.oab{height:52px;width:auto}
+.closing .logos .x{font-size:18px;color:var(--faint);font-weight:300}
+.closing .logos img.m38{height:48px;width:auto}
+.closing h2{font-size:30px;font-weight:300;letter-spacing:-.045em;line-height:1.12;margin-top:34px}
+.closing h2 strong{font-weight:600}
+.closing p{color:var(--ink-2);margin:12px auto 0;max-width:26em;font-size:16px}
+.closing .btns{justify-content:center}
+.foot{padding:30px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line);margin-top:70px}
+.foot a{color:var(--ink)}
+
+/* ---------- modulo ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(17,17,17,.42);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--bg);border-radius:28px 28px 0 0;padding:10px var(--pad) calc(24px + env(safe-area-inset-bottom));max-height:92svh;overflow-y:auto;transform:translateY(105%);transition:transform .5s var(--ease)}
+.sheet-open .sheet-bg{opacity:1;pointer-events:auto}
+.sheet-open .sheet{transform:none}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--faint);margin:0 auto 18px}
+.sheet h3{font-size:26px;font-weight:300;letter-spacing:-.04em;line-height:1.1}
+.sheet h3 strong{font-weight:600}
+.sheet .sub{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.fld{display:block;margin-top:14px}
+.fld span{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--o-400);box-shadow:0 0 0 4px rgba(240,127,10,.14)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);margin-top:16px;line-height:1.4}
+.chk input{margin-top:2px;width:18px;height:18px;accent-color:var(--o-500);flex:none}
+.sheet .btn{width:100%;margin-top:18px}
+.sheet .close{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#ECE8E0;display:grid;place-items:center}
+.sheet .close svg{width:16px;height:16px;stroke:var(--ink);stroke-width:1.8}
+.done-box{display:none;text-align:center;padding:30px 0 10px}
+.done-box .tick{width:64px;height:64px;border-radius:50%;background:var(--o-500);display:grid;place-items:center;margin:0 auto 18px}
+.done-box .tick svg{width:28px;height:28px;stroke:#fff;stroke-width:2.4;fill:none}
+.sent .form-box{display:none}.sent .done-box{display:block}
+
+@media (min-width:760px){
+  .hero h1{font-size:64px}.h2{font-size:46px}.vision .ink{font-size:38px}.vision .ink+.ink{font-size:28px}
+  .sheet{left:50%;right:auto;width:520px;transform:translate(-50%,105%);border-radius:28px;bottom:24px}
+  .sheet-open .sheet{transform:translate(-50%,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.hero h1 .word{opacity:1;transform:none;filter:none}.layer{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Occhio al Bando, torna all'inizio"><img src="assets/occhio-logo.png" alt="Occhio al Bando"></a>
+    <a href="#prova" class="pill-cta"><span class="dot"></span>Prova gratis</a>
+    <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#visione">Visione</a>
+  <a href="#come-funziona">Come funziona</a>
+  <a href="#per-chi">Per chi</a>
+  <a href="#tecnologia">Tecnologia</a>
+  <a href="#faq">Domande</a>
+  <a href="#contatti">Contatti</a>
+  <div class="menu-foot">Realizzato con <a href="https://move38lab.com" target="_blank" rel="noopener">Move38 Lab</a></div>
+</nav>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="glow"></div><div class="glow b"></div>
+  <div class="wrap">
+    <span class="status rv"><b></b>Online da ottobre 2026</span>
+    <img class="hero-logo rv" style="--d:80ms" src="assets/occhio-logo.png" alt="Occhio al Bando">
+    <h1 id="h1"><span class="word">L'ufficio</span> <span class="word">bandi</span> <span class="word">che</span> <strong><span class="word">impara</span> <span class="word">il</span> <span class="word">mestiere.</span></strong></h1>
+    <p class="rv" style="--d:500ms">Legge ogni bando appena esce, lo confronta con gli enti che segui e prepara la pratica. Il progettista decide e firma. A ogni correzione, diventa più preciso.</p>
+    <div class="btns rv" style="--d:650ms">
+      <a href="#prova" class="btn btn-orange">Prova 14 giorni gratis</a>
+      <a href="#come-funziona" class="btn btn-ghost">Come funziona</a>
+    </div>
+    <div class="scroll-hint rv" style="--d:800ms"><span></span>Scorri</div>
+  </div>
+</section>
+
+<!-- ============ VISIONE ============ -->
+<section class="vision" id="visione">
+  <div class="wrap">
+    <div class="label rv">La visione</div>
+    <p class="ink" data-ink>Una finanza agevolata che <mark>apre l'accesso ai fondi</mark> anche agli enti più piccoli del terzo settore. Progetti di qualità più alta e più personalizzati, perché <mark>l'ente e il progettista lavorano più vicini.</mark></p>
+    <p class="ink" data-ink>E oltre i bandi: rendere più efficienti molti altri lavori d'ufficio, perché chi conosce il mestiere dedichi il suo tempo a <mark>ciò che solo una persona può fare.</mark></p>
+  </div>
+</section>
+
+<!-- ============ IL PROBLEMA ============ -->
+<section class="sec" id="problema" style="padding-top:20px">
+  <div class="wrap">
+    <div class="label rv">Il problema</div>
+    <h2 class="h2 rv" style="--d:60ms">I fondi ci sono. <strong>Manca il tempo per prepararne le domande.</strong></h2>
+    <div class="stats">
+      <div class="stat o rv" style="--d:0ms"><div class="n" data-count="85.2" data-dec="1" data-suffix="%">0%</div><p>delle istituzioni non profit italiane non ha dipendenti</p></div>
+      <div class="stat rv" style="--d:90ms"><div class="n"><span data-count="6">0</span><small> su 8</small></div><p>enti rinunciano a partecipare a un bando</p><div class="src">Questionario a 8 enti</div></div>
+      <div class="stat rv" style="--d:0ms"><div class="n" data-count="49">0</div><p>Centri di servizio per il volontariato in Italia</p></div>
+      <div class="stat rv" style="--d:90ms"><div class="n"><small>circa </small><span data-count="3000" data-sep="1">0</span></div><p>enti seguiti, in media, da ogni CSV</p></div>
+      <div class="stat wide rv"><div class="n"><small>circa </small><span data-count="39000" data-sep="1">0</span><small> €</small></div><p>di lavoro risparmiato ogni anno da un CSV che usa Occhio al Bando</p><div class="src">Stima del nostro piano, da verificare con i primi clienti</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COME FUNZIONA ============ -->
+<section class="sec" id="come-funziona" style="padding-top:40px">
+  <div class="wrap">
+    <div class="label rv">Come funziona</div>
+    <h2 class="h2 rv" style="--d:60ms">Dal bando alla pratica. <strong>La firma resta tua.</strong></h2>
+    <div class="flow" id="flow">
+      <div class="rail"><i></i></div>
+      <div class="step"><div class="node"><svg viewBox="0 0 24 24"><path d="M4 5h11l5 5v9H4z"/><path d="M15 5v5h5M8 13h8M8 16h5"/></svg></div>
+        <div class="card"><h3>Legge <small>01</small></h3><p>Ogni bando, appena esce. Estrae requisiti, scadenze e spese ammissibili, e per ogni dato indica la pagina da cui viene.</p><span class="chip">circa 1 minuto, meno di 4 centesimi a bando</span></div></div>
+      <div class="step"><div class="node"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5l5 5M17 7h-4M7 17v-4"/></svg></div>
+        <div class="card"><h3>Abbina <small>02</small></h3><p>Confronta il bando con il profilo di ogni ente che segui e spiega perché è adatto o no. Se manca una prova, lo dice.</p></div></div>
+      <div class="step"><div class="node"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M9 11l2 2 4-4M9 17h6"/></svg></div>
+        <div class="card"><h3>Prepara <small>03</small></h3><p>Mette in fila la pratica: documenti, checklist, scadenze. Ogni ente ha il suo profilo e un canale diretto con il progettista.</p></div></div>
+      <div class="step"><div class="node"><svg viewBox="0 0 24 24"><path d="M4 19c3-1 4-6 7-6s2 4 5 4 4-3 4-3"/><path d="M14 4l6 6-8 8H6v-6z" transform="scale(.6) translate(10 0)"/></svg></div>
+        <div class="card"><h3>Il progettista decide e firma <small>04</small></h3><p>Controlla, corregge, approva. Nessuna domanda parte senza una persona.</p></div></div>
+      <div class="step loop"><div class="node"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
+        <div class="card"><h3>Impara <small>sempre</small></h3><p>Le correzioni del progettista, gli esiti delle domande e i segnali d'uso diventano memoria. Così, pratica dopo pratica, lavora in modo più autonomo e propone prima di essere chiamato.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRIANGOLO ============ -->
+<section class="sec" id="sistema" style="padding-top:40px">
+  <div class="wrap">
+    <div class="label rv">Il sistema</div>
+    <h2 class="h2 rv" style="--d:60ms">Tre poli, <strong>un sistema che si alimenta da solo.</strong></h2>
+    <div class="tri-box rv" style="--d:120ms">
+      <svg class="tri" id="tri" viewBox="0 0 340 320" role="img" aria-label="Schema dei tre poli: Occhio al Bando, chi accompagna gli enti, gli enti, con gli scambi tra loro">
+        <defs>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#B9B3A9"/></marker>
+          <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#F07F0A"/></marker>
+        </defs>
+        <!-- lato sinistro: accompagna <-> OaB -->
+        <g class="e" data-p="O A"><path id="pL1" class="edge" d="M83 223 Q88 146 149 101" marker-start="url(#ag)"/><text class="lbl" dy="-5"><textPath href="#pL1" startOffset="50%" text-anchor="middle">più produttività</textPath></text></g>
+        <g class="e" data-p="O A"><path id="pL2" class="edge hot" d="M83 223 Q144 178 149 101" marker-end="url(#ao)"/><path class="flowdash" d="M83 223 Q144 178 149 101"/><text class="lbl hot" dy="14"><textPath href="#pL2" startOffset="50%" text-anchor="middle">parte del compenso</textPath></text></g>
+        <!-- lato destro: OaB <-> enti -->
+        <g class="e" data-p="O E"><path id="pR1" class="edge" d="M191 101 Q252 146 257 223" marker-end="url(#ag)"/><text class="lbl" dy="-5"><textPath href="#pR1" startOffset="50%" text-anchor="middle">servizi AI</textPath></text></g>
+        <g class="e" data-p="O E"><path id="pR2" class="edge hot" d="M191 101 Q196 178 257 223" marker-start="url(#ao)"/><path class="flowdash" d="M257 223 Q196 178 191 101"/><text class="lbl hot" dy="14"><textPath href="#pR2" startOffset="50%" text-anchor="middle">dati</textPath></text></g>
+        <!-- base: accompagna <-> enti -->
+        <g class="e" data-p="A E"><path id="pB1" class="edge" d="M108 254 Q170 230 232 254" marker-end="url(#ag)"/><text class="lbl" dy="-5"><textPath href="#pB1" startOffset="50%" text-anchor="middle">progetti e fondi</textPath></text></g>
+        <g class="e" data-p="A E"><path id="pB2" class="edge" d="M108 272 Q170 300 232 272" marker-start="url(#ag)"/><text class="lbl" dy="14"><textPath href="#pB2" startOffset="50%" text-anchor="middle">compenso</textPath></text></g>
+        <!-- poli -->
+        <g class="pole center" data-k="O"><circle cx="170" cy="62" r="44"/><text x="170" y="59">Occhio</text><text x="170" y="73">al Bando</text></g>
+        <g class="pole" data-k="A"><circle cx="62" cy="262" r="44"/><text x="62" y="255">Chi</text><text x="62" y="268">accompagna</text><text class="s" x="62" y="281">CSV, progettisti</text></g>
+        <g class="pole" data-k="E"><circle cx="278" cy="262" r="44"/><text x="278" y="258">Enti</text><text class="s" x="278" y="272">del terzo settore</text></g>
+      </svg>
+      <div class="hint-tap">Tocca un polo per vedere i suoi scambi</div>
+      <div class="tri-legend"><span><i></i>Cosa arriva a Occhio al Bando</span><span><i class="g"></i>Gli altri scambi</span></div>
+    </div>
+    <p class="tri-note rv">Chi accompagna gli enti lavora di più e meglio. Gli enti ricevono progetti e servizi. Occhio al Bando riceve una parte del compenso e i dati di esito, che lo rendono più preciso per tutti.</p>
+  </div>
+</section>
+
+<!-- ============ PER CHI (4 riquadri) ============ -->
+<section class="sec" id="per-chi" style="padding-top:40px">
+  <div class="wrap">
+    <div class="label rv">Per chi</div>
+    <h2 class="h2 rv" style="--d:60ms">Oggi il terzo settore. <strong>Domani ogni ufficio.</strong></h2>
+    <div class="aud-tabs rv" style="--d:120ms" role="tablist" aria-label="Per chi">
+      <button class="aud-tab on" role="tab" aria-selected="true" data-i="0"><span class="num">01</span>Terzo settore</button>
+      <button class="aud-tab" role="tab" aria-selected="false" data-i="1"><span class="num">02</span>Finanza agevolata</button>
+      <button class="aud-tab" role="tab" aria-selected="false" data-i="2"><span class="num">03</span>Uffici commerciali</button>
+      <button class="aud-tab" role="tab" aria-selected="false" data-i="3"><span class="num">04</span>Professioni d'ufficio</button>
+    </div>
+    <div class="aud-card rv" style="--d:180ms" id="aud">
+      <div class="aud-panel on" role="tabpanel">
+        <div class="aud-kicker">Disponibile oggi</div>
+        <p class="aud-lead"><strong>CSV, consorzi e progettisti</strong> che seguono molti enti insieme.</p>
+        <ol class="aud-steps"><li class="aud-step"><span class="d">1</span>Un ufficio bandi completo per ogni ente seguito<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">2</span>Più domande preparate con le stesse persone<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">3</span>Gli enti piccoli ricevono il servizio senza costi<span class="bar"><i></i></span></li></ol>
+      </div>
+      <div class="aud-panel" role="tabpanel">
+        <div class="aud-kicker later">In prospettiva</div>
+        <p class="aud-lead">Consulenti e imprese che cercano <strong>come finanziare un progetto.</strong></p>
+        <ol class="aud-steps"><li class="aud-step"><span class="d">1</span>Bandi e agevolazioni per le imprese<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">2</span>Ricerca di capitali per i progetti<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">3</span>Stesso motore, stessa ontologia di dominio<span class="bar"><i></i></span></li></ol>
+      </div>
+      <div class="aud-panel" role="tabpanel">
+        <div class="aud-kicker later">In prospettiva</div>
+        <p class="aud-lead">Uffici commerciali che cercano <strong>i clienti giusti, al momento giusto.</strong></p>
+        <ol class="aud-steps"><li class="aud-step"><span class="d">1</span>Segnali letti ogni giorno, non a campione<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">2</span>Abbinamento tra offerta e potenziali clienti<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">3</span>Contatti preparati, decisi da una persona<span class="bar"><i></i></span></li></ol>
+      </div>
+      <div class="aud-panel" role="tabpanel">
+        <div class="aud-kicker later">In prospettiva</div>
+        <p class="aud-lead">Ogni lavoro d'ufficio <strong>che si può osservare, misurare e automatizzare.</strong></p>
+        <ol class="aud-steps"><li class="aud-step"><span class="d">1</span>Si osserva il lavoro com'è fatto oggi<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">2</span>Si misura dove si perde tempo<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">3</span>Si automatizza, con l'esperto che corregge<span class="bar"><i></i></span></li></ol>
+      </div>
+      <p class="aud-foot" id="aud-foot">Oggi lavoriamo con il terzo settore. Gli altri ambiti usano lo stesso metodo e sono la nostra direzione.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROVA GRATUITA ============ -->
+<section class="trial" id="prova">
+  <div class="wrap">
+    <div class="trial-card rv">
+      <div class="label">Prova gratuita</div>
+      <div class="big">14<small>giorni</small></div>
+      <h2>Provalo sul tuo lavoro, <strong>non su una demo.</strong></h2>
+      <p>Mettiamo a disposizione Occhio al Bando per una collaborazione gratuita di 14 giorni, sui tuoi enti e sui bandi che ti interessano.</p>
+      <ul class="trial-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Lo configuriamo insieme a te, sui tuoi enti</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Ti seguiamo per tutta la prova</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>I dati restano tuoi, e alla fine decidi tu se continuare</li>
+      </ul>
+      <button class="btn" data-open-sheet>Richiedi la prova gratuita</button>
+      <div class="fine">Ti ricontattiamo per fissare l'avvio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECNOLOGIA ============ -->
+<section class="sec" id="tecnologia" style="padding-top:20px">
+  <div class="wrap">
+    <div class="label rv">Tecnologia</div>
+    <h2 class="h2 rv" style="--d:60ms">Un'ontologia del mestiere. <strong>Ogni pezzo collegato agli altri.</strong></h2>
+    <p class="lead rv" style="--d:100ms">Bandi, enti, pratiche ed esiti non sono documenti sparsi: sono oggetti collegati, con le loro regole. È questo che permette al sistema di ragionare come chi fa il mestiere.</p>
+    <div class="onto rv" style="--d:140ms">
+      <div class="onto-head"><span>Ontologia di dominio</span><b id="onto-count">14 oggetti</b></div>
+      <svg id="onto" viewBox="0 0 340 380" role="img" aria-label="Ontologia: bandi, requisiti, enti, pratiche, progettisti ed esiti collegati tra loro"></svg>
+      <div class="onto-legend"><span><i></i>Dati</span><span><i class="m"></i>Moduli AI</span><span><i class="p"></i>Persone</span></div>
+      <div class="onto-info" id="onto-info"><div class="k">Tocca un oggetto</div><h4>Come si collega tutto</h4><p>Ogni nodo è un oggetto che il sistema conosce. Toccane uno per vedere cosa fa e con cosa è collegato.</p></div>
+    </div>
+
+    <div class="berg" id="berg">
+      <div class="label">I livelli</div>
+      <h3>Un'intelligenza <strong>incrementale, proprietaria, specifica.</strong></h3>
+      <div class="berg-stack">
+        <div class="layer l0" style="--w:54%;--d:0ms">Ufficio agentico autonomo<small>quello che vedi e usi</small></div>
+        <div class="water"></div>
+        <div class="layer l1" style="--w:72%;--d:120ms">Apprendimento continuo<small>correzioni, esiti, segnali d'uso</small></div>
+        <div class="layer l2" style="--w:84%;--d:240ms">Memoria proprietaria<small>quello che il sistema ha imparato</small></div>
+        <div class="layer l3" style="--w:94%;--d:360ms">Ontologia di dominio<small>bandi, enti, requisiti, pratiche</small></div>
+        <div class="layer l4" style="--w:100%;--d:480ms">LLM generalisti<small>modelli di base, sostituibili</small></div>
+      </div>
+    </div>
+
+    <div class="markets">
+      <div class="label rv" style="margin:26px 0 6px">Lo stesso motore, altri mercati</div>
+      <div class="mk rv"><b>01</b>Mondo profit<span>prospettiva</span></div>
+      <div class="mk rv" style="--d:60ms"><b>02</b>Ricerca di capitali<span>prospettiva</span></div>
+      <div class="mk rv" style="--d:120ms"><b>03</b>Outreach nuovi clienti<span>prospettiva</span></div>
+      <div class="mk rv" style="--d:180ms"><b>04</b>Dati aggregati e anonimi<span>prospettiva</span></div>
+    </div>
+
+    <div class="data-note rv"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>I dati sono del cliente.</strong> Il CSV o il consorzio è titolare del trattamento, Occhio al Bando ne è responsabile. Le parti comuni del sistema migliorano solo con il consenso scritto del cliente, e solo in forma anonima e aggregata.</div></div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="sec" id="roadmap" style="padding-top:30px">
+  <div class="wrap">
+    <div class="label rv">Dove andiamo</div>
+    <h2 class="h2 rv" style="--d:60ms">Dal Nord-Est <strong>alla rete nazionale.</strong></h2>
+    <div class="road" id="road">
+      <div class="rm now"><div class="when">Ottobre 2026</div><h4>Online</h4><p>Occhio al Bando legge e abbina bandi reali.</p><div class="tag">Fatto</div></div>
+      <div class="rm"><div class="when">Gennaio 2027</div><h4>Il primo pilota</h4><p>Con chi accompagna gli enti, sul lavoro di tutti i giorni.</p><div class="tag">Prossimo passo</div></div>
+      <div class="rm"><div class="when">2027 – 2030</div><h4>La rete dei CSV</h4><p>Da Treviso e Trieste verso i 49 Centri di servizio per il volontariato.</p><div class="tag">Piano</div></div>
+      <div class="rm"><div class="when">Oltre</div><h4>Altri mercati</h4><p>Lo stesso motore per il profit e per altri lavori d'ufficio.</p><div class="tag">Direzione</div></div>
+    </div>
+    <div class="road-dots" id="road-dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq" id="faq" style="padding-top:30px">
+  <div class="wrap">
+    <div class="label rv" style="color:var(--muted)">FAQ</div>
+    <h2 class="h2 rv" style="--d:60ms">Alcune <strong>domande frequenti</strong>.</h2>
+    <div class="faq-list" id="faq-list">
+      <div class="fg">
+        <button class="fg-head" aria-expanded="false"><span class="tx"><h3>Affidabilità e controllo</h3><p>Errori, responsabilità, chi decide davvero.</p></span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="fg-body"><div>
+          <div class="fq"><button class="fq-head"><span>E se l'AI sbaglia un requisito o una scadenza?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Ogni dato estratto riporta la pagina del bando da cui viene, così si controlla in pochi secondi. Quando un requisito non ha una prova, il sistema lo segnala invece di darlo per buono. E nessuna domanda parte senza la firma del progettista.</p></div></div></div>
+          <div class="fq"><button class="fq-head"><span>Sostituisce il progettista?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>No. Toglie il lavoro ripetitivo: leggere, confrontare, mettere in ordine i documenti. Il progettista decide, corregge e firma, e può seguire più enti con la stessa cura.</p></div></div></div>
+          <div class="fq"><button class="fq-head"><span>Chi è responsabile della domanda presentata?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Chi la firma: l'ente e il progettista che lo segue. Occhio al Bando prepara e controlla, ma la decisione finale è sempre di una persona.</p></div></div></div>
+          <div class="pad"></div>
+        </div></div>
+      </div>
+      <div class="fg">
+        <button class="fg-head" aria-expanded="false"><span class="tx"><h3>Risultati e aspettative</h3><p>Cosa aspettarsi, da subito e nel tempo.</p></span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="fg-body"><div>
+          <div class="fq"><button class="fq-head"><span>Garantisce che i nostri progetti vengano finanziati?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>No, e nessuno può garantirlo. Quello che cambia è il tempo: meno ore per leggere e preparare, più tempo per il contenuto del progetto e per partecipare a bandi a cui oggi si rinuncia.</p></div></div></div>
+          <div class="fq"><button class="fq-head"><span>Quanto tempo ci vuole per vedere un risultato?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Un bando si legge in circa un minuto. Per questo la prova dura 14 giorni: bastano per vedere il sistema al lavoro sui tuoi enti e sui bandi che ti interessano.</p></div></div></div>
+          <div class="fq"><button class="fq-head"><span>Come migliora nel tempo?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Impara dalle correzioni del progettista, dagli esiti delle domande e da come viene usato. Ogni pratica lo rende più preciso e più autonomo sul tuo modo di lavorare.</p></div></div></div>
+          <div class="pad"></div>
+        </div></div>
+      </div>
+      <div class="fg">
+        <button class="fg-head" aria-expanded="false"><span class="tx"><h3>Dati e collaborazione</h3><p>Di chi sono i dati, come si prova, cosa resta a te.</p></span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="fg-body"><div>
+          <div class="fq"><button class="fq-head"><span>Di chi sono i dati degli enti?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Del cliente. Il CSV o il consorzio è titolare del trattamento, Occhio al Bando è responsabile del trattamento e li usa solo per il servizio.</p></div></div></div>
+          <div class="fq"><button class="fq-head"><span>I nostri dati aiutano altri clienti?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Solo se lo autorizzi per iscritto, e solo in forma anonima e aggregata. Senza il tuo consenso, quello che il sistema impara dal tuo lavoro resta tuo.</p></div></div></div>
+          <div class="fq"><button class="fq-head"><span>Serve un team tecnico per usarlo?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>No. Si usa dal browser, anche dal telefono. Durante la prova lo configuriamo insieme a te.</p></div></div></div>
+          <div class="pad"></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHIUSURA ============ -->
+<section class="closing" id="contatti">
+  <div class="wrap">
+    <div class="logos rv"><img class="oab" src="assets/occhio-logo.png" alt="Occhio al Bando"><span class="x">×</span><img class="m38" src="assets/move38-logo-black.png" alt="Move38 Lab"></div>
+    <h2 class="rv" style="--d:80ms">Realizzato in collaborazione con <strong>Move38 Lab.</strong></h2>
+    <p class="rv" style="--d:140ms">Intelligenza artificiale su misura, costruita sui dati e sui processi di chi la usa.</p>
+    <div class="btns rv" style="--d:200ms">
+      <button class="btn btn-dark" data-open-sheet data-mode="contatto">Contattaci</button>
+      <a class="btn btn-ghost" href="https://move38lab.com" target="_blank" rel="noopener">move38lab.com</a>
+    </div>
+  </div>
+  <div class="foot wrap">Occhio al Bando · un progetto di <a href="https://move38lab.com" target="_blank" rel="noopener">Move38 Lab</a> · Trieste</div>
+</section>
+</main>
+
+<!-- ============ MODULO ============ -->
+<div class="sheet-bg" id="sheet-bg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="grab"></div>
+  <button class="close" id="sheet-close" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="form-box">
+    <h3 id="sheet-title">Richiedi la <strong>prova gratuita</strong></h3>
+    <p class="sub" id="sheet-sub">14 giorni di collaborazione gratuita. Lasciaci i tuoi recapiti: ti ricontattiamo per parlarne e fissare l'avvio.</p>
+    <form id="form" novalidate>
+      <div class="row2">
+        <label class="fld"><span>Nome</span><input name="nome" autocomplete="given-name" required></label>
+        <label class="fld"><span>Cognome</span><input name="cognome" autocomplete="family-name" required></label>
+      </div>
+      <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label class="fld"><span>Organizzazione</span><input name="org" autocomplete="organization" placeholder="CSV, consorzio, studio, ente…"></label>
+      <label class="fld"><span>Chi sei</span><select name="ruolo"><option>CSV o consorzio</option><option>Progettista</option><option>Ente del terzo settore</option><option>Impresa o consulente</option><option>Altro</option></select></label>
+      <label class="fld"><span>Messaggio (facoltativo)</span><textarea name="msg" placeholder="Quanti enti segui, quali bandi ti interessano…"></textarea></label>
+      <label class="chk"><input type="checkbox" name="ok" required><span>Acconsento a essere ricontattato da Move38 Lab per questa richiesta.</span></label>
+      <button class="btn btn-orange" type="submit">Invia la richiesta</button>
+    </form>
+  </div>
+  <div class="done-box"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3>Ultimo passo: <strong>inviaci la richiesta.</strong></h3><p class="sub">Se la tua app di posta si è aperta, premi Invia. Altrimenti copia il testo e mandalo a <b style="user-select:all">team@move38lab.com</b>.</p><pre id="req-text" style="text-align:left;white-space:pre-wrap;font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px;user-select:all"></pre><button class="btn btn-dark" id="copy-req" type="button">Copia il testo</button></div>
+</div>
+
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CONTACT='team@move38lab.com';
+
+/* header */
+const hdr=$('#hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>20);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const burger=$('#burger');
+burger.onclick=()=>{const o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')};
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+
+/* hero words */
+requestAnimationFrame(()=>setTimeout(()=>{$('#hero').classList.add('go');$$('#h1 .word').forEach((w,i)=>w.style.transitionDelay=(i*70)+'ms')},120));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* counters */
+const fmt=(v,dec,sep)=>{let s=dec?v.toFixed(dec).replace('.',','):Math.round(v).toString();if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s};
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),sep=el.dataset.sep,suf=el.dataset.suffix||'';if(RM){el.textContent=fmt(to,dec,sep)+suf;return}const t0=performance.now(),D=1400;const tick=t=>{const p=Math.min(1,(t-t0)/D),k=1-Math.pow(1-p,3);el.textContent=fmt(to*k,dec,sep)+suf;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* vision ink */
+const words=[];
+$$('[data-ink]').forEach(p=>{
+  const walk=(node,hl)=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){frag.append(t);return}const s=document.createElement('span');s.className='w'+(hl?' hl':'');s.textContent=t;frag.append(s);words.push(s)});n.replaceWith(frag)}else if(n.nodeName==='MARK'){const span=document.createElement('span');span.innerHTML=n.innerHTML;walk(span,true);n.replaceWith(...span.childNodes)}else walk(n,hl)})};
+  walk(p,false);
+});
+const vis=$('#visione');
+const ink=()=>{const r=vis.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*0.78-r.top)/(r.height*0.82)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))};
+if(RM)words.forEach(w=>w.classList.add('on'));else{addEventListener('scroll',ink,{passive:true});ink()}
+
+/* flow rail + steps */
+const flow=$('#flow'),rail=$('.rail i',flow),steps=$$('.step',flow);
+const flowF=()=>{const r=flow.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*0.6-r.top)/r.height));rail.style.setProperty('--p',p);steps.forEach(s=>{const sr=s.getBoundingClientRect();s.classList.toggle('on',sr.top<vh*0.6)})};
+addEventListener('scroll',flowF,{passive:true});flowF();
+
+/* triangle */
+const tri=$('#tri');
+$$('.pole',tri).forEach(p=>p.addEventListener('click',()=>{const k=p.dataset.k;const was=p.classList.contains('sel');$$('.pole',tri).forEach(x=>x.classList.remove('sel'));$$('g.e',tri).forEach(g=>g.classList.remove('lit'));if(was){tri.classList.remove('focus');return}p.classList.add('sel');tri.classList.add('focus');$$('g.e',tri).forEach(g=>{if(g.dataset.p.split(' ').includes(k))g.classList.add('lit')})}));
+
+/* audience tabs (come move38lab.com) */
+const tabs=$$('.aud-tab'),panels=$$('.aud-panel'),STEP=3200;let ai=0,si=0,timer=null,audVisible=false;
+const foot=$('#aud-foot');
+const showTab=i=>{ai=i;si=0;tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});panels.forEach((p,k)=>p.classList.toggle('on',k===i));runStep()};
+const runStep=()=>{clearTimeout(timer);const st=$$('.aud-step',panels[ai]);st.forEach((s,k)=>{s.classList.toggle('done',k<si);s.classList.toggle('on',k===si);const b=$('.bar i',s);if(b){b.style.animation='none';b.offsetWidth;b.style.animation=''}});if(!audVisible||RM)return;timer=setTimeout(()=>{si++;if(si>=st.length){showTab((ai+1)%tabs.length)}else runStep()},STEP)};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>showTab(i)));
+new IntersectionObserver(es=>es.forEach(e=>{audVisible=e.isIntersecting;if(audVisible)runStep();else clearTimeout(timer)}),{threshold:.35}).observe($('#aud'));
+showTab(0);
+
+/* ontology */
+const N=[
+ ['bando','Bando','DATO',170,30,'d','Letto appena esce, in circa un minuto e per meno di 4 centesimi. Ogni dato estratto riporta la pagina da cui viene.'],
+ ['req','Requisito','DATO',62,96,'d','Ogni condizione del bando diventa un requisito verificabile: chi può partecipare e con quali vincoli.'],
+ ['scad','Scadenza','DATO',170,96,'d','Data e ora di ogni termine. Guidano il calendario della pratica.'],
+ ['spesa','Spesa ammissibile','DATO',278,96,'d','Cosa si può finanziare e in che misura.'],
+ ['prof','Profilo ente','DATO',62,172,'d','Chi è l’ente, dove opera, cosa fa, cosa ha già realizzato: quello che serve per capire se un bando fa al caso suo.'],
+ ['abb','Abbinamento','MODULO AI',170,172,'m','Confronta ogni requisito con ogni profilo e spiega il perché di ogni giudizio. Se manca una prova, lo segnala.'],
+ ['mem','Memoria','MODULO AI',278,172,'m','Correzioni degli esperti ed esiti delle domande. È la parte che cresce con l’uso e che resta del cliente.'],
+ ['ente','Ente','DATO',62,250,'d','Ogni ente ha il suo profilo e un canale diretto con il progettista.'],
+ ['prat','Pratica','DATO',170,250,'d','Documenti, checklist e scadenze di una domanda, in un unico posto.'],
+ ['prog','Progettista','PERSONA',278,250,'p','Decide, corregge e firma. Ogni correzione diventa un segnale per il sistema.'],
+ ['doc','Documento','DATO',62,328,'d','Gli allegati richiesti, raccolti dall’ente e controllati sulla checklist.'],
+ ['esito','Esito','DATO',170,328,'d','Finanziata o no: il dato che nessun portale raccoglie e che rende il sistema più preciso.'],
+ ['tracce','Segnali d’uso','DATO',278,328,'d','Dove si corregge, dove si rallenta, cosa si cerca: indicazioni per diventare più autonomo e proattivo.'],
+];
+const E=[['bando','req'],['bando','scad'],['bando','spesa'],['req','abb'],['prof','abb'],['ente','prof'],['abb','prat'],['scad','prat'],['spesa','prat'],['prat','doc'],['ente','doc'],['prog','prat'],['prat','esito'],['esito','mem'],['prog','mem'],['tracce','mem'],['mem','abb'],['ente','prog','c']];
+$('#onto-count').textContent=N.length+' oggetti · '+E.length+' relazioni';
+const svg=$('#onto'),NS='http://www.w3.org/2000/svg',W=92,H=40,P={};
+N.forEach(n=>P[n[0]]=n);
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const lines=[];
+E.forEach(([a,b,c],i)=>{const A=P[a],B=P[b];let d;if(c){d=`M${A[3]} ${A[4]+H/2} Q170 ${A[4]+70} ${B[3]} ${B[4]+H/2}`}else{const dx=B[3]-A[3],dy=B[4]-A[4];const sx=A[3]+(Math.abs(dx)>Math.abs(dy)*1.2?Math.sign(dx)*W/2:0),sy=A[4]+(Math.abs(dx)>Math.abs(dy)*1.2?0:Math.sign(dy)*H/2);const ex=B[3]-(Math.abs(dx)>Math.abs(dy)*1.2?Math.sign(dx)*W/2:0),ey=B[4]-(Math.abs(dx)>Math.abs(dy)*1.2?0:Math.sign(dy)*H/2);const mx=(sx+ex)/2,my=(sy+ey)/2;d=`M${sx} ${sy} C${sx} ${my} ${ex} ${my} ${ex} ${ey}`;if(Math.abs(dx)>Math.abs(dy)*1.2)d=`M${sx} ${sy} L${ex} ${ey}`}
+  const p=mk('path',{d,class:'ln'});p.dataset.a=a;p.dataset.b=b;svg.append(p);lines.push(p);
+  if(!RM){const c2=mk('circle',{r:2.2,class:'pulse'});const am=mk('animateMotion',{dur:(2.4+((i*7)%10)/5)+'s',repeatCount:'indefinite',path:d,begin:(i*0.37%2.5)+'s'});c2.append(am);svg.append(c2)}});
+const nodes={};
+N.forEach(([id,label,type,x,y,k])=>{const g=mk('g',{class:'nd'+(k==='m'?' mod':k==='p'?' per':''),tabindex:0,role:'button','aria-label':label});g.append(mk('rect',{x:x-W/2,y:y-H/2,width:W,height:H,rx:10}));const t1=mk('text',{x,y:y-4,class:'t'});t1.textContent=type;const t2=mk('text',{x,y:y+10});t2.textContent=label;g.append(t1,t2);svg.append(g);nodes[id]=g;
+  const sel=()=>{const was=g.classList.contains('sel');Object.values(nodes).forEach(n=>n.classList.remove('sel','dim'));lines.forEach(l=>l.classList.remove('lit'));if(was){$('#onto-info').innerHTML='<div class="k">Tocca un oggetto</div><h4>Come si collega tutto</h4><p>Ogni nodo è un oggetto che il sistema conosce. Toccane uno per vedere cosa fa e con cosa è collegato.</p>';return}
+    const nb=new Set([id]);lines.forEach(l=>{if(l.dataset.a===id||l.dataset.b===id){l.classList.add('lit');nb.add(l.dataset.a);nb.add(l.dataset.b)}});Object.entries(nodes).forEach(([k,n])=>{if(!nb.has(k))n.classList.add('dim')});g.classList.add('sel');
+    const links=[...nb].filter(x=>x!==id).map(x=>P[x][1]).join(', ');$('#onto-info').innerHTML=`<div class="k">${type}</div><h4>${label}</h4><p>${P[id][6]}</p><p style="font-size:12.5px;color:#8d877d;margin-top:8px">Collegato a: ${links}</p>`};
+  g.addEventListener('click',sel);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel()}})});
+
+/* iceberg */
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#berg').classList.add('in')}),{threshold:.3}).observe($('#berg'));
+
+/* roadmap dots */
+const road=$('#road'),dots=$$('#road-dots i');
+road.addEventListener('scroll',()=>{const w=road.firstElementChild.getBoundingClientRect().width+10;const i=Math.round(road.scrollLeft/w);dots.forEach((d,k)=>d.classList.toggle('on',k===Math.min(i,dots.length-1)))},{passive:true});
+
+/* FAQ (gruppi e domande che si aprono, come move38lab.com) */
+$$('.fg-head').forEach(b=>b.addEventListener('click',()=>{const g=b.parentElement,o=!g.classList.contains('open');$$('.fg').forEach(x=>{x.classList.remove('open');$('.fg-head',x).setAttribute('aria-expanded','false')});if(o){g.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+$$('.fq-head').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+/* sheet */
+const sheet=$('#sheet');
+const open=mode=>{sheet.classList.remove('sent');const c=mode==='contatto';$('#sheet-title').innerHTML=c?'Scrivici, <strong>ti ricontattiamo</strong>':'Richiedi la <strong>prova gratuita</strong>';$('#sheet-sub').textContent=c?'Lasciaci i tuoi recapiti e due righe su cosa ti serve.':'14 giorni di collaborazione gratuita. Lasciaci i tuoi recapiti: ti ricontattiamo per parlarne e fissare l’avvio.';sheet.dataset.mode=mode||'prova';document.body.classList.add('sheet-open');setTimeout(()=>$('input',sheet).focus({preventScroll:true}),450)};
+const close=()=>document.body.classList.remove('sheet-open');
+$$('[data-open-sheet]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.mode)));
+$('#sheet-close').onclick=close;$('#sheet-bg').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f));const sub=sheet.dataset.mode==='contatto'?'Contatto da Occhio al Bando':'Richiesta prova gratuita di 14 giorni · Occhio al Bando';const body=`Nome: ${d.nome} ${d.cognome}\nEmail: ${d.email}\nOrganizzazione: ${d.org||'-'}\nChi sono: ${d.ruolo}\n\n${d.msg||''}`;$('#req-text').textContent=`A: ${CONTACT}\nOggetto: ${sub}\n\n${body}`;sheet.classList.add('sent');try{location.href=`mailto:${CONTACT}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`}catch(_){}});
+$('#copy-req').addEventListener('click',e=>{const t=$('#req-text').textContent;const b=e.currentTarget;const ok=()=>{b.textContent='Copiato'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok).catch(()=>{getSelection().selectAllChildren($('#req-text'))});else getSelection().selectAllChildren($('#req-text'))});
+})();
+</script>
+</body>
+</html>
