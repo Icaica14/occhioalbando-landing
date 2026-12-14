@@ -77,7 +77,7 @@ section{position:relative;scroll-margin-top:var(--hdr)}
 .menu-list a{display:flex;align-items:center;gap:14px;height:58px;border-bottom:1px solid var(--line);text-decoration:none;opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .menu-open .menu-list a{opacity:1;transform:none}
 .menu-list li:nth-child(2) a{transition-delay:.03s}.menu-list li:nth-child(3) a{transition-delay:.06s}.menu-list li:nth-child(4) a{transition-delay:.09s}.menu-list li:nth-child(5) a{transition-delay:.12s}.menu-list li:nth-child(6) a{transition-delay:.15s}.menu-list li:nth-child(7) a{transition-delay:.18s}
-.menu-list .mn{width:24px;font-size:12px;font-weight:700;color:var(--o-d);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.menu-list .mn{width:22px;font-size:17px;font-weight:600;color:var(--o-d);font-variant-numeric:tabular-nums}
 .menu-list .ml{flex:1;font-size:21px;font-weight:600;letter-spacing:-.025em}
 .menu-list svg{width:18px;height:18px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,stroke .2s}
 .menu-list a:hover svg,.menu-list a:active svg{stroke:var(--o);transform:translateX(3px)}
@@ -85,6 +85,8 @@ section{position:relative;scroll-margin-top:var(--hdr)}
 .menu-foot .btn{width:100%}
 .menu-foot p{font-size:13.5px;color:var(--muted);text-align:center;margin-top:14px}
 .menu-foot p a{color:var(--ink);font-weight:600}
+.m38-credit{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-size:13.5px;color:var(--muted);text-decoration:none}
+.m38-credit img{height:26px;width:auto}
 
 /* ---------- hero (proposta A) ---------- */
 .hero{position:relative;padding:calc(64px + env(safe-area-inset-top) + 34px) 0 0;text-align:center;overflow:hidden}
@@ -413,17 +415,17 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
   <div class="wrap menu-in">
     <div class="menu-k">Indice</div>
     <ol class="menu-list">
-      <li><a href="#visione"><span class="mn">01</span><span class="ml">Il progetto</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#come-funziona"><span class="mn">02</span><span class="ml">Il metodo</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#per-chi"><span class="mn">03</span><span class="ml">A chi serve</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#prova"><span class="mn">04</span><span class="ml">Prova gratuita</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#tecnologia"><span class="mn">05</span><span class="ml">Tecnologia</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#faq"><span class="mn">06</span><span class="ml">Domande</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#contatti"><span class="mn">07</span><span class="ml">Contatti</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#visione"><span class="mn">1</span><span class="ml">Il progetto</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#come-funziona"><span class="mn">2</span><span class="ml">Il metodo</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#per-chi"><span class="mn">3</span><span class="ml">A chi serve</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#prova"><span class="mn">4</span><span class="ml">Prova gratuita</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#tecnologia"><span class="mn">5</span><span class="ml">Tecnologia</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#faq"><span class="mn">6</span><span class="ml">Domande</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#contatti"><span class="mn">7</span><span class="ml">Contatti</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
     </ol>
     <div class="menu-foot">
       <a href="#prova" class="btn btn-orange">Inizia gratis</a>
-      <p>Realizzato con <a href="https://move38lab.com" target="_blank" rel="noopener">Move38 Lab</a></p>
+      <a class="m38-credit" href="https://move38lab.com" target="_blank" rel="noopener"><span>In collaborazione con</span><img src="assets/move38-logo-black.png" alt="Move38 Lab"></a>
     </div>
   </div>
 </nav>
@@ -654,7 +656,7 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
 <section class="closing" id="contatti">
   <div class="wrap">
     <div class="logos rv"><img class="oab logo-img" src="assets/occhio-logo.png" alt="Occhio al Bando"><span class="x" aria-hidden="true"></span><img class="m38 logo-img" src="assets/move38-logo-black.png" alt="Move38 Lab"></div>
-    <h2 class="rv" style="--d:80ms">Realizzato in collaborazione <span>con Move38 Lab.</span></h2>
+    <h2 class="rv" style="--d:80ms">In collaborazione <span>con Move38 Lab.</span></h2>
     <p class="rv" style="--d:140ms">Intelligenza artificiale su misura, costruita sui dati e sui processi di chi la usa.</p>
     <div class="btns rv" style="--d:200ms">
       <button class="btn btn-dark" data-open-sheet data-mode="contatto">Contattaci</button>
