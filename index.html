@@ -5,485 +5,559 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Occhio al Bando · L'ufficio bandi che impara il mestiere</title>
 <meta name="description" content="Occhio al Bando legge i bandi, li abbina agli enti che segui e prepara la pratica. Il progettista decide e firma. Prova gratuita di 14 giorni.">
-<meta name="theme-color" content="#F6F4F0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F7F5F1">
 <style>
+/* ---------- font (file locali) ---------- */
+@font-face{font-family:"Manrope";src:url("assets/fonts/Manrope-Variable.woff2") format("woff2-variations"),url("assets/fonts/Manrope-Variable.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope Static";src:url("assets/fonts/Manrope-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope Static";src:url("assets/fonts/Manrope-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope Static";src:url("assets/fonts/Manrope-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope Static";src:url("assets/fonts/Manrope-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope Static";src:url("assets/fonts/Manrope-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+
 :root{
-  --bg:#F6F4F0; --paper:#FFFFFF; --ink:#111111; --ink-2:#3A3A3A; --muted:#77736C; --faint:#C9C4BB; --line:#E4DFD6;
-  --o-900:#8A3F00; --o-700:#B65400; --o-600:#D96A00; --o-500:#F07F0A; --o-400:#F79A3B; --o-300:#FDBA74; --o-200:#FED7AA; --o-100:#FFEDD9; --o-50:#FFF6EC;
-  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --bg:#F7F5F1; --paper:#FFFFFF; --ink:#141414; --ink-2:#45413B; --ink-3:#8E877D; --muted:#7A746B; --faint:#C8C2B8; --line:#E8E3DA; --line-2:#D8D1C5; --soft:#F1EEE8;
+  --o:#EE7A0C; --o-d:#C45F00; --o-dd:#8A4100; --o-l:#FFF3E6; --o-l2:#FCDDBA;
+  --sh:0 1px 2px rgba(20,20,20,.04),0 6px 18px -10px rgba(20,20,20,.12);
   --ease:cubic-bezier(.2,.7,.1,1);
-  --pad:20px;
+  --pad:20px; --hdr:60px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:"Manrope","Manrope Static",-apple-system,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;font-weight:500;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 img{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit}
-.wrap{max-width:640px;margin:0 auto;padding:0 var(--pad)}
-section{position:relative;scroll-margin-top:72px}
-.label{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--o-700);text-transform:uppercase;margin-bottom:14px}
-.h2{font-size:34px;line-height:1.08;font-weight:300;letter-spacing:-.045em}
-.h2 strong{font-weight:600}
-.h2 em{font-style:normal;color:var(--o-600);font-weight:600}
-.lead{font-size:18px;color:var(--ink-2);margin-top:16px;max-width:34em}
-.muted{color:var(--muted)}
-.sec{padding:96px 0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:680px;margin:0 auto;padding:0 var(--pad)}
+section{position:relative;scroll-margin-top:var(--hdr)}
+.sec{padding:88px 0}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--o-d);margin-bottom:14px}
+.eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--o)}
+.h2{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.035em}
+.h2 span{display:block;font-weight:700;color:var(--ink-3)}
+.lead{font-size:16.5px;color:var(--ink-2);margin-top:14px;max-width:34em}
+.logo-img{mix-blend-mode:multiply}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
 .rv.in{opacity:1;transform:none}
 
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:999px;font-size:15.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;transition:transform .15s,background .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-orange{background:var(--o);color:#fff}
+.btn-orange:hover{background:#E06F05}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-ghost{border:1px solid var(--line-2);background:var(--paper);color:var(--ink)}
+
 /* ---------- header ---------- */
-.hdr{position:fixed;inset:0 0 auto 0;z-index:70;height:64px;display:flex;align-items:center;transition:background .3s,box-shadow .3s;padding-top:env(safe-area-inset-top)}
-.hdr.solid{background:rgba(246,244,240,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
-.hdr .wrap{width:100%;display:flex;align-items:center;gap:10px}
-.brand{display:flex;align-items:center;height:30px;margin-right:auto}
-.brand img{height:28px;width:auto}
-.pill-cta{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:999px;background:var(--o-500);color:#fff;font-size:14.5px;font-weight:500;text-decoration:none;box-shadow:0 6px 18px -8px rgba(240,127,10,.8);transition:transform .2s,background .2s}
-.pill-cta:active{transform:scale(.96)}
-.pill-cta .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-.burger{width:40px;height:40px;display:grid;place-items:center;position:relative;z-index:61}
-.burger i{position:absolute;width:24px;height:1.5px;background:var(--ink);transition:transform .35s var(--ease)}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:70;padding:calc(8px + env(safe-area-inset-top)) 10px 0;pointer-events:none}
+.hdr-in{pointer-events:auto;height:56px;display:flex;align-items:center;gap:6px;max-width:740px;margin:0 auto;padding:0 8px 0 16px;border-radius:20px;background:rgba(255,255,255,.64);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 12px 30px -16px rgba(60,35,10,.30),0 1px 2px rgba(30,20,10,.05),inset 0 0 0 1px rgba(255,255,255,.75);transition:background .3s}
+.hdr.solid .hdr-in{background:rgba(255,255,255,.8)}
+.brand{display:flex;align-items:center;margin-right:auto}
+.brand img{height:26px;width:auto}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--o);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.005em;text-decoration:none;transition:background .2s,transform .15s}
+.pill:active{transform:scale(.97)}
+.burger{width:42px;height:42px;display:grid;place-items:center;position:relative;margin-right:-8px}
+.burger i{position:absolute;left:11px;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .35s var(--ease)}
 .burger i:first-child{transform:translateY(-4px)}.burger i:last-child{transform:translateY(4px)}
 .menu-open .burger i:first-child{transform:rotate(45deg)}.menu-open .burger i:last-child{transform:rotate(-45deg)}
-.menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:110px var(--pad) 40px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
-.menu-open .menu{opacity:1;pointer-events:auto}
-.menu a{font-size:44px;font-weight:300;letter-spacing:-.05em;line-height:1.25;text-decoration:none;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.menu-open .menu a{opacity:1;transform:none}
-.menu a:nth-child(2){transition-delay:.04s}.menu a:nth-child(3){transition-delay:.08s}.menu a:nth-child(4){transition-delay:.12s}.menu a:nth-child(5){transition-delay:.16s}.menu a:nth-child(6){transition-delay:.2s}
-.menu .menu-foot{margin-top:auto;font-size:15px;color:var(--muted)}
-.menu .menu-foot a{font-size:inherit;letter-spacing:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.menu-open .hdr{background:transparent;box-shadow:none;backdrop-filter:none}
+.hdr-bar{display:none}
+.hdr-bar i{display:block;height:100%;background:var(--o);transform-origin:left;transform:scaleX(var(--p,0))}
+.menu-open .hdr-in{background:#fff}
+.menu-open .hdr-bar{opacity:0}
 
-/* ---------- hero ---------- */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:92px 0 40px;overflow:hidden}
-.hero .glow{position:absolute;width:520px;height:520px;right:-240px;top:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(247,154,59,.38),rgba(253,186,116,.16) 55%,transparent);filter:blur(6px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
-.hero .glow.b{left:-260px;right:auto;top:auto;bottom:-120px;width:440px;height:440px;background:radial-gradient(closest-side,rgba(254,215,170,.55),transparent);animation-duration:18s}
-@keyframes drift{to{transform:translate(-40px,40px) scale(1.08)}}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--o-900);background:var(--o-100);border:1px solid var(--o-200);padding:6px 12px 6px 10px;border-radius:999px}
-.status b{width:7px;height:7px;border-radius:50%;background:var(--o-500);box-shadow:0 0 0 3px rgba(240,127,10,.18)}
-.hero-logo{width:min(62%,300px);margin:26px 0 22px}
-.hero h1{font-size:40px;line-height:1.02;font-weight:300;letter-spacing:-.055em}
-.hero h1 strong{font-weight:600}
-.hero h1 .word{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);transition:all .9s var(--ease)}
-.hero.go h1 .word{opacity:1;transform:none;filter:none}
-.hero p{font-size:18px;color:var(--ink-2);margin-top:20px;max-width:30em}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
-.btn:active{transform:scale(.97)}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-orange{background:var(--o-500);color:#fff;box-shadow:0 10px 28px -12px rgba(240,127,10,.9)}
-.btn-ghost{border:1px solid var(--faint);background:rgba(255,255,255,.5)}
-.btn svg{width:16px;height:16px}
-.scroll-hint{margin-top:56px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.scroll-hint span{width:1px;height:34px;background:linear-gradient(var(--o-500),transparent);animation:hint 1.8s infinite}
-@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* menu a tutto schermo */
+.menu{position:fixed;inset:0;z-index:65;background:var(--bg);padding-top:calc(var(--hdr) + env(safe-area-inset-top) + 18px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;overflow-y:auto}
+.menu-open .menu{opacity:1;visibility:visible;transition:opacity .3s}
+.menu-in{display:flex;flex-direction:column;min-height:calc(100% - 10px);padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.menu-k{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.menu-list{list-style:none}
+.menu-list a{display:flex;align-items:center;gap:14px;height:58px;border-bottom:1px solid var(--line);text-decoration:none;opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.menu-open .menu-list a{opacity:1;transform:none}
+.menu-list li:nth-child(2) a{transition-delay:.03s}.menu-list li:nth-child(3) a{transition-delay:.06s}.menu-list li:nth-child(4) a{transition-delay:.09s}.menu-list li:nth-child(5) a{transition-delay:.12s}.menu-list li:nth-child(6) a{transition-delay:.15s}.menu-list li:nth-child(7) a{transition-delay:.18s}
+.menu-list .mn{width:24px;font-size:12px;font-weight:700;color:var(--o-d);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.menu-list .ml{flex:1;font-size:21px;font-weight:600;letter-spacing:-.025em}
+.menu-list svg{width:18px;height:18px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,stroke .2s}
+.menu-list a:hover svg,.menu-list a:active svg{stroke:var(--o);transform:translateX(3px)}
+.menu-foot{margin-top:auto;padding-top:28px}
+.menu-foot .btn{width:100%}
+.menu-foot p{font-size:13.5px;color:var(--muted);text-align:center;margin-top:14px}
+.menu-foot p a{color:var(--ink);font-weight:600}
+
+/* ---------- hero (proposta A) ---------- */
+.hero{position:relative;padding:calc(64px + env(safe-area-inset-top) + 34px) 0 0;text-align:center;overflow:hidden}
+.hero-in{position:relative;z-index:1}
+.h-pill{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#FFE9D2;color:#C25A00;font-size:13.5px;font-weight:700;letter-spacing:-.005em}
+.hero h1{font-size:38px;line-height:1.04;font-weight:800;letter-spacing:-.042em;text-wrap:balance;margin:20px auto 0;max-width:10.5em}
+.hero .sub{font-size:17px;line-height:1.52;color:var(--ink-2);margin:16px auto 0;max-width:22em;text-wrap:pretty}
+.hero .btn-hero{display:flex;width:100%;height:56px;margin-top:28px;border-radius:999px;background:var(--o);color:#fff;font-size:17px;font-weight:700}
+.hero .btn-hero:active{transform:scale(.98)}
+.frame{position:relative;margin:40px calc(var(--pad) * -1) 0;padding:46px 40px 64px}
+canvas.px{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.bcard{position:relative;z-index:1;background:#fff;border-radius:20px;padding:18px 18px 16px;text-align:left;box-shadow:0 1px 2px rgba(30,20,10,.05),0 18px 40px -18px rgba(70,40,10,.28);max-width:420px;margin:0 auto}
+.bc-top{display:flex;align-items:center;justify-content:space-between}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#FFE9D2;color:#C25A00;font-size:12px;font-weight:700}
+.ex{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#A9A49B}
+.bc-title{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.25;margin-top:12px}
+.bc-meta{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);margin-top:6px;font-weight:600}
+.bc-meta svg{width:15px;height:15px;color:var(--o-d);flex:none}
+.bc-read{margin-top:14px}
+.bc-status{display:grid;font-size:12px;font-weight:700;color:var(--ink-2)}
+.bc-status span{grid-area:1/1}
+.bc-status .s1{opacity:0;color:var(--muted)}
+.bc-prog{height:4px;border-radius:4px;background:#FFEAD3;margin-top:7px;overflow:hidden}
+.bc-prog i{display:block;height:100%;background:var(--o);transform-origin:left}
+.req{list-style:none;margin-top:14px;display:grid;gap:10px}
+.req li{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;line-height:1.3}
+.req .ic{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--ink)}
+.req .ic svg{width:12px;height:12px;color:#fff}
+.req li.todo .ic{background:transparent;border:1.75px dashed var(--o)}
+.req li.todo em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#B35500;background:#FFF6EC;padding:3px 8px;border-radius:999px;white-space:nowrap}
+@keyframes hup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes hrise{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes hgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hfade{from{opacity:0}to{opacity:1}}
+@keyframes hhold{0%,82%{opacity:1}100%{opacity:0}}
+@keyframes hpop{0%{opacity:0;transform:scale(.5)}65%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes hslide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.wf{display:inline-block}
+html.anim .hero .in,html.anim .hero .wf{opacity:0}
+html.anim .hero.go .in{animation:hup .9s var(--ease) var(--d,0s) both}
+html.anim .hero.go .wf{animation:hup .9s var(--ease) both;animation-delay:calc(.32s + var(--i) * 55ms)}
+html.anim .bcard{opacity:0}
+html.anim .hero.go .bcard{animation:hrise 1s var(--ease) 1.25s both}
+html.anim .bc-prog i{transform:scaleX(0)}
+html.anim .hero.go .bc-prog i{animation:hgrow 1.3s cubic-bezier(.45,0,.2,1) 1.65s both}
+html.anim .hero.go .bc-status .s1{animation:hhold 1.6s linear 1.4s both}
+html.anim .bc-status .s2{opacity:0}
+html.anim .hero.go .bc-status .s2{animation:hfade .35s ease 3s both}
+html.anim .req li{opacity:0}
+html.anim .hero.go .req li{animation:hslide .6s var(--ease) both;animation-delay:calc(3.05s + var(--i) * 140ms)}
+html.anim .req .ic{transform:scale(.5);opacity:0}
+html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:calc(3.15s + var(--i) * 140ms)}
 
 /* ---------- visione ---------- */
-.vision{padding:120px 0 110px}
-.vision .ink{font-size:29px;line-height:1.24;font-weight:400;letter-spacing:-.035em}
-.vision .ink + .ink{margin-top:28px;font-size:23px;line-height:1.32}
-.vision .w{color:var(--faint);transition:color .25s linear}
+.vision{padding:72px 0 96px}
+.vision .ink{font-size:25px;line-height:1.32;font-weight:700;letter-spacing:-.028em}
+.vision .ink + .ink{margin-top:26px;font-size:20.5px;line-height:1.4;font-weight:600}
+.vision .w{color:#D3CDC3;transition:color .25s linear}
 .vision .w.on{color:var(--ink)}
-.vision .w.hl.on{color:var(--o-600)}
+.vision .w.hl.on{color:var(--o-d)}
 
-/* ---------- numeri ---------- */
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
-.stat{background:var(--paper);border-radius:var(--r-md);padding:20px 18px 18px;border:1px solid var(--line);display:flex;flex-direction:column;min-height:168px}
-.stat.wide{grid-column:span 2;min-height:0}
-.stat .n{font-size:44px;font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--ink)}
-.stat .n small{font-size:22px;letter-spacing:-.03em}
-.stat.o{background:linear-gradient(160deg,var(--o-500),var(--o-700));border:0;color:#fff}
-.stat.o .n,.stat.o p{color:#fff}
-.stat p{font-size:14.5px;line-height:1.35;color:var(--ink-2);margin-top:auto;padding-top:14px}
-.stat .src{font-size:12px;color:var(--muted);margin-top:6px}
-.stat.o .src{color:rgba(255,255,255,.75)}
+/* ---------- problema ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:32px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;display:flex;flex-direction:column;min-height:160px;box-shadow:var(--sh)}
+.stat .pre{font-size:12px;font-weight:600;color:var(--muted);height:16px;line-height:16px}
+.stat .n{font-size:38px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;margin-top:4px}
+.stat .n small{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.stat p{font-size:13.5px;line-height:1.38;color:var(--ink-2);margin-top:auto;padding-top:14px}
+.stat.accent{background:var(--o);border-color:var(--o);color:#fff}
+.stat.accent p,.stat.accent .pre{color:#FFF1E2}
 
-/* ---------- come funziona: nodi ---------- */
-.flow{position:relative;margin-top:44px;padding-left:46px}
-.flow .rail{position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:var(--line);border-radius:2px;overflow:hidden}
-.flow .rail i{position:absolute;inset:0;background:linear-gradient(var(--o-400),var(--o-600));transform-origin:top;transform:scaleY(var(--p,0))}
-.step{position:relative;padding:0 0 30px}
-.step:last-child{padding-bottom:0}
-.step .node{position:absolute;left:-46px;top:0;width:36px;height:36px;border-radius:50%;background:var(--bg);border:1.5px solid var(--faint);display:grid;place-items:center;transition:all .5s var(--ease)}
-.step .node svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
-.step.on .node{background:var(--o-500);border-color:var(--o-500);box-shadow:0 0 0 6px rgba(240,127,10,.14)}
-.step.on .node svg{stroke:#fff}
-.step .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 18px 16px;transition:box-shadow .5s,border-color .5s,transform .5s var(--ease)}
-.step.on .card{border-color:var(--o-200);box-shadow:0 18px 40px -26px rgba(182,84,0,.45)}
-.step h3{font-size:20px;font-weight:600;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px}
-.step h3 small{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
-.step p{font-size:15.5px;color:var(--ink-2);margin-top:6px;line-height:1.45}
-.chip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:500;padding:5px 10px;border-radius:999px;background:var(--o-50);color:var(--o-900);border:1px solid var(--o-100)}
-.step.loop .card{background:var(--ink);color:#fff;border-color:var(--ink)}
-.step.loop p{color:#d8d4cc}
-.step.loop h3 small{color:#a39e95}
+/* ---------- come funziona ---------- */
+.steps{list-style:none;margin-top:34px}
+.st{display:grid;grid-template-columns:44px 1fr;column-gap:14px;position:relative;padding-bottom:12px}
+.st:last-child{padding-bottom:0}
+.st::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line);transition:background .5s}
+.st:last-child::before{display:none}
+.st.past::before{background:var(--o-l2)}
+.st .ic{width:44px;height:44px;border-radius:13px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--sh);position:relative;z-index:1;transition:background .45s,border-color .45s}
+.st .ic svg{width:22px;height:22px;fill:none;stroke:var(--o-d);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:stroke .45s}
+.st.on .ic{background:var(--o);border-color:var(--o)}
+.st.on .ic svg{stroke:#fff}
+.st .bd{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px 15px;box-shadow:var(--sh)}
+.st .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.st h3{font-size:17.5px;font-weight:800;letter-spacing:-.025em;line-height:1.25;margin-top:2px}
+.st p{font-size:14.5px;color:var(--ink-2);margin-top:5px;line-height:1.5}
+.st .meta{display:inline-flex;align-items:center;gap:7px;margin-top:11px;font-size:12.5px;font-weight:700;color:var(--o-dd);background:var(--o-l);border-radius:8px;padding:5px 9px}
+.st .meta svg{width:13px;height:13px;stroke:var(--o-d);stroke-width:2}
+.st.loop .bd{background:var(--ink);border-color:var(--ink);color:#fff}
+.st.loop .bd p{color:#D6D1C9}
+.st.loop .k{color:#FDBA74}
+.st.loop .ic{border-style:dashed;border-color:var(--o)}
 
-/* ---------- triangolo ---------- */
-.tri-box{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 6px 10px;position:relative;overflow:hidden}
-.tri-box svg{width:100%;height:auto;display:block}
-.tri .edge{fill:none;stroke:#B9B3A9;stroke-width:1.4}
-.tri .edge.hot{stroke:var(--o-500);stroke-width:2.6}
-.tri .flowdash{fill:none;stroke:var(--o-300);stroke-width:2.6;stroke-dasharray:3 10;stroke-linecap:round;animation:dash 1.2s linear infinite;opacity:.9}
-@keyframes dash{to{stroke-dashoffset:-26}}
-.tri .lbl{font-size:10.5px;fill:var(--muted);font-weight:500;letter-spacing:.01em}
-.tri .lbl.hot{fill:var(--o-700);font-weight:600;font-size:11.5px}
-.tri .pole circle{fill:var(--bg);stroke:var(--faint);stroke-width:1.2;transition:all .4s}
-.tri .pole.center circle{fill:var(--ink);stroke:var(--ink)}
-.tri .pole text{font-size:11.5px;font-weight:600;text-anchor:middle;fill:var(--ink);letter-spacing:-.01em}
-.tri .pole text.s{font-size:9.5px;font-weight:400;fill:var(--muted)}
-.tri .pole.center text{fill:#fff}
-.tri .pole{cursor:pointer}
-.tri g.e{transition:opacity .4s}
-.tri.focus g.e{opacity:.15}
+/* ---------- tre poli ---------- */
+.tri-box{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px 8px 6px;box-shadow:var(--sh)}
+.tri-box svg{width:100%;height:auto;display:block;overflow:visible}
+.tri .ln{fill:none;stroke:#ABA498;stroke-width:1.5;stroke-linecap:round}
+.tri .ln.hot{stroke:var(--o);stroke-width:2.2}
+.tri .lb{font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.tri .lb.hot{fill:var(--o-d);font-weight:800}
+.tri g.e{transition:opacity .35s}
+.tri.focus g.e{opacity:.14}
 .tri.focus g.e.lit{opacity:1}
-.tri .pole.sel circle{stroke:var(--o-500);stroke-width:2.4}
-.tri-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:6px 14px 4px}
-.tri-legend span{display:inline-flex;align-items:center;gap:6px}
-.tri-legend i{width:18px;height:2.6px;border-radius:2px;background:var(--o-500)}
-.tri-legend i.g{background:#B9B3A9;height:1.4px}
-.tri-note{font-size:14.5px;color:var(--ink-2);margin-top:18px}
-.hint-tap{font-size:12.5px;color:var(--muted);text-align:center;padding:2px 0 6px}
+.tri .pole{cursor:pointer;outline:none}
+.tri .pole circle{fill:var(--paper);stroke:var(--line-2);stroke-width:1.5;transition:stroke .3s,stroke-width .3s}
+.tri .pole text{font-size:12.5px;font-weight:800;text-anchor:middle;fill:var(--ink);letter-spacing:-.01em}
+.tri .pole.oab circle{fill:var(--ink);stroke:var(--ink)}
+.tri .pole.oab text{fill:#fff}
+.tri .pole.sel circle,.tri .pole:focus-visible circle{stroke:var(--o);stroke-width:3}
+.tri-info{margin:6px 8px 8px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.45;color:var(--ink-2);min-height:66px}
+.tri-info b{color:var(--ink);font-weight:800}
+.tri-legend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:var(--muted);padding:4px 14px 10px}
+.tri-legend span{display:inline-flex;align-items:center;gap:8px}
+.tri-legend i{width:18px;height:2.2px;border-radius:2px;background:var(--o)}
+.tri-legend i.g{background:#ABA498;height:1.5px}
+.tri-note{font-size:15px;color:var(--ink-2);margin-top:18px}
 
-/* ---------- per chi: 4 riquadri ---------- */
-.aud-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:30px;background:#ECE8E0;border-radius:22px;padding:5px}
-.aud-tab{min-height:50px;border-radius:17px;font-size:14px;font-weight:500;color:var(--muted);padding:6px 10px;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .35s var(--ease)}
-.aud-tab .num{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
-.aud-tab.on{background:var(--paper);color:var(--ink);box-shadow:0 4px 14px -6px rgba(0,0,0,.18)}
-.aud-tab.on .num{color:var(--o-600)}
-.aud-tab .soon{font-size:10px;font-weight:600;color:var(--o-700);background:var(--o-100);border-radius:6px;padding:1px 5px}
-.aud-card{margin-top:12px;background:var(--paper);border-radius:var(--r-lg);padding:24px 20px 20px;border:1px solid var(--line);min-height:388px;position:relative}
-.aud-panel{display:none}
-.aud-panel.on{display:block;animation:fadeup .6s var(--ease)}
-@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.aud-kicker{font-size:12.5px;font-weight:600;color:var(--o-700);letter-spacing:.02em;text-transform:uppercase}
-.aud-kicker.later{color:var(--muted)}
-.aud-lead{font-size:23px;line-height:1.2;font-weight:300;letter-spacing:-.035em;margin-top:8px}
-.aud-lead strong{font-weight:600}
-.aud-steps{list-style:none;margin-top:20px;display:grid;gap:8px}
-.aud-step{position:relative;display:flex;align-items:center;gap:12px;padding:12px 12px 14px;border-radius:16px;background:#F6F4F0;color:var(--muted);font-size:15px;line-height:1.3;overflow:hidden;transition:background .4s,color .4s}
-.aud-step .d{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:13px;color:var(--muted);transition:all .4s}
-.aud-step .bar{position:absolute;left:54px;right:14px;bottom:7px;height:2px;border-radius:2px;background:rgba(0,0,0,.06);overflow:hidden;opacity:0}
-.aud-step .bar i{position:absolute;inset:0;background:var(--o-500);transform:scaleX(0);transform-origin:left}
-.aud-step.on{background:var(--o-50);color:var(--ink)}
-.aud-step.on .d{background:var(--o-500);color:#fff}
-.aud-step.on .bar{opacity:1}
-.aud-step.on .bar i{animation:fill var(--step-ms,3200ms) linear forwards}
+/* ---------- per chi ---------- */
+.aud{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.aud-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.aud-tab{position:relative;text-align:left;padding:15px 14px 13px;display:flex;flex-direction:column;gap:2px;color:var(--muted);transition:background .3s,color .3s}
+.aud-tab:nth-child(odd){border-right:1px solid var(--line)}
+.aud-tab:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.aud-tab .num{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--faint);font-variant-numeric:tabular-nums;transition:color .3s}
+.aud-tab .t{font-size:14px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.aud-tab .trk{position:absolute;left:0;right:0;bottom:-1px;height:2px;z-index:1}
+.aud-tab .trk i{display:block;height:100%;width:0;background:var(--o)}
+.aud-tab.on{color:var(--ink);background:#FFFBF6}
+.aud-tab.on .num{color:var(--o-d)}
+.aud-panels{display:grid;padding:20px 18px 6px}
+.aud-panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+.aud-panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--o-l);color:var(--o-dd)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--o)}
+.badge.later{background:var(--soft);color:var(--muted)}
+.badge.later::before{background:var(--faint)}
+.aud-lead{font-size:19.5px;line-height:1.32;font-weight:500;letter-spacing:-.02em;margin-top:12px;color:var(--ink-2)}
+.aud-lead strong{font-weight:800;color:var(--ink)}
+.aud-steps{list-style:none;margin-top:16px}
+.aud-step{position:relative;display:flex;gap:12px;align-items:flex-start;padding:7px 0 9px;font-size:15px;line-height:1.4;color:var(--muted);transition:color .35s}
+.aud-step:not(:last-child)::before{content:"";position:absolute;left:10.25px;top:31px;bottom:-5px;width:1.5px;background:var(--line)}
+.aud-step .mk{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--paper);display:grid;place-items:center;position:relative;z-index:1;transition:all .35s}
+.aud-step .mk svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.aud-step .mk::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--o);transform:scale(0);transition:transform .3s}
+.aud-step.on{color:var(--ink);font-weight:700}
+.aud-step.on .mk{border-color:var(--o)}
+.aud-step.on .mk::after{transform:scale(1)}
 .aud-step.done{color:var(--ink-2)}
-.aud-step.done .d{background:var(--ink);color:#fff}
-@keyframes fill{to{transform:scaleX(1)}}
-.aud-foot{font-size:13px;color:var(--muted);margin-top:16px}
+.aud-step.done .mk{background:var(--ink);border-color:var(--ink)}
+.aud-step.done .mk svg{opacity:1}
+.aud-foot{font-size:13px;color:var(--muted);padding:12px 18px 16px;border-top:1px solid var(--line);margin-top:10px}
 
-/* ---------- prova ---------- */
-.trial{padding:0 0 96px}
-.trial-card{position:relative;border-radius:32px;padding:34px 22px 26px;background:radial-gradient(120% 80% at 100% 0%,var(--o-400) 0%,var(--o-500) 35%,var(--o-700) 100%);color:#fff;overflow:hidden}
-.trial-card::after{content:"";position:absolute;inset:auto -80px -120px auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,237,217,.45),transparent)}
-.trial-card .label{color:var(--o-100)}
-.trial-card .big{font-size:76px;font-weight:300;letter-spacing:-.06em;line-height:.9}
-.trial-card .big small{font-size:24px;letter-spacing:-.03em;margin-left:6px}
-.trial-card h2{font-size:30px;line-height:1.1;font-weight:300;letter-spacing:-.045em;margin-top:18px}
-.trial-card h2 strong{font-weight:600}
-.trial-card p{color:#FFF3E6;margin-top:12px;font-size:16px;position:relative;z-index:1}
-.trial-list{list-style:none;margin:20px 0 26px;display:grid;gap:10px;position:relative;z-index:1}
-.trial-list li{display:flex;gap:10px;font-size:15.5px;line-height:1.4}
-.trial-list svg{flex:none;width:20px;height:20px;margin-top:1px}
-.trial-card .btn{background:#fff;color:var(--o-900);position:relative;z-index:1;width:100%}
-.trial-card .fine{font-size:12.5px;color:#FFE3C6;margin-top:12px;position:relative;z-index:1}
+/* ---------- prova gratuita ---------- */
+.trial{padding:0 0 88px}
+.trial-card{border-radius:26px;padding:30px 22px 24px;background:linear-gradient(165deg,#F38A1D 0%,var(--o) 45%,#D96600 100%);color:#fff}
+.trial-card .eyebrow{color:#FFE7CF}
+.trial-card .eyebrow::before{background:#fff}
+.trial-card .big{font-size:72px;font-weight:800;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+.trial-card .big small{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-left:8px}
+.trial-card h2{font-size:27px;line-height:1.14;font-weight:800;letter-spacing:-.035em;margin-top:18px}
+.trial-card h2 span{display:block;font-weight:600;color:#FFE7CF}
+.trial-card p{color:#FFF4E8;margin-top:12px;font-size:15.5px}
+.trial-list{list-style:none;margin:20px 0 24px;display:grid;gap:11px;padding-top:18px;border-top:1px solid rgba(255,255,255,.28)}
+.trial-list li{display:flex;align-items:flex-start;gap:11px;font-size:15px;font-weight:600;line-height:1.4}
+.trial-list .ck{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;margin-top:1px}
+.trial-list .ck svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.trial-card .btn{background:#fff;color:var(--o-dd);width:100%}
+.trial-card .fine{font-size:13px;font-weight:600;color:#FFE7CF;margin-top:12px;text-align:center}
 
 /* ---------- tecnologia ---------- */
-.onto{margin-top:34px;background:#121110;border-radius:var(--r-lg);padding:16px 8px 8px;color:#fff;position:relative;overflow:hidden}
-.onto::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:14px 14px;pointer-events:none}
-.onto-head{display:flex;justify-content:space-between;align-items:center;padding:0 10px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8d877d;position:relative}
-.onto-head b{color:var(--o-300);font-weight:500}
-.onto svg{width:100%;height:auto;display:block;position:relative}
-.onto .ln{stroke:#3a3632;stroke-width:1.2;fill:none;transition:stroke .3s,stroke-width .3s}
-.onto .ln.lit{stroke:var(--o-400);stroke-width:1.8}
-.onto .pulse{fill:var(--o-300)}
-.onto .nd rect{fill:#1d1b19;stroke:#3a3632;stroke-width:1;transition:all .3s}
-.onto .nd text{font-size:10.5px;fill:#e9e5de;text-anchor:middle;font-weight:500}
-.onto .nd text.t{font-size:7.5px;fill:#8d877d;letter-spacing:.08em;font-weight:500}
-.onto .nd.mod rect{fill:#2a1a0b;stroke:var(--o-600)}
-.onto .nd.mod text.t{fill:var(--o-300)}
-.onto .nd.per rect{fill:#e9e5de;stroke:#e9e5de}
-.onto .nd.per text{fill:#111}
-.onto .nd.per text.t{fill:#6b665e}
-.onto .nd{cursor:pointer}
-.onto .nd.sel rect{stroke:var(--o-300);stroke-width:2}
-.onto .nd.dim{opacity:.35}
-.onto-info{position:relative;margin:4px 6px 6px;background:#1d1b19;border:1px solid #2f2b27;border-radius:16px;padding:14px 14px 13px;min-height:104px}
-.onto-info .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--o-300)}
-.onto-info h4{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
-.onto-info p{font-size:14.5px;color:#cfcac2;margin-top:4px;line-height:1.42}
-.onto-legend{display:flex;flex-wrap:wrap;gap:12px;padding:6px 12px 8px;font-size:11.5px;color:#8d877d;position:relative}
-.onto-legend span{display:inline-flex;align-items:center;gap:6px}
-.onto-legend i{width:10px;height:10px;border-radius:3px;background:#1d1b19;border:1px solid #5a544c}
-.onto-legend i.m{background:#2a1a0b;border-color:var(--o-600)}
-.onto-legend i.p{background:#e9e5de;border-color:#e9e5de}
+.onto{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:10px 8px 8px;box-shadow:var(--sh)}
+.onto svg{width:100%;height:auto;display:block}
+.onto .grp rect{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.onto .grp text{font-size:9.5px;font-weight:800;letter-spacing:.14em;fill:var(--ink-3)}
+.onto .grp.ai rect{fill:#FFF8F0;stroke:var(--o-l2)}
+.onto .grp.ai text{fill:var(--o-d)}
+.onto .cn{fill:none;stroke:var(--line-2);stroke-width:1.5;transition:stroke .3s,opacity .3s}
+.onto .cn-dot{fill:var(--line-2);transition:fill .3s,opacity .3s}
+.onto .cn.lit{stroke:var(--o);stroke-width:2}
+.onto .cn-dot.lit{fill:var(--o)}
+.onto .nd{cursor:pointer;outline:none;transition:opacity .3s}
+.onto .nd rect{fill:var(--paper);stroke:var(--line-2);stroke-width:1.2;transition:stroke .3s,stroke-width .3s}
+.onto .nd text{font-size:12px;font-weight:700;text-anchor:middle;fill:var(--ink);letter-spacing:-.01em;pointer-events:none}
+.onto .nd.ai rect{fill:var(--o-l);stroke:var(--o)}
+.onto .nd.ai text{fill:var(--o-dd);font-weight:800}
+.onto .nd.per rect{fill:var(--ink);stroke:var(--ink)}
+.onto .nd.per text{fill:#fff}
+.onto .nd.sel rect,.onto .nd:focus-visible rect{stroke:var(--o);stroke-width:2.6}
+.onto svg.focus .nd.dim{opacity:.35}
+.onto svg.focus .cn:not(.lit),.onto svg.focus .cn-dot:not(.lit){opacity:.35}
+.onto-legend{display:flex;flex-wrap:wrap;gap:16px;padding:8px 10px 4px;font-size:12px;font-weight:600;color:var(--muted)}
+.onto-legend span{display:inline-flex;align-items:center;gap:7px}
+.onto-legend i{width:12px;height:12px;border-radius:4px;background:var(--paper);border:1.2px solid var(--line-2)}
+.onto-legend i.m{background:var(--o-l);border-color:var(--o)}
+.onto-legend i.p{background:var(--ink);border-color:var(--ink)}
+.onto-info{margin:8px 2px 2px;background:var(--soft);border-radius:14px;padding:13px 14px 14px;min-height:118px}
+.onto-info .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--o-d)}
+.onto-info h4{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.onto-info p{font-size:14px;color:var(--ink-2);margin-top:4px;line-height:1.48}
+.onto-info .rel{font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:600}
 
-.berg{margin-top:56px}
-.berg h3{font-size:24px;font-weight:300;letter-spacing:-.04em;line-height:1.15}
-.berg h3 strong{font-weight:600}
-.berg-stack{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
-.layer{width:var(--w);border-radius:14px;padding:13px 14px;text-align:center;font-size:15px;font-weight:500;letter-spacing:-.01em;opacity:0;transform:translateY(18px) scaleX(.94);transition:all .8s var(--ease);transition-delay:var(--d)}
+.berg{margin-top:64px}
+.berg h3{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.18}
+.berg h3 span{display:block;font-weight:700;color:var(--ink-3)}
+.berg-box{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 14px 16px;box-shadow:var(--sh)}
+.berg-cap{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:10px}
+.berg-stack{display:flex;flex-direction:column;align-items:center;gap:6px}
+.layer{width:var(--w);border-radius:12px;padding:11px 12px 12px;text-align:center;font-size:14.5px;font-weight:800;letter-spacing:-.015em;line-height:1.25;opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d)}
 .berg.in .layer{opacity:1;transform:none}
-.layer small{display:block;font-size:12px;font-weight:400;margin-top:2px;opacity:.75}
-.layer.l0{background:var(--ink);color:#fff;border-radius:18px 18px 14px 14px}
-.layer.l1{background:var(--o-600);color:#fff}
-.layer.l2{background:var(--o-400);color:#fff}
-.layer.l3{background:var(--o-200);color:var(--o-900)}
-.layer.l4{background:transparent;color:var(--muted);border:1.5px dashed var(--faint)}
-.water{width:100%;height:0;border-top:1.5px dashed var(--o-400);margin:6px 0;position:relative}
-.water::after{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(253,186,116,.14),transparent);pointer-events:none}
-.markets{margin-top:30px;display:grid;gap:8px}
-.mk{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;font-weight:500}
-.mk b{font-size:13px;color:var(--o-600);font-weight:600;width:20px}
-.mk span{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}
-.data-note{margin-top:28px;display:flex;gap:12px;padding:16px;border-radius:18px;background:var(--o-50);border:1px solid var(--o-100);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
-.data-note svg{flex:none;width:22px;height:22px;stroke:var(--o-700);fill:none;stroke-width:1.7}
+.layer small{display:block;font-size:12px;font-weight:600;margin-top:2px;opacity:.8;letter-spacing:0}
+.layer.l0{background:var(--ink);color:#fff}
+.layer.l1{background:#D96600;color:#fff}
+.layer.l2{background:var(--o);color:#fff}
+.layer.l3{background:var(--o-l2);color:var(--o-dd)}
+.layer.l4{background:var(--soft);color:var(--ink-2);border:1px solid var(--line-2)}
+.water{width:100%;display:flex;align-items:center;gap:10px;margin:8px 0 6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--o-d)}
+.water::before,.water::after{content:"";flex:1;border-top:1.5px dashed var(--o)}
+.data-note{margin-top:24px;display:flex;gap:14px;padding:16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--ink-2);box-shadow:var(--sh)}
+.data-note .sh{flex:none;width:38px;height:38px;border-radius:11px;background:var(--o-l);display:grid;place-items:center}
+.data-note svg{width:20px;height:20px;stroke:var(--o-d);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.data-note strong{color:var(--ink);font-weight:800}
 
-/* ---------- roadmap ---------- */
-.road{margin-top:36px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 10px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);scrollbar-width:none}
-.road::-webkit-scrollbar{display:none}
-.rm{flex:none;width:76%;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;display:flex;flex-direction:column;min-height:200px}
-.rm .when{font-size:13px;font-weight:600;color:var(--o-700)}
-.rm h4{font-size:21px;font-weight:600;letter-spacing:-.03em;margin-top:6px;line-height:1.15}
-.rm p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
-.rm .tag{margin-top:auto;padding-top:14px;font-size:12px;color:var(--muted)}
-.rm.now{background:var(--ink);color:#fff;border-color:var(--ink)}
-.rm.now p{color:#d8d4cc}.rm.now .when{color:var(--o-300)}.rm.now .tag{color:#a39e95}
-.road-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.road-dots i{width:6px;height:6px;border-radius:3px;background:var(--faint);transition:all .3s}
-.road-dots i.on{width:18px;background:var(--o-500)}
-
-/* ---------- FAQ (come move38lab.com) ---------- */
-.faq .h2 strong{color:#8A8378}
-.faq-list{margin-top:34px;border-top:1px solid var(--line)}
-.fg{border-bottom:1px solid var(--line)}
-.fg-head{width:100%;text-align:left;display:flex;align-items:center;gap:16px;padding:22px 0}
-.fg-head .tx{flex:1}
-.fg-head h3{font-size:22px;font-weight:300;letter-spacing:-.035em;line-height:1.15}
-.fg-head p{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.35}
-.pm{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--faint);display:grid;place-items:center;transition:all .35s var(--ease);background:transparent}
-.pm svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;transition:transform .35s var(--ease)}
-.fg.open > .fg-head .pm{background:var(--ink);border-color:var(--ink);color:#fff}
-.fg.open > .fg-head .pm svg{transform:rotate(45deg)}
-.fg-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
-.fg.open > .fg-body{grid-template-rows:1fr}
-.fg-body > div{overflow:hidden}
-.fq{margin-left:20px;border-top:1px solid var(--line)}
-.fq-head{width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:17px 0}
-.fq-head > span:first-child{flex:1;font-size:16.5px;line-height:1.3}
-.fq-head .pm{width:36px;height:36px}
-.fq.open .fq-head .pm{background:var(--ink);border-color:var(--ink);color:#fff}
-.fq.open .fq-head .pm svg{transform:rotate(45deg)}
-.fq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
-.fq.open .fq-body{grid-template-rows:1fr}
-.fq-body > div{overflow:hidden}
-.fq-body p{font-size:15px;color:var(--ink-2);padding:0 48px 18px 0;line-height:1.5}
-.fg-body .pad{height:10px}
+/* ---------- domande ---------- */
+.faq-list{margin-top:28px;display:grid;gap:10px}
+.fg{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.fg::before{content:"";position:absolute;left:0;top:22px;width:3px;height:0;border-radius:0 3px 3px 0;background:var(--o);transition:height .35s var(--ease)}
+.fg.open{border-color:var(--line-2);box-shadow:var(--sh)}
+.fg.open::before{height:32px}
+.fg-head{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:17px 16px;text-align:left}
+.fg-num{width:32px;height:32px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;transition:background .3s,color .3s}
+.fg.open .fg-num{background:var(--o-l);color:var(--o-d)}
+.fg-head h3{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.fg-head p{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.chev{width:20px;height:20px;fill:none;stroke:var(--ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease),stroke .3s;flex:none}
+.fg.open > .fg-head .chev{transform:rotate(180deg);stroke:var(--o-d)}
+.fg-body,.fq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.fg.open > .fg-body,.fq.open > .fq-body{grid-template-rows:1fr}
+.fg-body > div,.fq-body > div{overflow:hidden}
+.fq{margin:0 16px;border-top:1px solid var(--line)}
+.fq-head{width:100%;display:flex;align-items:flex-start;gap:12px;padding:15px 0;text-align:left;font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.38}
+.fq-head span{flex:1}
+.fq-head .chev{width:18px;height:18px;margin-top:2px}
+.fq.open .fq-head{color:var(--o-dd)}
+.fq.open .fq-head .chev{transform:rotate(180deg);stroke:var(--o-d)}
+.fq-body p{font-size:15px;color:var(--ink-2);line-height:1.55;margin:0 0 16px;padding-left:14px;border-left:2px solid var(--o-l2)}
+.fg-body .pad{height:4px}
 
 /* ---------- chiusura ---------- */
-.closing{padding:96px 0 40px;text-align:center}
-.closing .logos{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto}
-.closing .logos img.oab{height:52px;width:auto}
-.closing .logos .x{font-size:18px;color:var(--faint);font-weight:300}
-.closing .logos img.m38{height:48px;width:auto}
-.closing h2{font-size:30px;font-weight:300;letter-spacing:-.045em;line-height:1.12;margin-top:34px}
-.closing h2 strong{font-weight:600}
-.closing p{color:var(--ink-2);margin:12px auto 0;max-width:26em;font-size:16px}
-.closing .btns{justify-content:center}
-.foot{padding:30px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line);margin-top:70px}
-.foot a{color:var(--ink)}
+.closing{padding:16px 0 0;text-align:center}
+.logos{display:flex;align-items:center;justify-content:center;gap:20px}
+.logos .oab{height:48px;width:auto}
+.logos .m38{height:44px;width:auto}
+.logos .x{width:1px;height:38px;background:var(--line-2)}
+.closing h2{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.16;margin-top:32px}
+.closing h2 span{display:block;color:var(--ink-3);font-weight:700}
+.closing p{color:var(--ink-2);margin:12px auto 0;max-width:26em;font-size:15.5px}
+.closing .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.foot{padding:28px var(--pad) calc(36px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line);margin-top:72px}
+.foot a{color:var(--ink);font-weight:600}
 
 /* ---------- modulo ---------- */
-.sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(17,17,17,.42);opacity:0;pointer-events:none;transition:opacity .35s}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--bg);border-radius:28px 28px 0 0;padding:10px var(--pad) calc(24px + env(safe-area-inset-bottom));max-height:92svh;overflow-y:auto;transform:translateY(105%);transition:transform .5s var(--ease)}
+.sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.4);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--bg);border-radius:24px 24px 0 0;padding:10px var(--pad) calc(24px + env(safe-area-inset-bottom));max-height:92svh;overflow-y:auto;transform:translateY(105%);transition:transform .45s var(--ease)}
 .sheet-open .sheet-bg{opacity:1;pointer-events:auto}
 .sheet-open .sheet{transform:none}
-.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--faint);margin:0 auto 18px}
-.sheet h3{font-size:26px;font-weight:300;letter-spacing:-.04em;line-height:1.1}
-.sheet h3 strong{font-weight:600}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:var(--line-2);margin:0 auto 18px}
+.sheet h3{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;padding-right:44px}
+.sheet h3 span{color:var(--o-d)}
 .sheet .sub{font-size:14.5px;color:var(--ink-2);margin-top:8px}
 .fld{display:block;margin-top:14px}
-.fld span{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:6px}
-.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fld span{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;font-weight:500;background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E877D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
 .fld textarea{min-height:84px;resize:vertical}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--o-400);box-shadow:0 0 0 4px rgba(240,127,10,.14)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--o);box-shadow:0 0 0 3px rgba(238,122,12,.15)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);margin-top:16px;line-height:1.4}
-.chk input{margin-top:2px;width:18px;height:18px;accent-color:var(--o-500);flex:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);margin-top:16px;line-height:1.45}
+.chk input{margin-top:1px;width:18px;height:18px;accent-color:var(--o);flex:none}
 .sheet .btn{width:100%;margin-top:18px}
-.sheet .close{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#ECE8E0;display:grid;place-items:center}
-.sheet .close svg{width:16px;height:16px;stroke:var(--ink);stroke-width:1.8}
-.done-box{display:none;text-align:center;padding:30px 0 10px}
-.done-box .tick{width:64px;height:64px;border-radius:50%;background:var(--o-500);display:grid;place-items:center;margin:0 auto 18px}
-.done-box .tick svg{width:28px;height:28px;stroke:#fff;stroke-width:2.4;fill:none}
+.sheet .close{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.sheet .close svg{width:15px;height:15px;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.done-box{display:none;text-align:center;padding:24px 0 6px}
+.done-box .tick{width:56px;height:56px;border-radius:50%;background:var(--o);display:grid;place-items:center;margin:0 auto 16px}
+.done-box .tick svg{width:24px;height:24px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done-box h3{padding-right:0}
+.done-box pre{text-align:left;white-space:pre-wrap;font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;user-select:all}
 .sent .form-box{display:none}.sent .done-box{display:block}
 
-@media (min-width:760px){
-  .hero h1{font-size:64px}.h2{font-size:46px}.vision .ink{font-size:38px}.vision .ink+.ink{font-size:28px}
-  .sheet{left:50%;right:auto;width:520px;transform:translate(-50%,105%);border-radius:28px;bottom:24px}
+@media (min-width:860px){
+  :root{--pad:28px}
+  .wrap{max-width:760px}
+  .h2{font-size:42px}
+  .hero h1{font-size:56px}
+  .hero .btn-hero{width:auto;display:inline-flex;padding:0 36px}
+  .vision .ink{font-size:34px}.vision .ink+.ink{font-size:26px}
+  .sec{padding:120px 0}
+  .stat .n{font-size:48px}
+  .tri-box svg,.onto svg{max-width:520px;margin:0 auto}
+  .aud-tabs{grid-template-columns:repeat(4,1fr)}
+  .aud-tab:nth-child(-n+2){border-bottom:0}
+  .aud-tab:nth-child(odd){border-right:0}
+  .aud-tab:not(:last-child){border-right:1px solid var(--line)}
+  .menu-list .ml{font-size:24px}
+  .sheet{left:50%;right:auto;width:540px;transform:translate(-50%,110%);border-radius:24px;bottom:24px}
   .sheet-open .sheet{transform:translate(-50%,0)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}.hero h1 .word{opacity:1;transform:none;filter:none}.layer{opacity:1;transform:none}
+  .rv{opacity:1;transform:none}.layer{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.toggle('anim',!matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 
 <!-- ============ HEADER ============ -->
 <header class="hdr" id="hdr">
-  <div class="wrap">
-    <a href="#top" class="brand" aria-label="Occhio al Bando, torna all'inizio"><img src="assets/occhio-logo.png" alt="Occhio al Bando"></a>
-    <a href="#prova" class="pill-cta"><span class="dot"></span>Prova gratis</a>
-    <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><i></i><i></i></button>
+  <div class="wrap hdr-in">
+    <a href="#top" class="brand" aria-label="Occhio al Bando, torna all'inizio"><img class="logo-img" src="assets/occhio-logo.png" alt="Occhio al Bando"></a>
+    <a href="#prova" class="pill">Inizia ora</a>
+    <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
+  <div class="hdr-bar"><i id="progress"></i></div>
 </header>
 <nav class="menu" id="menu" aria-label="Menu">
-  <a href="#visione">Visione</a>
-  <a href="#come-funziona">Come funziona</a>
-  <a href="#per-chi">Per chi</a>
-  <a href="#tecnologia">Tecnologia</a>
-  <a href="#faq">Domande</a>
-  <a href="#contatti">Contatti</a>
-  <div class="menu-foot">Realizzato con <a href="https://move38lab.com" target="_blank" rel="noopener">Move38 Lab</a></div>
+  <div class="wrap menu-in">
+    <div class="menu-k">Indice</div>
+    <ol class="menu-list">
+      <li><a href="#visione"><span class="mn">01</span><span class="ml">Il progetto</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#come-funziona"><span class="mn">02</span><span class="ml">Il metodo</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#per-chi"><span class="mn">03</span><span class="ml">A chi serve</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#prova"><span class="mn">04</span><span class="ml">Prova gratuita</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#tecnologia"><span class="mn">05</span><span class="ml">Tecnologia</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#faq"><span class="mn">06</span><span class="ml">Domande</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#contatti"><span class="mn">07</span><span class="ml">Contatti</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    </ol>
+    <div class="menu-foot">
+      <a href="#prova" class="btn btn-orange">Inizia gratis</a>
+      <p>Realizzato con <a href="https://move38lab.com" target="_blank" rel="noopener">Move38 Lab</a></p>
+    </div>
+  </div>
 </nav>
 
 <main id="top">
 
-<!-- ============ HERO ============ -->
+<!-- ============ HERO (segnaposto: si sostituisce con la variante scelta) ============ -->
 <section class="hero" id="hero">
-  <div class="glow"></div><div class="glow b"></div>
-  <div class="wrap">
-    <span class="status rv"><b></b>Online da ottobre 2026</span>
-    <img class="hero-logo rv" style="--d:80ms" src="assets/occhio-logo.png" alt="Occhio al Bando">
-    <h1 id="h1"><span class="word">L'ufficio</span> <span class="word">bandi</span> <span class="word">che</span> <strong><span class="word">impara</span> <span class="word">il</span> <span class="word">mestiere.</span></strong></h1>
-    <p class="rv" style="--d:500ms">Legge ogni bando appena esce, lo confronta con gli enti che segui e prepara la pratica. Il progettista decide e firma. A ogni correzione, diventa più preciso.</p>
-    <div class="btns rv" style="--d:650ms">
-      <a href="#prova" class="btn btn-orange">Prova 14 giorni gratis</a>
-      <a href="#come-funziona" class="btn btn-ghost">Come funziona</a>
+  <div class="wrap hero-in">
+    <div class="h-pill in" style="--d:.2s">Paghi a risultato, nessun canone mensile</div>
+    <h1 data-split>Un ufficio bandi per ogni ente, anche il più piccolo.</h1>
+    <p class="sub in" style="--d:.75s">Occhio al Bando legge ogni bando appena esce, lo abbina agli enti che segui e prepara la pratica. Il progettista decide e firma.</p>
+    <a class="btn btn-hero in" style="--d:.9s" href="#prova">Inizia gratis</a>
+  </div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="frame">
+      <canvas class="px" id="hero-px" aria-hidden="true"></canvas>
+      <div class="bcard">
+        <div class="bc-top"><span class="tag">Nuovo bando</span><span class="ex">Esempio</span></div>
+        <div class="bc-title">Bando per progetti di inclusione sociale 2027</div>
+        <div class="bc-meta"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4.5" width="14" height="12.5" rx="2.5"/><path d="M3 8.5h14M7 2.5v3.5M13 2.5v3.5"/></svg>Scadenza 31 marzo 2027, ore 12:00</div>
+        <div class="bc-read"><div class="bc-status"><span class="s1">Lettura in corso</span><span class="s2">Letto in circa 1 minuto</span></div><div class="bc-prog"><i></i></div></div>
+        <ul class="req">
+          <li style="--i:0"><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Ente del Terzo settore iscritto al RUNTS</li>
+          <li style="--i:1"><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Sede operativa nella regione</li>
+          <li class="todo" style="--i:2"><span class="ic"></span>Un partner di progetto<em>Da verificare</em></li>
+        </ul>
+      </div>
     </div>
-    <div class="scroll-hint rv" style="--d:800ms"><span></span>Scorri</div>
   </div>
 </section>
 
 <!-- ============ VISIONE ============ -->
 <section class="vision" id="visione">
   <div class="wrap">
-    <div class="label rv">La visione</div>
+    <div class="eyebrow rv">La visione</div>
     <p class="ink" data-ink>Una finanza agevolata che <mark>apre l'accesso ai fondi</mark> anche agli enti più piccoli del terzo settore. Progetti di qualità più alta e più personalizzati, perché <mark>l'ente e il progettista lavorano più vicini.</mark></p>
     <p class="ink" data-ink>E oltre i bandi: rendere più efficienti molti altri lavori d'ufficio, perché chi conosce il mestiere dedichi il suo tempo a <mark>ciò che solo una persona può fare.</mark></p>
   </div>
 </section>
 
 <!-- ============ IL PROBLEMA ============ -->
-<section class="sec" id="problema" style="padding-top:20px">
+<section class="sec" id="problema" style="padding-top:8px">
   <div class="wrap">
-    <div class="label rv">Il problema</div>
-    <h2 class="h2 rv" style="--d:60ms">I fondi ci sono. <strong>Manca il tempo per prepararne le domande.</strong></h2>
+    <div class="eyebrow rv">Il problema</div>
+    <h2 class="h2 rv" style="--d:60ms">I fondi ci sono. <span>Manca il tempo per prepararne le domande.</span></h2>
     <div class="stats">
-      <div class="stat o rv" style="--d:0ms"><div class="n" data-count="85.2" data-dec="1" data-suffix="%">0%</div><p>delle istituzioni non profit italiane non ha dipendenti</p></div>
-      <div class="stat rv" style="--d:90ms"><div class="n"><span data-count="6">0</span><small> su 8</small></div><p>enti rinunciano a partecipare a un bando</p><div class="src">Questionario a 8 enti</div></div>
-      <div class="stat rv" style="--d:0ms"><div class="n" data-count="49">0</div><p>Centri di servizio per il volontariato in Italia</p></div>
-      <div class="stat rv" style="--d:90ms"><div class="n"><small>circa </small><span data-count="3000" data-sep="1">0</span></div><p>enti seguiti, in media, da ogni CSV</p></div>
-      <div class="stat wide rv"><div class="n"><small>circa </small><span data-count="39000" data-sep="1">0</span><small> €</small></div><p>di lavoro risparmiato ogni anno da un CSV che usa Occhio al Bando</p><div class="src">Stima del nostro piano, da verificare con i primi clienti</div></div>
+      <div class="stat accent rv"><div class="pre">&nbsp;</div><div class="n" data-count="85.2" data-dec="1" data-suffix="%">0%</div><p>delle istituzioni non profit italiane non ha dipendenti</p></div>
+      <div class="stat rv" style="--d:80ms"><div class="pre">&nbsp;</div><div class="n"><span data-count="6">0</span><small> su 8</small></div><p>enti rinunciano a partecipare a un bando</p></div>
+      <div class="stat rv"><div class="pre">&nbsp;</div><div class="n" data-count="49">0</div><p>Centri di servizio per il volontariato (CSV) in Italia</p></div>
+      <div class="stat rv" style="--d:80ms"><div class="pre">circa</div><div class="n"><span data-count="3000" data-sep="1">0</span></div><p>enti seguiti, in media, da ogni CSV</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ COME FUNZIONA ============ -->
-<section class="sec" id="come-funziona" style="padding-top:40px">
+<section class="sec" id="come-funziona" style="padding-top:8px">
   <div class="wrap">
-    <div class="label rv">Come funziona</div>
-    <h2 class="h2 rv" style="--d:60ms">Dal bando alla pratica. <strong>La firma resta tua.</strong></h2>
-    <div class="flow" id="flow">
-      <div class="rail"><i></i></div>
-      <div class="step"><div class="node"><svg viewBox="0 0 24 24"><path d="M4 5h11l5 5v9H4z"/><path d="M15 5v5h5M8 13h8M8 16h5"/></svg></div>
-        <div class="card"><h3>Legge <small>01</small></h3><p>Ogni bando, appena esce. Estrae requisiti, scadenze e spese ammissibili, e per ogni dato indica la pagina da cui viene.</p><span class="chip">circa 1 minuto, meno di 4 centesimi a bando</span></div></div>
-      <div class="step"><div class="node"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5l5 5M17 7h-4M7 17v-4"/></svg></div>
-        <div class="card"><h3>Abbina <small>02</small></h3><p>Confronta il bando con il profilo di ogni ente che segui e spiega perché è adatto o no. Se manca una prova, lo dice.</p></div></div>
-      <div class="step"><div class="node"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M9 11l2 2 4-4M9 17h6"/></svg></div>
-        <div class="card"><h3>Prepara <small>03</small></h3><p>Mette in fila la pratica: documenti, checklist, scadenze. Ogni ente ha il suo profilo e un canale diretto con il progettista.</p></div></div>
-      <div class="step"><div class="node"><svg viewBox="0 0 24 24"><path d="M4 19c3-1 4-6 7-6s2 4 5 4 4-3 4-3"/><path d="M14 4l6 6-8 8H6v-6z" transform="scale(.6) translate(10 0)"/></svg></div>
-        <div class="card"><h3>Il progettista decide e firma <small>04</small></h3><p>Controlla, corregge, approva. Nessuna domanda parte senza una persona.</p></div></div>
-      <div class="step loop"><div class="node"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
-        <div class="card"><h3>Impara <small>sempre</small></h3><p>Le correzioni del progettista, gli esiti delle domande e i segnali d'uso diventano memoria. Così, pratica dopo pratica, lavora in modo più autonomo e propone prima di essere chiamato.</p></div></div>
-    </div>
+    <div class="eyebrow rv">Come funziona</div>
+    <h2 class="h2 rv" style="--d:60ms">Dal bando alla pratica.</h2>
+    <ol class="steps" id="steps">
+      <li class="st rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+        <div class="bd"><div class="k">Passo 01</div><h3>Legge</h3><p>Ogni bando, appena esce: requisiti, scadenze e spese ammissibili, con la pagina da cui viene ogni dato.</p><span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>circa 1 minuto · meno di 4 centesimi</span></div>
+      </li>
+      <li class="st rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></div>
+        <div class="bd"><div class="k">Passo 02</div><h3>Abbina</h3><p>Confronta il bando con il profilo di ogni ente e spiega perché è adatto. Se manca una prova, lo dice.</p></div>
+      </li>
+      <li class="st rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg></div>
+        <div class="bd"><div class="k">Passo 03</div><h3>Prepara</h3><p>Documenti, checklist e scadenze della pratica, in un unico posto.</p></div>
+      </li>
+      <li class="st rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="bd"><div class="k">Passo 04</div><h3>Il progettista decide e firma</h3><p>Controlla, corregge, approva. Nessuna domanda parte senza una persona.</p></div>
+      </li>
+      <li class="st loop rv">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <div class="bd"><div class="k">Ciclo continuo</div><h3>Impara</h3><p>Correzioni, esiti e segnali d'uso diventano memoria. Pratica dopo pratica lavora in modo più autonomo e propone prima di essere chiamato.</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ TRIANGOLO ============ -->
-<section class="sec" id="sistema" style="padding-top:40px">
+<!-- ============ TRE POLI ============ -->
+<section class="sec" id="sistema" style="padding-top:8px">
   <div class="wrap">
-    <div class="label rv">Il sistema</div>
-    <h2 class="h2 rv" style="--d:60ms">Tre poli, <strong>un sistema che si alimenta da solo.</strong></h2>
-    <div class="tri-box rv" style="--d:120ms">
-      <svg class="tri" id="tri" viewBox="0 0 340 320" role="img" aria-label="Schema dei tre poli: Occhio al Bando, chi accompagna gli enti, gli enti, con gli scambi tra loro">
-        <defs>
-          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#B9B3A9"/></marker>
-          <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#F07F0A"/></marker>
-        </defs>
-        <!-- lato sinistro: accompagna <-> OaB -->
-        <g class="e" data-p="O A"><path id="pL1" class="edge" d="M83 223 Q88 146 149 101" marker-start="url(#ag)"/><text class="lbl" dy="-5"><textPath href="#pL1" startOffset="50%" text-anchor="middle">più produttività</textPath></text></g>
-        <g class="e" data-p="O A"><path id="pL2" class="edge hot" d="M83 223 Q144 178 149 101" marker-end="url(#ao)"/><path class="flowdash" d="M83 223 Q144 178 149 101"/><text class="lbl hot" dy="14"><textPath href="#pL2" startOffset="50%" text-anchor="middle">parte del compenso</textPath></text></g>
-        <!-- lato destro: OaB <-> enti -->
-        <g class="e" data-p="O E"><path id="pR1" class="edge" d="M191 101 Q252 146 257 223" marker-end="url(#ag)"/><text class="lbl" dy="-5"><textPath href="#pR1" startOffset="50%" text-anchor="middle">servizi AI</textPath></text></g>
-        <g class="e" data-p="O E"><path id="pR2" class="edge hot" d="M191 101 Q196 178 257 223" marker-start="url(#ao)"/><path class="flowdash" d="M257 223 Q196 178 191 101"/><text class="lbl hot" dy="14"><textPath href="#pR2" startOffset="50%" text-anchor="middle">dati</textPath></text></g>
-        <!-- base: accompagna <-> enti -->
-        <g class="e" data-p="A E"><path id="pB1" class="edge" d="M108 254 Q170 230 232 254" marker-end="url(#ag)"/><text class="lbl" dy="-5"><textPath href="#pB1" startOffset="50%" text-anchor="middle">progetti e fondi</textPath></text></g>
-        <g class="e" data-p="A E"><path id="pB2" class="edge" d="M108 272 Q170 300 232 272" marker-start="url(#ag)"/><text class="lbl" dy="14"><textPath href="#pB2" startOffset="50%" text-anchor="middle">compenso</textPath></text></g>
-        <!-- poli -->
-        <g class="pole center" data-k="O"><circle cx="170" cy="62" r="44"/><text x="170" y="59">Occhio</text><text x="170" y="73">al Bando</text></g>
-        <g class="pole" data-k="A"><circle cx="62" cy="262" r="44"/><text x="62" y="255">Chi</text><text x="62" y="268">accompagna</text><text class="s" x="62" y="281">CSV, progettisti</text></g>
-        <g class="pole" data-k="E"><circle cx="278" cy="262" r="44"/><text x="278" y="258">Enti</text><text class="s" x="278" y="272">del terzo settore</text></g>
-      </svg>
-      <div class="hint-tap">Tocca un polo per vedere i suoi scambi</div>
-      <div class="tri-legend"><span><i></i>Cosa arriva a Occhio al Bando</span><span><i class="g"></i>Gli altri scambi</span></div>
+    <div class="eyebrow rv">Il sistema</div>
+    <h2 class="h2 rv" style="--d:60ms">Tre poli, <span>un sistema che si alimenta da solo.</span></h2>
+    <div class="tri-box rv" style="--d:100ms">
+      <svg class="tri" id="tri" viewBox="0 0 360 352" role="img" aria-label="Schema dei tre poli: progettisti, enti del terzo settore e Occhio al Bando, con gli scambi tra loro"></svg>
+      <div class="tri-legend"><span><i></i>Cosa riceve Occhio al Bando</span><span><i class="g"></i>Gli altri scambi</span></div>
+      <div class="tri-info" id="tri-info" aria-live="polite">Tocca un polo per vedere cosa dà e cosa riceve.</div>
     </div>
-    <p class="tri-note rv">Chi accompagna gli enti lavora di più e meglio. Gli enti ricevono progetti e servizi. Occhio al Bando riceve una parte del compenso e i dati di esito, che lo rendono più preciso per tutti.</p>
+    <p class="tri-note rv">I progettisti lavorano di più e meglio. Gli enti ricevono progetti e servizi. Occhio al Bando riceve una parte del compenso e i dati di esito, che lo rendono più preciso per tutti.</p>
   </div>
 </section>
 
-<!-- ============ PER CHI (4 riquadri) ============ -->
-<section class="sec" id="per-chi" style="padding-top:40px">
+<!-- ============ PER CHI ============ -->
+<section class="sec" id="per-chi" style="padding-top:8px">
   <div class="wrap">
-    <div class="label rv">Per chi</div>
-    <h2 class="h2 rv" style="--d:60ms">Oggi il terzo settore. <strong>Domani ogni ufficio.</strong></h2>
-    <div class="aud-tabs rv" style="--d:120ms" role="tablist" aria-label="Per chi">
-      <button class="aud-tab on" role="tab" aria-selected="true" data-i="0"><span class="num">01</span>Terzo settore</button>
-      <button class="aud-tab" role="tab" aria-selected="false" data-i="1"><span class="num">02</span>Finanza agevolata</button>
-      <button class="aud-tab" role="tab" aria-selected="false" data-i="2"><span class="num">03</span>Uffici commerciali</button>
-      <button class="aud-tab" role="tab" aria-selected="false" data-i="3"><span class="num">04</span>Professioni d'ufficio</button>
-    </div>
-    <div class="aud-card rv" style="--d:180ms" id="aud">
-      <div class="aud-panel on" role="tabpanel">
-        <div class="aud-kicker">Disponibile oggi</div>
-        <p class="aud-lead"><strong>CSV, consorzi e progettisti</strong> che seguono molti enti insieme.</p>
-        <ol class="aud-steps"><li class="aud-step"><span class="d">1</span>Un ufficio bandi completo per ogni ente seguito<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">2</span>Più domande preparate con le stesse persone<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">3</span>Gli enti piccoli ricevono il servizio senza costi<span class="bar"><i></i></span></li></ol>
+    <div class="eyebrow rv">Per chi</div>
+    <h2 class="h2 rv" style="--d:60ms">Oggi il terzo settore. <span>Domani ogni ufficio.</span></h2>
+    <div class="aud rv" style="--d:100ms" id="aud">
+      <div class="aud-tabs" role="tablist" aria-label="Per chi">
+        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">01</span><span class="t">Terzo settore</span></button>
+        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">02</span><span class="t">Finanza agevolata</span></button>
+        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">03</span><span class="t">Uffici commerciali</span></button>
+        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">04</span><span class="t">Professioni d'ufficio</span></button>
       </div>
-      <div class="aud-panel" role="tabpanel">
-        <div class="aud-kicker later">In prospettiva</div>
-        <p class="aud-lead">Consulenti e imprese che cercano <strong>come finanziare un progetto.</strong></p>
-        <ol class="aud-steps"><li class="aud-step"><span class="d">1</span>Bandi e agevolazioni per le imprese<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">2</span>Ricerca di capitali per i progetti<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">3</span>Stesso motore, stessa ontologia di dominio<span class="bar"><i></i></span></li></ol>
+      <div class="aud-panels">
+        <div class="aud-panel" role="tabpanel">
+          <span class="badge">Disponibile oggi</span>
+          <p class="aud-lead"><strong>CSV, consorzi e progettisti</strong> che seguono molti enti insieme.</p>
+          <ol class="aud-steps"><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Un ufficio bandi completo per ogni ente seguito</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Più domande preparate con le stesse persone</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Gli enti piccoli ricevono il servizio senza costi</li></ol>
+        </div>
+        <div class="aud-panel" role="tabpanel">
+          <span class="badge later">In prospettiva</span>
+          <p class="aud-lead">Consulenti e imprese che cercano <strong>come finanziare un progetto.</strong></p>
+          <ol class="aud-steps"><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Bandi e agevolazioni per le imprese</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Ricerca di capitali per i progetti</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Stesso motore, stessa ontologia di dominio</li></ol>
+        </div>
+        <div class="aud-panel" role="tabpanel">
+          <span class="badge later">In prospettiva</span>
+          <p class="aud-lead">Uffici commerciali che cercano <strong>i clienti giusti, al momento giusto.</strong></p>
+          <ol class="aud-steps"><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Segnali letti ogni giorno, non a campione</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Abbinamento tra offerta e potenziali clienti</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Contatti preparati, decisi da una persona</li></ol>
+        </div>
+        <div class="aud-panel" role="tabpanel">
+          <span class="badge later">In prospettiva</span>
+          <p class="aud-lead">Ogni lavoro d'ufficio <strong>che si può osservare, misurare e automatizzare.</strong></p>
+          <ol class="aud-steps"><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Si osserva il lavoro com'è fatto oggi</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Si misura dove si perde tempo</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Si automatizza, con l'esperto che corregge</li></ol>
+        </div>
       </div>
-      <div class="aud-panel" role="tabpanel">
-        <div class="aud-kicker later">In prospettiva</div>
-        <p class="aud-lead">Uffici commerciali che cercano <strong>i clienti giusti, al momento giusto.</strong></p>
-        <ol class="aud-steps"><li class="aud-step"><span class="d">1</span>Segnali letti ogni giorno, non a campione<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">2</span>Abbinamento tra offerta e potenziali clienti<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">3</span>Contatti preparati, decisi da una persona<span class="bar"><i></i></span></li></ol>
-      </div>
-      <div class="aud-panel" role="tabpanel">
-        <div class="aud-kicker later">In prospettiva</div>
-        <p class="aud-lead">Ogni lavoro d'ufficio <strong>che si può osservare, misurare e automatizzare.</strong></p>
-        <ol class="aud-steps"><li class="aud-step"><span class="d">1</span>Si osserva il lavoro com'è fatto oggi<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">2</span>Si misura dove si perde tempo<span class="bar"><i></i></span></li><li class="aud-step"><span class="d">3</span>Si automatizza, con l'esperto che corregge<span class="bar"><i></i></span></li></ol>
-      </div>
-      <p class="aud-foot" id="aud-foot">Oggi lavoriamo con il terzo settore. Gli altri ambiti usano lo stesso metodo e sono la nostra direzione.</p>
+      <p class="aud-foot">Oggi lavoriamo con il terzo settore. Gli altri ambiti usano lo stesso metodo e sono la nostra direzione.</p>
     </div>
   </div>
 </section>
@@ -492,104 +566,83 @@ section{position:relative;scroll-margin-top:72px}
 <section class="trial" id="prova">
   <div class="wrap">
     <div class="trial-card rv">
-      <div class="label">Prova gratuita</div>
+      <div class="eyebrow">Prova gratuita</div>
       <div class="big">14<small>giorni</small></div>
-      <h2>Provalo sul tuo lavoro, <strong>non su una demo.</strong></h2>
+      <h2>Provalo sul tuo lavoro, <span>non su una demo.</span></h2>
       <p>Mettiamo a disposizione Occhio al Bando per una collaborazione gratuita di 14 giorni, sui tuoi enti e sui bandi che ti interessano.</p>
       <ul class="trial-list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Lo configuriamo insieme a te, sui tuoi enti</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Ti seguiamo per tutta la prova</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>I dati restano tuoi, e alla fine decidi tu se continuare</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Lo configuriamo insieme a te, sui tuoi enti</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Ti seguiamo per tutta la prova</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Alla fine decidi tu se continuare</li>
       </ul>
       <button class="btn" data-open-sheet>Richiedi la prova gratuita</button>
-      <div class="fine">Ti ricontattiamo per fissare l'avvio.</div>
+      <div class="fine">Ti ricontattiamo noi.</div>
     </div>
   </div>
 </section>
 
 <!-- ============ TECNOLOGIA ============ -->
-<section class="sec" id="tecnologia" style="padding-top:20px">
+<section class="sec" id="tecnologia" style="padding-top:8px">
   <div class="wrap">
-    <div class="label rv">Tecnologia</div>
-    <h2 class="h2 rv" style="--d:60ms">Un'ontologia del mestiere. <strong>Ogni pezzo collegato agli altri.</strong></h2>
+    <div class="eyebrow rv">Tecnologia</div>
+    <h2 class="h2 rv" style="--d:60ms">Un'ontologia del mestiere. <span>Ogni pezzo collegato agli altri.</span></h2>
     <p class="lead rv" style="--d:100ms">Bandi, enti, pratiche ed esiti non sono documenti sparsi: sono oggetti collegati, con le loro regole. È questo che permette al sistema di ragionare come chi fa il mestiere.</p>
     <div class="onto rv" style="--d:140ms">
-      <div class="onto-head"><span>Ontologia di dominio</span><b id="onto-count">14 oggetti</b></div>
-      <svg id="onto" viewBox="0 0 340 380" role="img" aria-label="Ontologia: bandi, requisiti, enti, pratiche, progettisti ed esiti collegati tra loro"></svg>
+      <svg id="onto" viewBox="0 0 340 344" role="img" aria-label="Ontologia: bando, ente, moduli AI e lavoro, collegati tra loro"></svg>
       <div class="onto-legend"><span><i></i>Dati</span><span><i class="m"></i>Moduli AI</span><span><i class="p"></i>Persone</span></div>
-      <div class="onto-info" id="onto-info"><div class="k">Tocca un oggetto</div><h4>Come si collega tutto</h4><p>Ogni nodo è un oggetto che il sistema conosce. Toccane uno per vedere cosa fa e con cosa è collegato.</p></div>
+      <div class="onto-info" id="onto-info" aria-live="polite"></div>
     </div>
 
     <div class="berg" id="berg">
-      <div class="label">I livelli</div>
-      <h3>Un'intelligenza <strong>incrementale, proprietaria, specifica.</strong></h3>
-      <div class="berg-stack">
-        <div class="layer l0" style="--w:54%;--d:0ms">Ufficio agentico autonomo<small>quello che vedi e usi</small></div>
-        <div class="water"></div>
-        <div class="layer l1" style="--w:72%;--d:120ms">Apprendimento continuo<small>correzioni, esiti, segnali d'uso</small></div>
-        <div class="layer l2" style="--w:84%;--d:240ms">Memoria proprietaria<small>quello che il sistema ha imparato</small></div>
-        <div class="layer l3" style="--w:94%;--d:360ms">Ontologia di dominio<small>bandi, enti, requisiti, pratiche</small></div>
-        <div class="layer l4" style="--w:100%;--d:480ms">LLM generalisti<small>modelli di base, sostituibili</small></div>
+      <div class="eyebrow">I livelli</div>
+      <h3>Un'intelligenza <span>incrementale, proprietaria, specifica.</span></h3>
+      <div class="berg-box">
+        <div class="berg-cap">Quello che usi</div>
+        <div class="berg-stack">
+          <div class="layer l0" style="--w:62%;--d:0ms">Ufficio agentico autonomo<small>legge, abbina, prepara</small></div>
+          <div class="water">Sotto la superficie</div>
+          <div class="layer l1" style="--w:76%;--d:110ms">Apprendimento continuo<small>correzioni, esiti, segnali d'uso</small></div>
+          <div class="layer l2" style="--w:86%;--d:220ms">Memoria proprietaria<small>quello che il sistema ha imparato</small></div>
+          <div class="layer l3" style="--w:94%;--d:330ms">Ontologia di dominio<small>bandi, enti, requisiti, pratiche</small></div>
+          <div class="layer l4" style="--w:100%;--d:440ms">LLM generalisti<small>modelli di base, sostituibili</small></div>
+        </div>
       </div>
     </div>
 
-    <div class="markets">
-      <div class="label rv" style="margin:26px 0 6px">Lo stesso motore, altri mercati</div>
-      <div class="mk rv"><b>01</b>Mondo profit<span>prospettiva</span></div>
-      <div class="mk rv" style="--d:60ms"><b>02</b>Ricerca di capitali<span>prospettiva</span></div>
-      <div class="mk rv" style="--d:120ms"><b>03</b>Outreach nuovi clienti<span>prospettiva</span></div>
-      <div class="mk rv" style="--d:180ms"><b>04</b>Dati aggregati e anonimi<span>prospettiva</span></div>
-    </div>
-
-    <div class="data-note rv"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>I dati sono del cliente.</strong> Il CSV o il consorzio è titolare del trattamento, Occhio al Bando ne è responsabile. Le parti comuni del sistema migliorano solo con il consenso scritto del cliente, e solo in forma anonima e aggregata.</div></div>
+    <div class="data-note rv"><span class="sh"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><strong>I dati sono del cliente.</strong> Il CSV o il consorzio è titolare del trattamento, Occhio al Bando ne è responsabile. Le parti comuni del sistema migliorano solo con il consenso scritto del cliente, e solo in forma anonima e aggregata.</div></div>
   </div>
 </section>
 
-<!-- ============ ROADMAP ============ -->
-<section class="sec" id="roadmap" style="padding-top:30px">
+<!-- ============ DOMANDE ============ -->
+<section class="sec" id="faq" style="padding-top:8px">
   <div class="wrap">
-    <div class="label rv">Dove andiamo</div>
-    <h2 class="h2 rv" style="--d:60ms">Dal Nord-Est <strong>alla rete nazionale.</strong></h2>
-    <div class="road" id="road">
-      <div class="rm now"><div class="when">Ottobre 2026</div><h4>Online</h4><p>Occhio al Bando legge e abbina bandi reali.</p><div class="tag">Fatto</div></div>
-      <div class="rm"><div class="when">Gennaio 2027</div><h4>Il primo pilota</h4><p>Con chi accompagna gli enti, sul lavoro di tutti i giorni.</p><div class="tag">Prossimo passo</div></div>
-      <div class="rm"><div class="when">2027 – 2030</div><h4>La rete dei CSV</h4><p>Da Treviso e Trieste verso i 49 Centri di servizio per il volontariato.</p><div class="tag">Piano</div></div>
-      <div class="rm"><div class="when">Oltre</div><h4>Altri mercati</h4><p>Lo stesso motore per il profit e per altri lavori d'ufficio.</p><div class="tag">Direzione</div></div>
-    </div>
-    <div class="road-dots" id="road-dots"><i class="on"></i><i></i><i></i><i></i></div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="sec faq" id="faq" style="padding-top:30px">
-  <div class="wrap">
-    <div class="label rv" style="color:var(--muted)">FAQ</div>
-    <h2 class="h2 rv" style="--d:60ms">Alcune <strong>domande frequenti</strong>.</h2>
+    <div class="eyebrow rv">Domande</div>
+    <h2 class="h2 rv" style="--d:60ms">Rischi, aspettative, <span>dubbi frequenti.</span></h2>
     <div class="faq-list" id="faq-list">
-      <div class="fg">
-        <button class="fg-head" aria-expanded="false"><span class="tx"><h3>Affidabilità e controllo</h3><p>Errori, responsabilità, chi decide davvero.</p></span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="fg rv">
+        <button class="fg-head" aria-expanded="false"><span class="fg-num">01</span><span><h3>Affidabilità e controllo</h3><p>Errori, responsabilità, chi decide davvero.</p></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="fg-body"><div>
-          <div class="fq"><button class="fq-head"><span>E se l'AI sbaglia un requisito o una scadenza?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Ogni dato estratto riporta la pagina del bando da cui viene, così si controlla in pochi secondi. Quando un requisito non ha una prova, il sistema lo segnala invece di darlo per buono. E nessuna domanda parte senza la firma del progettista.</p></div></div></div>
-          <div class="fq"><button class="fq-head"><span>Sostituisce il progettista?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>No. Toglie il lavoro ripetitivo: leggere, confrontare, mettere in ordine i documenti. Il progettista decide, corregge e firma, e può seguire più enti con la stessa cura.</p></div></div></div>
-          <div class="fq"><button class="fq-head"><span>Chi è responsabile della domanda presentata?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Chi la firma: l'ente e il progettista che lo segue. Occhio al Bando prepara e controlla, ma la decisione finale è sempre di una persona.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>E se l'AI sbaglia un requisito o una scadenza?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Ogni dato estratto riporta la pagina del bando da cui viene, così si controlla in pochi secondi. Quando un requisito non ha una prova, il sistema lo segnala invece di darlo per buono. E nessuna domanda parte senza la firma del progettista.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Sostituisce il progettista?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>No. Toglie il lavoro ripetitivo: leggere, confrontare, mettere in ordine i documenti. Il progettista decide, corregge e firma, e può seguire più enti con la stessa cura.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Chi è responsabile della domanda presentata?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Chi la firma: l'ente e il progettista che lo segue. Occhio al Bando prepara e controlla, ma la decisione finale è sempre di una persona.</p></div></div></div>
           <div class="pad"></div>
         </div></div>
       </div>
-      <div class="fg">
-        <button class="fg-head" aria-expanded="false"><span class="tx"><h3>Risultati e aspettative</h3><p>Cosa aspettarsi, da subito e nel tempo.</p></span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="fg rv" style="--d:60ms">
+        <button class="fg-head" aria-expanded="false"><span class="fg-num">02</span><span><h3>Risultati e aspettative</h3><p>Cosa aspettarsi, da subito e nel tempo.</p></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="fg-body"><div>
-          <div class="fq"><button class="fq-head"><span>Garantisce che i nostri progetti vengano finanziati?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>No, e nessuno può garantirlo. Quello che cambia è il tempo: meno ore per leggere e preparare, più tempo per il contenuto del progetto e per partecipare a bandi a cui oggi si rinuncia.</p></div></div></div>
-          <div class="fq"><button class="fq-head"><span>Quanto tempo ci vuole per vedere un risultato?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Un bando si legge in circa un minuto. Per questo la prova dura 14 giorni: bastano per vedere il sistema al lavoro sui tuoi enti e sui bandi che ti interessano.</p></div></div></div>
-          <div class="fq"><button class="fq-head"><span>Come migliora nel tempo?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Impara dalle correzioni del progettista, dagli esiti delle domande e da come viene usato. Ogni pratica lo rende più preciso e più autonomo sul tuo modo di lavorare.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Garantisce che i nostri progetti vengano finanziati?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>No, e nessuno può garantirlo. Quello che cambia è il tempo: meno ore per leggere e preparare, più tempo per il contenuto del progetto e per partecipare a bandi a cui oggi si rinuncia.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Quanto tempo ci vuole per vedere un risultato?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Un bando si legge in circa un minuto. Per questo la prova dura 14 giorni: bastano per vedere il sistema al lavoro sui tuoi enti e sui bandi che ti interessano.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Come migliora nel tempo?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Impara dalle correzioni del progettista, dagli esiti delle domande e da come viene usato. Ogni pratica lo rende più preciso e più autonomo sul tuo modo di lavorare.</p></div></div></div>
           <div class="pad"></div>
         </div></div>
       </div>
-      <div class="fg">
-        <button class="fg-head" aria-expanded="false"><span class="tx"><h3>Dati e collaborazione</h3><p>Di chi sono i dati, come si prova, cosa resta a te.</p></span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="fg rv" style="--d:120ms">
+        <button class="fg-head" aria-expanded="false"><span class="fg-num">03</span><span><h3>Dati e collaborazione</h3><p>Di chi sono i dati, come si prova, cosa resta a te.</p></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="fg-body"><div>
-          <div class="fq"><button class="fq-head"><span>Di chi sono i dati degli enti?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Del cliente. Il CSV o il consorzio è titolare del trattamento, Occhio al Bando è responsabile del trattamento e li usa solo per il servizio.</p></div></div></div>
-          <div class="fq"><button class="fq-head"><span>I nostri dati aiutano altri clienti?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>Solo se lo autorizzi per iscritto, e solo in forma anonima e aggregata. Senza il tuo consenso, quello che il sistema impara dal tuo lavoro resta tuo.</p></div></div></div>
-          <div class="fq"><button class="fq-head"><span>Serve un team tecnico per usarlo?</span><span class="pm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="fq-body"><div><p>No. Si usa dal browser, anche dal telefono. Durante la prova lo configuriamo insieme a te.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Di chi sono i dati degli enti?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Del cliente. Il CSV o il consorzio è titolare del trattamento, Occhio al Bando è responsabile del trattamento e li usa solo per il servizio.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>I nostri dati aiutano altri clienti?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Solo se lo autorizzi per iscritto, e solo in forma anonima e aggregata. Senza il tuo consenso, quello che il sistema impara dal tuo lavoro resta tuo.</p></div></div></div>
+          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Serve un team tecnico per usarlo?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>No. Si usa dal browser, anche dal telefono. Durante la prova lo configuriamo insieme a te.</p></div></div></div>
           <div class="pad"></div>
         </div></div>
       </div>
@@ -600,15 +653,15 @@ section{position:relative;scroll-margin-top:72px}
 <!-- ============ CHIUSURA ============ -->
 <section class="closing" id="contatti">
   <div class="wrap">
-    <div class="logos rv"><img class="oab" src="assets/occhio-logo.png" alt="Occhio al Bando"><span class="x">×</span><img class="m38" src="assets/move38-logo-black.png" alt="Move38 Lab"></div>
-    <h2 class="rv" style="--d:80ms">Realizzato in collaborazione con <strong>Move38 Lab.</strong></h2>
+    <div class="logos rv"><img class="oab logo-img" src="assets/occhio-logo.png" alt="Occhio al Bando"><span class="x" aria-hidden="true"></span><img class="m38 logo-img" src="assets/move38-logo-black.png" alt="Move38 Lab"></div>
+    <h2 class="rv" style="--d:80ms">Realizzato in collaborazione <span>con Move38 Lab.</span></h2>
     <p class="rv" style="--d:140ms">Intelligenza artificiale su misura, costruita sui dati e sui processi di chi la usa.</p>
     <div class="btns rv" style="--d:200ms">
       <button class="btn btn-dark" data-open-sheet data-mode="contatto">Contattaci</button>
-      <a class="btn btn-ghost" href="https://move38lab.com" target="_blank" rel="noopener">move38lab.com</a>
+      <a class="btn btn-ghost" href="https://move38lab.com" target="_blank" rel="noopener">move38lab.com<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </div>
   </div>
-  <div class="foot wrap">Occhio al Bando · un progetto di <a href="https://move38lab.com" target="_blank" rel="noopener">Move38 Lab</a> · Trieste</div>
+  <div class="foot">Occhio al Bando · un progetto di <a href="https://move38lab.com" target="_blank" rel="noopener">Move38 Lab</a> · Trieste</div>
 </section>
 </main>
 
@@ -618,7 +671,7 @@ section{position:relative;scroll-margin-top:72px}
   <div class="grab"></div>
   <button class="close" id="sheet-close" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="form-box">
-    <h3 id="sheet-title">Richiedi la <strong>prova gratuita</strong></h3>
+    <h3 id="sheet-title">Richiedi la <span>prova gratuita</span></h3>
     <p class="sub" id="sheet-sub">14 giorni di collaborazione gratuita. Lasciaci i tuoi recapiti: ti ricontattiamo per parlarne e fissare l'avvio.</p>
     <form id="form" novalidate>
       <div class="row2">
@@ -633,114 +686,219 @@ section{position:relative;scroll-margin-top:72px}
       <button class="btn btn-orange" type="submit">Invia la richiesta</button>
     </form>
   </div>
-  <div class="done-box"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3>Ultimo passo: <strong>inviaci la richiesta.</strong></h3><p class="sub">Se la tua app di posta si è aperta, premi Invia. Altrimenti copia il testo e mandalo a <b style="user-select:all">team@move38lab.com</b>.</p><pre id="req-text" style="text-align:left;white-space:pre-wrap;font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px;user-select:all"></pre><button class="btn btn-dark" id="copy-req" type="button">Copia il testo</button></div>
+  <div class="done-box"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3>Ultimo passo: <span>inviaci la richiesta.</span></h3><p class="sub">Se la tua app di posta si è aperta, premi Invia. Altrimenti copia il testo e mandalo a <b style="user-select:all">team@move38lab.com</b>.</p><pre id="req-text"></pre><button class="btn btn-dark" id="copy-req" type="button">Copia il testo</button></div>
 </div>
 
 <script>
 (()=>{
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const mk=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
 const CONTACT='team@move38lab.com';
+const root=document.documentElement;
 
-/* header */
-const hdr=$('#hdr');
-const onScroll=()=>hdr.classList.toggle('solid',scrollY>20);
+/* header: sfondo e barra di avanzamento */
+const hdr=$('#hdr'),prog=$('#progress');
+const onScroll=()=>{hdr.classList.toggle('solid',scrollY>12);const h=root.scrollHeight-innerHeight;prog.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-const burger=$('#burger');
-burger.onclick=()=>{const o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')};
-$$('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
 
-/* hero words */
-requestAnimationFrame(()=>setTimeout(()=>{$('#hero').classList.add('go');$$('#h1 .word').forEach((w,i)=>w.style.transitionDelay=(i*70)+'ms')},120));
+/* menu */
+const burger=$('#burger'),menu=$('#menu');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu');root.style.overflow=o?'hidden':''};
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$$('a',menu).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+/* comparsa */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
-/* counters */
+/* contatori */
 const fmt=(v,dec,sep)=>{let s=dec?v.toFixed(dec).replace('.',','):Math.round(v).toString();if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s};
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),sep=el.dataset.sep,suf=el.dataset.suffix||'';if(RM){el.textContent=fmt(to,dec,sep)+suf;return}const t0=performance.now(),D=1400;const tick=t=>{const p=Math.min(1,(t-t0)/D),k=1-Math.pow(1-p,3);el.textContent=fmt(to*k,dec,sep)+suf;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),sep=el.dataset.sep,suf=el.dataset.suffix||'';if(RM){el.textContent=fmt(to,dec,sep)+suf;return}const t0=performance.now(),D=1300;const tick=t=>{const p=Math.min(1,(t-t0)/D),k=1-Math.pow(1-p,3);el.textContent=fmt(to*k,dec,sep)+suf;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
 $$('[data-count]').forEach(el=>cio.observe(el));
 
-/* vision ink */
+/* visione: il testo si annerisce scorrendo */
 const words=[];
 $$('[data-ink]').forEach(p=>{
   const walk=(node,hl)=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){frag.append(t);return}const s=document.createElement('span');s.className='w'+(hl?' hl':'');s.textContent=t;frag.append(s);words.push(s)});n.replaceWith(frag)}else if(n.nodeName==='MARK'){const span=document.createElement('span');span.innerHTML=n.innerHTML;walk(span,true);n.replaceWith(...span.childNodes)}else walk(n,hl)})};
   walk(p,false);
 });
 const vis=$('#visione');
-const ink=()=>{const r=vis.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*0.78-r.top)/(r.height*0.82)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))};
+const ink=()=>{const r=vis.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*0.8-r.top)/(r.height*0.8)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))};
 if(RM)words.forEach(w=>w.classList.add('on'));else{addEventListener('scroll',ink,{passive:true});ink()}
 
-/* flow rail + steps */
-const flow=$('#flow'),rail=$('.rail i',flow),steps=$$('.step',flow);
-const flowF=()=>{const r=flow.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*0.6-r.top)/r.height));rail.style.setProperty('--p',p);steps.forEach(s=>{const sr=s.getBoundingClientRect();s.classList.toggle('on',sr.top<vh*0.6)})};
-addEventListener('scroll',flowF,{passive:true});flowF();
+/* come funziona: i passi si accendono scorrendo */
+const steps=$$('#steps .st');
+const stepF=()=>{const lim=innerHeight*0.62;steps.forEach((s,i)=>{const on=s.getBoundingClientRect().top<lim;s.classList.toggle('on',on);const nx=steps[i+1];s.classList.toggle('past',!!nx&&nx.getBoundingClientRect().top<lim)})};
+addEventListener('scroll',stepF,{passive:true});stepF();
 
-/* triangle */
+/* tre poli */
 const tri=$('#tri');
-$$('.pole',tri).forEach(p=>p.addEventListener('click',()=>{const k=p.dataset.k;const was=p.classList.contains('sel');$$('.pole',tri).forEach(x=>x.classList.remove('sel'));$$('g.e',tri).forEach(g=>g.classList.remove('lit'));if(was){tri.classList.remove('focus');return}p.classList.add('sel');tri.classList.add('focus');$$('g.e',tri).forEach(g=>{if(g.dataset.p.split(' ').includes(k))g.classList.add('lit')})}));
+const C={P:[66,80],E:[294,80],O:[180,290]},R=46,GAP=9,OFF=12;
+const defs=mk('defs',{});
+[['ag','#ABA498'],['ao','#EE7A0C']].forEach(([id,c])=>{const m=mk('marker',{id,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'8',markerHeight:'8',markerUnits:'userSpaceOnUse',orient:'auto'});m.append(mk('path',{d:'M0 0.8L10 5L0 9.2z',fill:c}));defs.append(m)});
+tri.append(defs);
+/* ogni scambio: da, a, coppia canonica, corsia, etichetta, evidenziato, posizione dell'etichetta */
+const X=[
+ ['P','E',['P','E'],-1,['progetti e fondi'],0,{top:1}],
+ ['E','P',['P','E'],1,['compenso'],0,{bottom:1}],
+ ['O','P',['P','O'],1,['più produttività'],0,{y:214,side:'L'}],
+ ['P','O',['P','O'],-1,['parte del','compenso'],1,{y:158,side:'R'}],
+ ['O','E',['E','O'],-1,['servizi AI'],0,{y:214,side:'R'}],
+ ['E','O',['E','O'],1,['dati'],1,{y:206,side:'L'}],
+];
+X.forEach(([from,to,[a,b],lane,lab,hot,pos])=>{
+  const [ax,ay]=C[a],[bx,by]=C[b];const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,o=lane*OFF,d0=R+GAP;
+  const pA=[ax+ux*d0+nx*o,ay+uy*d0+ny*o],pB=[bx-ux*d0+nx*o,by-uy*d0+ny*o];
+  const [s,e]=from===a?[pA,pB]:[pB,pA];
+  const g=mk('g',{class:'e'});g.dataset.p=from+' '+to;
+  g.append(mk('path',{class:'ln'+(hot?' hot':''),d:`M${s[0].toFixed(1)} ${s[1].toFixed(1)}L${e[0].toFixed(1)} ${e[1].toFixed(1)}`,'marker-end':`url(#${hot?'ao':'ag'})`}));
+  const xAt=y=>pA[0]+(y-pA[1])*(pB[0]-pA[0])/(pB[1]-pA[1]);
+  let tx,ty,anchor='middle';
+  if(pos.top||pos.bottom){tx=(pA[0]+pB[0])/2;ty=pos.top?pA[1]-9:pA[1]+18}
+  else{ty=pos.y;const y0=ty-10,y1=ty+(lab.length-1)*14+3;const xs=[xAt(y0),xAt(y1)];if(pos.side==='L'){tx=Math.min(...xs)-11;anchor='end'}else{tx=Math.max(...xs)+11;anchor='start'}}
+  lab.forEach((t,i)=>g.append(mk('text',{class:'lb'+(hot?' hot':''),x:tx.toFixed(1),y:(ty+i*14).toFixed(1),'text-anchor':anchor},t)));
+  tri.append(g);
+});
+const POLES={P:{lines:['Progettisti'],info:'<b>Progettisti.</b> Danno agli enti progetti e fondi, e a Occhio al Bando una parte del compenso. Ricevono il compenso dagli enti e più produttività da Occhio al Bando.'},
+ E:{lines:['Enti del','terzo settore'],info:'<b>Enti del terzo settore.</b> Ricevono progetti e fondi dai progettisti e servizi AI da Occhio al Bando. Danno il compenso ai progettisti e i dati a Occhio al Bando.'},
+ O:{lines:['Occhio','al Bando'],info:'<b>Occhio al Bando.</b> Dà più produttività ai progettisti e servizi AI agli enti. Riceve una parte del compenso e i dati, che lo rendono più preciso per tutti.'}};
+const TRI_DEF='Tocca un polo per vedere cosa dà e cosa riceve.';
+Object.entries(POLES).forEach(([k,p])=>{
+  const [cx,cy]=C[k];const g=mk('g',{class:'pole'+(k==='O'?' oab':''),tabindex:'0',role:'button','aria-label':p.lines.join(' ')});g.dataset.k=k;
+  g.append(mk('circle',{cx,cy,r:R}));
+  const n=p.lines.length;p.lines.forEach((t,i)=>g.append(mk('text',Object.assign({x:cx,y:(cy+4.5+(i-(n-1)/2)*15).toFixed(1)},k==='E'?{style:'font-size:11.5px'}:{}),t)));
+  const act=()=>{const was=g.classList.contains('sel');$$('.pole',tri).forEach(x=>x.classList.remove('sel'));$$('g.e',tri).forEach(x=>x.classList.remove('lit'));
+    if(was){tri.classList.remove('focus');$('#tri-info').textContent=TRI_DEF;return}
+    g.classList.add('sel');tri.classList.add('focus');$$('g.e',tri).forEach(x=>{if(x.dataset.p.split(' ').includes(k))x.classList.add('lit')});$('#tri-info').innerHTML=p.info};
+  g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+  tri.append(g);
+});
 
-/* audience tabs (come move38lab.com) */
+/* per chi: riquadri che avanzano da soli */
 const tabs=$$('.aud-tab'),panels=$$('.aud-panel'),STEP=3200;let ai=0,si=0,timer=null,audVisible=false;
-const foot=$('#aud-foot');
+const track=animate=>{tabs.forEach((t,k)=>{const b=$('.trk i',t);b.style.transition='none';b.style.width=k===ai?(si/3*100)+'%':'0%'});
+  if(animate){const b=$('.trk i',tabs[ai]);b.offsetWidth;b.style.transition=`width ${STEP}ms linear`;b.style.width=((si+1)/3*100)+'%'}};
 const showTab=i=>{ai=i;si=0;tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});panels.forEach((p,k)=>p.classList.toggle('on',k===i));runStep()};
-const runStep=()=>{clearTimeout(timer);const st=$$('.aud-step',panels[ai]);st.forEach((s,k)=>{s.classList.toggle('done',k<si);s.classList.toggle('on',k===si);const b=$('.bar i',s);if(b){b.style.animation='none';b.offsetWidth;b.style.animation=''}});if(!audVisible||RM)return;timer=setTimeout(()=>{si++;if(si>=st.length){showTab((ai+1)%tabs.length)}else runStep()},STEP)};
+const runStep=()=>{clearTimeout(timer);const st=$$('.aud-step',panels[ai]);st.forEach((s,k)=>{s.classList.toggle('done',k<si);s.classList.toggle('on',k===si)});
+  const go=audVisible&&!RM;track(go);if(!go)return;timer=setTimeout(()=>{si++;if(si>=st.length)showTab((ai+1)%tabs.length);else runStep()},STEP)};
 tabs.forEach((t,i)=>t.addEventListener('click',()=>showTab(i)));
-new IntersectionObserver(es=>es.forEach(e=>{audVisible=e.isIntersecting;if(audVisible)runStep();else clearTimeout(timer)}),{threshold:.35}).observe($('#aud'));
+new IntersectionObserver(es=>es.forEach(e=>{audVisible=e.isIntersecting;if(audVisible)runStep();else{clearTimeout(timer);track(false)}}),{threshold:.35}).observe($('#aud'));
 showTab(0);
 
-/* ontology */
-const N=[
- ['bando','Bando','DATO',170,30,'d','Letto appena esce, in circa un minuto e per meno di 4 centesimi. Ogni dato estratto riporta la pagina da cui viene.'],
- ['req','Requisito','DATO',62,96,'d','Ogni condizione del bando diventa un requisito verificabile: chi può partecipare e con quali vincoli.'],
- ['scad','Scadenza','DATO',170,96,'d','Data e ora di ogni termine. Guidano il calendario della pratica.'],
- ['spesa','Spesa ammissibile','DATO',278,96,'d','Cosa si può finanziare e in che misura.'],
- ['prof','Profilo ente','DATO',62,172,'d','Chi è l’ente, dove opera, cosa fa, cosa ha già realizzato: quello che serve per capire se un bando fa al caso suo.'],
- ['abb','Abbinamento','MODULO AI',170,172,'m','Confronta ogni requisito con ogni profilo e spiega il perché di ogni giudizio. Se manca una prova, lo segnala.'],
- ['mem','Memoria','MODULO AI',278,172,'m','Correzioni degli esperti ed esiti delle domande. È la parte che cresce con l’uso e che resta del cliente.'],
- ['ente','Ente','DATO',62,250,'d','Ogni ente ha il suo profilo e un canale diretto con il progettista.'],
- ['prat','Pratica','DATO',170,250,'d','Documenti, checklist e scadenze di una domanda, in un unico posto.'],
- ['prog','Progettista','PERSONA',278,250,'p','Decide, corregge e firma. Ogni correzione diventa un segnale per il sistema.'],
- ['doc','Documento','DATO',62,328,'d','Gli allegati richiesti, raccolti dall’ente e controllati sulla checklist.'],
- ['esito','Esito','DATO',170,328,'d','Finanziata o no: il dato che nessun portale raccoglie e che rende il sistema più preciso.'],
- ['tracce','Segnali d’uso','DATO',278,328,'d','Dove si corregge, dove si rallenta, cosa si cerca: indicazioni per diventare più autonomo e proattivo.'],
+/* ontologia */
+const onto=$('#onto'),info=$('#onto-info');
+const G=[
+ {id:'gb',label:'BANDO',name:'Bando',x:4,y:4,w:160,h:122},
+ {id:'ge',label:'ENTE',name:'Ente',x:176,y:4,w:160,h:122},
+ {id:'ga',label:'MODULI AI',name:'Moduli AI',x:4,y:146,w:332,h:86,ai:1},
+ {id:'gl',label:'LAVORO',name:'Lavoro',x:4,y:254,w:332,h:86},
 ];
-const E=[['bando','req'],['bando','scad'],['bando','spesa'],['req','abb'],['prof','abb'],['ente','prof'],['abb','prat'],['scad','prat'],['spesa','prat'],['prat','doc'],['ente','doc'],['prog','prat'],['prat','esito'],['esito','mem'],['prog','mem'],['tracce','mem'],['mem','abb'],['ente','prog','c']];
-$('#onto-count').textContent=N.length+' oggetti · '+E.length+' relazioni';
-const svg=$('#onto'),NS='http://www.w3.org/2000/svg',W=92,H=40,P={};
-N.forEach(n=>P[n[0]]=n);
-const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-const lines=[];
-E.forEach(([a,b,c],i)=>{const A=P[a],B=P[b];let d;if(c){d=`M${A[3]} ${A[4]+H/2} Q170 ${A[4]+70} ${B[3]} ${B[4]+H/2}`}else{const dx=B[3]-A[3],dy=B[4]-A[4];const sx=A[3]+(Math.abs(dx)>Math.abs(dy)*1.2?Math.sign(dx)*W/2:0),sy=A[4]+(Math.abs(dx)>Math.abs(dy)*1.2?0:Math.sign(dy)*H/2);const ex=B[3]-(Math.abs(dx)>Math.abs(dy)*1.2?Math.sign(dx)*W/2:0),ey=B[4]-(Math.abs(dx)>Math.abs(dy)*1.2?0:Math.sign(dy)*H/2);const mx=(sx+ex)/2,my=(sy+ey)/2;d=`M${sx} ${sy} C${sx} ${my} ${ex} ${my} ${ex} ${ey}`;if(Math.abs(dx)>Math.abs(dy)*1.2)d=`M${sx} ${sy} L${ex} ${ey}`}
-  const p=mk('path',{d,class:'ln'});p.dataset.a=a;p.dataset.b=b;svg.append(p);lines.push(p);
-  if(!RM){const c2=mk('circle',{r:2.2,class:'pulse'});const am=mk('animateMotion',{dur:(2.4+((i*7)%10)/5)+'s',repeatCount:'indefinite',path:d,begin:(i*0.37%2.5)+'s'});c2.append(am);svg.append(c2)}});
+const NW=92,NH=40;
+const N=[
+ {id:'bando',g:'gb',label:'Bando',x:16,y:30,w:136,k:'Bando',d:'Il testo del bando, letto appena esce. Ogni dato estratto riporta la pagina da cui viene.'},
+ {id:'req',g:'gb',label:'Requisiti',x:16,y:76,w:136,k:'Bando',d:'Chi può partecipare, con quali vincoli, entro quali scadenze e con quali spese ammissibili. Ogni condizione diventa verificabile.'},
+ {id:'prof',g:'ge',label:'Profilo dell’ente',x:188,y:30,w:136,k:'Ente',d:'Chi è l’ente, dove opera, cosa fa e cosa ha già realizzato: quello che serve per capire se un bando fa al caso suo.'},
+ {id:'doc',g:'ge',label:'Documenti',x:188,y:76,w:136,k:'Ente',d:'Gli allegati richiesti, raccolti dall’ente e controllati sulla checklist della pratica.'},
+ {id:'lett',g:'ga',label:'Lettura',x:16,y:176,t:'ai',k:'Modulo AI',d:'Legge il bando in circa un minuto e per meno di 4 centesimi, ed estrae requisiti, scadenze e spese ammissibili.'},
+ {id:'abb',g:'ga',label:'Abbinamento',x:124,y:176,t:'ai',k:'Modulo AI',d:'Confronta ogni requisito con il profilo di ogni ente e spiega il perché del giudizio. Se manca una prova, lo segnala.'},
+ {id:'mem',g:'ga',label:'Memoria',x:232,y:176,t:'ai',k:'Modulo AI',d:'Raccoglie correzioni ed esiti. È la parte che cresce con l’uso e rende il sistema più preciso e più autonomo.'},
+ {id:'progt',g:'gl',label:'Progettista',x:16,y:284,t:'per',k:'Persona',d:'Decide, corregge e firma. Ogni sua correzione diventa memoria per il sistema.'},
+ {id:'prat',g:'gl',label:'Pratica',x:124,y:284,k:'Lavoro',d:'Documenti, checklist e scadenze di una domanda, in un unico posto. Ogni ente ha un canale diretto con il progettista.'},
+ {id:'esito',g:'gl',label:'Esito',x:232,y:284,k:'Lavoro',d:'Finanziata o no: il risultato della domanda torna nella memoria e affina gli abbinamenti successivi.'},
+];
+const E2=[
+ ['gb','lett','M62 126V176'],
+ ['gb','abb','M146 126V176'],
+ ['ge','abb','M194 126V176'],
+ ['lett','abb','M108 196H124'],
+ ['mem','abb','M232 196H216'],
+ ['abb','prat','M170 216V284'],
+ ['mem','esito','M278 216V284'],
+ ['progt','prat','M108 304H124'],
+ ['prat','esito','M216 304H232'],
+];
+const NM={};N.forEach(n=>NM[n.id]=n);const GM={};G.forEach(g=>GM[g.id]=g);
+G.forEach(g=>{const e=mk('g',{class:'grp'+(g.ai?' ai':'')});e.append(mk('rect',{x:g.x,y:g.y,width:g.w,height:g.h,rx:14}),mk('text',g.ai?{x:g.x+g.w-12,y:g.y+17,'text-anchor':'end'}:{x:g.x+12,y:g.y+17},g.label));onto.append(e)});
+const cns=[];
+E2.forEach(([a,b,d])=>{const p=mk('path',{class:'cn',d});p.dataset.a=a;p.dataset.b=b;onto.append(p);
+  const m=d.match(/M([\d.]+) ([\d.]+)([VH])([\d.]+)/);const x1=+m[1],y1=+m[2],x2=m[3]==='H'?+m[4]:x1,y2=m[3]==='V'?+m[4]:y1;
+  const d1=mk('circle',{class:'cn-dot',cx:x1,cy:y1,r:2.6}),d2=mk('circle',{class:'cn-dot',cx:x2,cy:y2,r:2.6});[d1,d2].forEach(c=>{c.dataset.a=a;c.dataset.b=b;onto.append(c)});cns.push(p,d1,d2)});
 const nodes={};
-N.forEach(([id,label,type,x,y,k])=>{const g=mk('g',{class:'nd'+(k==='m'?' mod':k==='p'?' per':''),tabindex:0,role:'button','aria-label':label});g.append(mk('rect',{x:x-W/2,y:y-H/2,width:W,height:H,rx:10}));const t1=mk('text',{x,y:y-4,class:'t'});t1.textContent=type;const t2=mk('text',{x,y:y+10});t2.textContent=label;g.append(t1,t2);svg.append(g);nodes[id]=g;
-  const sel=()=>{const was=g.classList.contains('sel');Object.values(nodes).forEach(n=>n.classList.remove('sel','dim'));lines.forEach(l=>l.classList.remove('lit'));if(was){$('#onto-info').innerHTML='<div class="k">Tocca un oggetto</div><h4>Come si collega tutto</h4><p>Ogni nodo è un oggetto che il sistema conosce. Toccane uno per vedere cosa fa e con cosa è collegato.</p>';return}
-    const nb=new Set([id]);lines.forEach(l=>{if(l.dataset.a===id||l.dataset.b===id){l.classList.add('lit');nb.add(l.dataset.a);nb.add(l.dataset.b)}});Object.entries(nodes).forEach(([k,n])=>{if(!nb.has(k))n.classList.add('dim')});g.classList.add('sel');
-    const links=[...nb].filter(x=>x!==id).map(x=>P[x][1]).join(', ');$('#onto-info').innerHTML=`<div class="k">${type}</div><h4>${label}</h4><p>${P[id][6]}</p><p style="font-size:12.5px;color:#8d877d;margin-top:8px">Collegato a: ${links}</p>`};
-  g.addEventListener('click',sel);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel()}})});
+const ONTO_DEF='<div class="k">Tocca un elemento</div><h4>Come si collega tutto</h4><p>Ogni riquadro è un oggetto che il sistema conosce. Toccane uno per vedere cosa fa e con cosa è collegato.</p>';
+info.innerHTML=ONTO_DEF;
+N.forEach(n=>{const w=n.w||NW;const g=mk('g',{class:'nd'+(n.t?' '+n.t:''),tabindex:'0',role:'button','aria-label':n.label});
+  g.append(mk('rect',{x:n.x,y:n.y,width:w,height:NH,rx:10}),mk('text',{x:n.x+w/2,y:n.y+NH/2+4.5},n.label));onto.append(g);nodes[n.id]=g;
+  const act=()=>{const was=g.classList.contains('sel');Object.values(nodes).forEach(x=>x.classList.remove('sel','dim'));cns.forEach(c=>c.classList.remove('lit'));
+    if(was){onto.classList.remove('focus');info.innerHTML=ONTO_DEF;return}
+    const keys=[n.id,n.g];const nb=new Set();
+    cns.forEach(c=>{const a=c.dataset.a,b=c.dataset.b;if(keys.includes(a)||keys.includes(b)){c.classList.add('lit');[a,b].forEach(z=>{if(!keys.includes(z))nb.add(z)})}});
+    const near=new Set([n.id]);nb.forEach(z=>{if(GM[z])N.filter(q=>q.g===z).forEach(q=>near.add(q.id));else near.add(z)});
+    Object.entries(nodes).forEach(([k,x])=>{if(!near.has(k))x.classList.add('dim')});g.classList.add('sel');onto.classList.add('focus');
+    const rel=[...nb].map(z=>GM[z]?('gruppo '+GM[z].name):NM[z].label).join(', ');
+    info.innerHTML=`<div class="k">${n.k}</div><h4>${n.label}</h4><p>${n.d}</p>${rel?`<div class="rel">Collegato a: ${rel}</div>`:''}`};
+  g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
 
-/* iceberg */
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#berg').classList.add('in')}),{threshold:.3}).observe($('#berg'));
+/* livelli */
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#berg').classList.add('in')}),{threshold:.25}).observe($('#berg'));
 
-/* roadmap dots */
-const road=$('#road'),dots=$$('#road-dots i');
-road.addEventListener('scroll',()=>{const w=road.firstElementChild.getBoundingClientRect().width+10;const i=Math.round(road.scrollLeft/w);dots.forEach((d,k)=>d.classList.toggle('on',k===Math.min(i,dots.length-1)))},{passive:true});
-
-/* FAQ (gruppi e domande che si aprono, come move38lab.com) */
+/* domande */
 $$('.fg-head').forEach(b=>b.addEventListener('click',()=>{const g=b.parentElement,o=!g.classList.contains('open');$$('.fg').forEach(x=>{x.classList.remove('open');$('.fg-head',x).setAttribute('aria-expanded','false')});if(o){g.classList.add('open');b.setAttribute('aria-expanded','true')}}));
-$$('.fq-head').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+$$('.fq-head').forEach(b=>b.addEventListener('click',()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
 
-/* sheet */
+/* modulo */
 const sheet=$('#sheet');
-const open=mode=>{sheet.classList.remove('sent');const c=mode==='contatto';$('#sheet-title').innerHTML=c?'Scrivici, <strong>ti ricontattiamo</strong>':'Richiedi la <strong>prova gratuita</strong>';$('#sheet-sub').textContent=c?'Lasciaci i tuoi recapiti e due righe su cosa ti serve.':'14 giorni di collaborazione gratuita. Lasciaci i tuoi recapiti: ti ricontattiamo per parlarne e fissare l’avvio.';sheet.dataset.mode=mode||'prova';document.body.classList.add('sheet-open');setTimeout(()=>$('input',sheet).focus({preventScroll:true}),450)};
-const close=()=>document.body.classList.remove('sheet-open');
+const open=mode=>{sheet.classList.remove('sent');const c=mode==='contatto';$('#sheet-title').innerHTML=c?'Scrivici, <span>ti ricontattiamo</span>':'Richiedi la <span>prova gratuita</span>';$('#sheet-sub').textContent=c?'Lasciaci i tuoi recapiti e due righe su cosa ti serve.':'14 giorni di collaborazione gratuita. Lasciaci i tuoi recapiti: ti ricontattiamo per parlarne e fissare l’avvio.';sheet.dataset.mode=mode||'prova';document.body.classList.add('sheet-open');root.style.overflow='hidden';setTimeout(()=>$('input',sheet).focus({preventScroll:true}),450)};
+const close=()=>{document.body.classList.remove('sheet-open');root.style.overflow=''};
 $$('[data-open-sheet]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.mode)));
-$('#sheet-close').onclick=close;$('#sheet-bg').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#sheet-close').onclick=close;$('#sheet-bg').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();setMenu(false)}});
 $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f));const sub=sheet.dataset.mode==='contatto'?'Contatto da Occhio al Bando':'Richiesta prova gratuita di 14 giorni · Occhio al Bando';const body=`Nome: ${d.nome} ${d.cognome}\nEmail: ${d.email}\nOrganizzazione: ${d.org||'-'}\nChi sono: ${d.ruolo}\n\n${d.msg||''}`;$('#req-text').textContent=`A: ${CONTACT}\nOggetto: ${sub}\n\n${body}`;sheet.classList.add('sent');try{location.href=`mailto:${CONTACT}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`}catch(_){}});
 $('#copy-req').addEventListener('click',e=>{const t=$('#req-text').textContent;const b=e.currentTarget;const ok=()=>{b.textContent='Copiato'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok).catch(()=>{getSelection().selectAllChildren($('#req-text'))});else getSelection().selectAllChildren($('#req-text'))});
+})();
+</script>
+<script>
+(function(){
+const motion=document.documentElement.classList.contains('anim');
+const hero=document.getElementById('hero');
+let wi=0;
+hero.querySelectorAll('[data-split]').forEach(el=>{[...el.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='wf';w.style.setProperty('--i',wi++);w.textContent=p;f.appendChild(w)});n.replaceWith(f)})});
+const O={100:'#FFEAD3',200:'#FDD3A6',300:'#FBB46E',400:'#F79A3B',500:'#F07F0A',600:'#D96A00'};
+const B4=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const cv=document.getElementById('hero-px');
+function cells(){
+  const w=cv.clientWidth,h=cv.clientHeight,r=rng(7),nz=rng(217),st=9,sz=7,cols=Math.floor(w/st),rows=Math.floor(h/st);
+  const ox=(w-cols*st)/2,oy=(h-rows*st)/2,out=[];
+  const card=cv.parentNode.querySelector('.bcard').getBoundingClientRect(),box=cv.getBoundingClientRect();
+  const L=card.left-box.left-4,T=card.top-box.top-4,R=card.right-box.left+4,Bt=card.bottom-box.top+4;
+  const pick=a=>O[a[Math.floor(r()*a.length)]];
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const px=ox+x*st,py=oy+y*st,mx=px+sz/2,my=py+sz/2;
+    if(mx>L&&mx<R&&my>T&&my<Bt)continue;
+    const v=Math.pow(my/h,1.35);                 /* sfuma verso l'alto */
+    const edge=Math.min(x,cols-1-x)<=1?.25:0;     /* bordi laterali un po' piu pieni */
+    const dens=Math.min(1,v*1.25+edge*v);
+    const th=(B4[y&3][x&3]+.5)/16*.55+nz()*.45;
+    if(th>=dens)continue;
+    const col=dens>.8?pick([500,500,600,400]):dens>.55?pick([400,500,300]):dens>.3?pick([300,200,400]):pick([200,100]);
+    out.push({x:px,y:py,s:sz,col,d:(1-my/h)*900+r()*260});
+  }
+  return out;
+}
+function draw(instant){
+  const dpr=Math.min(devicePixelRatio||1,3),w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cs=cells(),dur=380,t0=performance.now()+900,end=cs.reduce((m,c)=>Math.max(m,c.d),0)+dur;
+  cancelAnimationFrame(cv._raf);
+  const fr=now=>{const t=instant?1e9:now-t0;ctx.clearRect(0,0,w,h);for(const c of cs){let p=(t-c.d)/dur;if(p<=0)continue;if(p>1)p=1;const e=1-Math.pow(1-p,3),s=c.s*(.35+.65*e);ctx.globalAlpha=Math.min(1,p*1.8);ctx.fillStyle=c.col;ctx.fillRect(c.x+(c.s-s)/2,c.y+(c.s-s)/2,s,s)}if(t<end)cv._raf=requestAnimationFrame(fr)};
+  if(instant)fr(0);else cv._raf=requestAnimationFrame(fr);
+}
+const start=()=>{hero.classList.add('go');draw(!motion)};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(start));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(true),150)});
 })();
 </script>
 </body>
