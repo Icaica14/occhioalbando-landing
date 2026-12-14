@@ -29,7 +29,7 @@ img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:680px;margin:0 auto;padding:0 var(--pad)}
-section{position:relative;scroll-margin-top:var(--hdr)}
+section{position:relative;scroll-margin-top:calc(64px + env(safe-area-inset-top) + 16px)}
 .sec{padding:88px 0}
 .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--o-d);margin-bottom:14px}
 .eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--o)}
@@ -94,10 +94,10 @@ section{position:relative;scroll-margin-top:var(--hdr)}
 .h-pill{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#FFE9D2;color:#C25A00;font-size:13.5px;font-weight:700;letter-spacing:-.005em}
 .hero h1{font-size:38px;line-height:1.04;font-weight:800;letter-spacing:-.042em;text-wrap:balance;margin:20px auto 0;max-width:10.5em}
 .hero .sub{font-size:17px;line-height:1.52;color:var(--ink-2);margin:16px auto 0;max-width:22em;text-wrap:pretty}
-.hero .btn-hero{display:flex;width:100%;height:56px;margin-top:28px;border-radius:999px;background:var(--o);color:#fff;font-size:17px;font-weight:700}
+.hero .btn-hero{display:inline-flex;width:auto;height:54px;padding:0 40px;margin-top:28px;border-radius:999px;background:var(--o);color:#fff;font-size:16.5px;font-weight:700;box-shadow:0 10px 24px -12px rgba(196,95,0,.55)}
 .hero .btn-hero:active{transform:scale(.98)}
 .frame{position:relative;margin:40px calc(var(--pad) * -1) 0;padding:46px 40px 64px}
-canvas.px{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+canvas.px{position:absolute;left:0;right:0;bottom:0;top:-56px;width:100%;height:calc(100% + 56px);display:block;pointer-events:none}
 .bcard{position:relative;z-index:1;background:#fff;border-radius:20px;padding:18px 18px 16px;text-align:left;box-shadow:0 1px 2px rgba(30,20,10,.05),0 18px 40px -18px rgba(70,40,10,.28);max-width:420px;margin:0 auto}
 .bc-top{display:flex;align-items:center;justify-content:space-between}
 .tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#FFE9D2;color:#C25A00;font-size:12px;font-weight:700}
@@ -207,36 +207,26 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
 /* ---------- per chi ---------- */
 .aud{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
 .aud-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
-.aud-tab{position:relative;text-align:left;padding:15px 14px 13px;display:flex;flex-direction:column;gap:2px;color:var(--muted);transition:background .3s,color .3s}
+.aud-tab{position:relative;text-align:left;padding:15px 14px 20px;display:flex;flex-direction:column;gap:2px;color:var(--muted);transition:background .3s,color .3s}
 .aud-tab:nth-child(odd){border-right:1px solid var(--line)}
 .aud-tab:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .aud-tab .num{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--faint);font-variant-numeric:tabular-nums;transition:color .3s}
 .aud-tab .t{font-size:14px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
-.aud-tab .trk{position:absolute;left:0;right:0;bottom:-1px;height:2px;z-index:1}
-.aud-tab .trk i{display:block;height:100%;width:0;background:var(--o)}
-.aud-tab.on{color:var(--ink);background:#FFFBF6}
-.aud-tab.on .num{color:var(--o-d)}
-.aud-panels{display:grid;padding:20px 18px 6px}
+.aud-tab .trk{position:absolute;left:14px;right:14px;bottom:10px;height:2px;border-radius:2px;overflow:hidden;background:transparent;transition:background .35s}
+.aud-tab .trk i{display:block;height:100%;width:0;background:#fff}
+.aud-tab:not(.on):hover{color:var(--ink)}
+.aud-tab.on{color:#fff;background:var(--o)}
+.aud-tab.on .num{color:#FFE2C4}
+.aud-tab.on .trk{background:rgba(255,255,255,.3)}
+.aud-panels{display:grid;padding:22px 18px 8px}
 .aud-panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s}
 .aud-panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--o-l);color:var(--o-dd)}
-.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--o)}
-.badge.later{background:var(--soft);color:var(--muted)}
-.badge.later::before{background:var(--faint)}
-.aud-lead{font-size:19.5px;line-height:1.32;font-weight:500;letter-spacing:-.02em;margin-top:12px;color:var(--ink-2)}
+.aud-lead{font-size:19.5px;line-height:1.32;font-weight:500;letter-spacing:-.02em;color:var(--ink-2)}
 .aud-lead strong{font-weight:800;color:var(--ink)}
-.aud-steps{list-style:none;margin-top:16px}
-.aud-step{position:relative;display:flex;gap:12px;align-items:flex-start;padding:7px 0 9px;font-size:15px;line-height:1.4;color:var(--muted);transition:color .35s}
-.aud-step:not(:last-child)::before{content:"";position:absolute;left:10.25px;top:31px;bottom:-5px;width:1.5px;background:var(--line)}
-.aud-step .mk{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--paper);display:grid;place-items:center;position:relative;z-index:1;transition:all .35s}
-.aud-step .mk svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.aud-step .mk::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--o);transform:scale(0);transition:transform .3s}
-.aud-step.on{color:var(--ink);font-weight:700}
-.aud-step.on .mk{border-color:var(--o)}
-.aud-step.on .mk::after{transform:scale(1)}
-.aud-step.done{color:var(--ink-2)}
-.aud-step.done .mk{background:var(--ink);border-color:var(--ink)}
-.aud-step.done .mk svg{opacity:1}
+.aud-list{list-style:none;margin-top:16px}
+.aud-list li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;font-size:15px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.aud-list li + li{border-top:1px solid var(--line)}
+.aud-list li::before{content:"";flex:none;width:6px;height:6px;margin-top:7.5px;background:var(--o)}
 .aud-foot{font-size:13px;color:var(--muted);padding:12px 18px 16px;border-top:1px solid var(--line);margin-top:10px}
 
 /* ---------- prova gratuita ---------- */
@@ -256,83 +246,20 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
 .trial-card .btn{background:#fff;color:var(--o-dd);width:100%}
 .trial-card .fine{font-size:13px;font-weight:600;color:#FFE7CF;margin-top:12px;text-align:center}
 
-/* ---------- tecnologia ---------- */
-.onto{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:10px 8px 8px;box-shadow:var(--sh)}
-.onto svg{width:100%;height:auto;display:block}
-.onto .grp rect{fill:var(--bg);stroke:var(--line);stroke-width:1}
-.onto .grp text{font-size:9.5px;font-weight:800;letter-spacing:.14em;fill:var(--ink-3)}
-.onto .grp.ai rect{fill:#FFF8F0;stroke:var(--o-l2)}
-.onto .grp.ai text{fill:var(--o-d)}
-.onto .cn{fill:none;stroke:var(--line-2);stroke-width:1.5;transition:stroke .3s,opacity .3s}
-.onto .cn-dot{fill:var(--line-2);transition:fill .3s,opacity .3s}
-.onto .cn.lit{stroke:var(--o);stroke-width:2}
-.onto .cn-dot.lit{fill:var(--o)}
-.onto .nd{cursor:pointer;outline:none;transition:opacity .3s}
-.onto .nd rect{fill:var(--paper);stroke:var(--line-2);stroke-width:1.2;transition:stroke .3s,stroke-width .3s}
-.onto .nd text{font-size:12px;font-weight:700;text-anchor:middle;fill:var(--ink);letter-spacing:-.01em;pointer-events:none}
-.onto .nd.ai rect{fill:var(--o-l);stroke:var(--o)}
-.onto .nd.ai text{fill:var(--o-dd);font-weight:800}
-.onto .nd.per rect{fill:var(--ink);stroke:var(--ink)}
-.onto .nd.per text{fill:#fff}
-.onto .nd.sel rect,.onto .nd:focus-visible rect{stroke:var(--o);stroke-width:2.6}
-.onto svg.focus .nd.dim{opacity:.35}
-.onto svg.focus .cn:not(.lit),.onto svg.focus .cn-dot:not(.lit){opacity:.35}
-.onto-legend{display:flex;flex-wrap:wrap;gap:16px;padding:8px 10px 4px;font-size:12px;font-weight:600;color:var(--muted)}
-.onto-legend span{display:inline-flex;align-items:center;gap:7px}
-.onto-legend i{width:12px;height:12px;border-radius:4px;background:var(--paper);border:1.2px solid var(--line-2)}
-.onto-legend i.m{background:var(--o-l);border-color:var(--o)}
-.onto-legend i.p{background:var(--ink);border-color:var(--ink)}
-.onto-info{margin:8px 2px 2px;background:var(--soft);border-radius:14px;padding:13px 14px 14px;min-height:118px}
-.onto-info .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--o-d)}
-.onto-info h4{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
-.onto-info p{font-size:14px;color:var(--ink-2);margin-top:4px;line-height:1.48}
-.onto-info .rel{font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:600}
-
-.berg{margin-top:64px}
-.berg h3{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.18}
-.berg h3 span{display:block;font-weight:700;color:var(--ink-3)}
-.berg-box{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 14px 16px;box-shadow:var(--sh)}
-.berg-cap{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:10px}
-.berg-stack{display:flex;flex-direction:column;align-items:center;gap:6px}
-.layer{width:var(--w);border-radius:12px;padding:11px 12px 12px;text-align:center;font-size:14.5px;font-weight:800;letter-spacing:-.015em;line-height:1.25;opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d)}
-.berg.in .layer{opacity:1;transform:none}
-.layer small{display:block;font-size:12px;font-weight:600;margin-top:2px;opacity:.8;letter-spacing:0}
-.layer.l0{background:var(--ink);color:#fff}
-.layer.l1{background:#D96600;color:#fff}
-.layer.l2{background:var(--o);color:#fff}
-.layer.l3{background:var(--o-l2);color:var(--o-dd)}
-.layer.l4{background:var(--soft);color:var(--ink-2);border:1px solid var(--line-2)}
-.water{width:100%;display:flex;align-items:center;gap:10px;margin:8px 0 6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--o-d)}
-.water::before,.water::after{content:"";flex:1;border-top:1.5px dashed var(--o)}
-.data-note{margin-top:24px;display:flex;gap:14px;padding:16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--ink-2);box-shadow:var(--sh)}
-.data-note .sh{flex:none;width:38px;height:38px;border-radius:11px;background:var(--o-l);display:grid;place-items:center}
-.data-note svg{width:20px;height:20px;stroke:var(--o-d);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.data-note strong{color:var(--ink);font-weight:800}
-
-/* ---------- domande ---------- */
-.faq-list{margin-top:28px;display:grid;gap:10px}
-.fg{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
-.fg::before{content:"";position:absolute;left:0;top:22px;width:3px;height:0;border-radius:0 3px 3px 0;background:var(--o);transition:height .35s var(--ease)}
-.fg.open{border-color:var(--line-2);box-shadow:var(--sh)}
-.fg.open::before{height:32px}
-.fg-head{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:17px 16px;text-align:left}
-.fg-num{width:32px;height:32px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;transition:background .3s,color .3s}
-.fg.open .fg-num{background:var(--o-l);color:var(--o-d)}
-.fg-head h3{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
-.fg-head p{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.35}
-.chev{width:20px;height:20px;fill:none;stroke:var(--ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease),stroke .3s;flex:none}
-.fg.open > .fg-head .chev{transform:rotate(180deg);stroke:var(--o-d)}
-.fg-body,.fq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
-.fg.open > .fg-body,.fq.open > .fq-body{grid-template-rows:1fr}
-.fg-body > div,.fq-body > div{overflow:hidden}
-.fq{margin:0 16px;border-top:1px solid var(--line)}
-.fq-head{width:100%;display:flex;align-items:flex-start;gap:12px;padding:15px 0;text-align:left;font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.38}
-.fq-head span{flex:1}
-.fq-head .chev{width:18px;height:18px;margin-top:2px}
-.fq.open .fq-head{color:var(--o-dd)}
+/* ---------- faq ---------- */
+.faq{margin-top:36px}
+.fgrp + .fgrp{margin-top:44px}
+.fgrp-t{font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--o-d);padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.fq{border-bottom:1px solid var(--line-2)}
+.fq-head{width:100%;display:flex;align-items:flex-start;gap:18px;padding:18px 0;text-align:left;font-size:17px;font-weight:700;letter-spacing:-.018em;line-height:1.36;color:var(--ink)}
+.fq-head span{flex:1;transition:color .2s}
+@media (hover:hover){.fq-head:hover span{color:var(--o-dd)}}
+.fq-head .chev{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--ink-3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease),stroke .3s}
 .fq.open .fq-head .chev{transform:rotate(180deg);stroke:var(--o-d)}
-.fq-body p{font-size:15px;color:var(--ink-2);line-height:1.55;margin:0 0 16px;padding-left:14px;border-left:2px solid var(--o-l2)}
-.fg-body .pad{height:4px}
+.fq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.fq.open .fq-body{grid-template-rows:1fr}
+.fq-body > div{overflow:hidden}
+.fq-body p{font-size:15.5px;line-height:1.6;color:var(--ink-2);padding:0 38px 20px 0;max-width:36em}
 
 /* ---------- chiusura ---------- */
 .closing{padding:16px 0 0;text-align:center}
@@ -347,44 +274,64 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
 .foot{padding:28px var(--pad) calc(36px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line);margin-top:72px}
 .foot a{color:var(--ink);font-weight:600}
 
-/* ---------- modulo ---------- */
-.sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.4);opacity:0;pointer-events:none;transition:opacity .35s}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--bg);border-radius:24px 24px 0 0;padding:10px var(--pad) calc(24px + env(safe-area-inset-bottom));max-height:92svh;overflow-y:auto;transform:translateY(105%);transition:transform .45s var(--ease)}
+/* ---------- modulo (arancione, come la prova gratuita) ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.42);opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:linear-gradient(170deg,#F38A1D 0%,var(--o) 38%,#D96600 100%);color:#fff;border-radius:24px 24px 0 0;padding:10px var(--pad) calc(24px + env(safe-area-inset-bottom));max-height:calc(100svh - env(safe-area-inset-top) - 78px);overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%);transition:transform .45s var(--ease);box-shadow:0 -18px 40px -24px rgba(60,30,0,.45)}
 .sheet-open .sheet-bg{opacity:1;pointer-events:auto}
 .sheet-open .sheet{transform:none}
-.sheet .grab{width:38px;height:5px;border-radius:3px;background:var(--line-2);margin:0 auto 18px}
-.sheet h3{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;padding-right:44px}
-.sheet h3 span{color:var(--o-d)}
-.sheet .sub{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.5);margin:0 auto 18px}
+.sheet .eyebrow{color:#FFE7CF;margin-bottom:10px}
+.sheet .eyebrow::before{background:#fff}
+.sheet h3{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.15;padding-right:44px}
+.sheet h3 span{color:#FFE2C4}
+.sheet .sub{font-size:14.5px;color:#FFF4E8;margin-top:8px}
 .fld{display:block;margin-top:14px}
-.fld span{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
-.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;font-weight:500;background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fld span{display:block;font-size:13px;font-weight:700;color:#fff;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;font-weight:500;background:#fff;border:1px solid #fff;border-radius:12px;padding:12px 14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fld ::placeholder{color:#9A9389;opacity:1}
 .fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E877D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
 .fld textarea{min-height:84px;resize:vertical}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--o);box-shadow:0 0 0 3px rgba(238,122,12,.15)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.38)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);margin-top:16px;line-height:1.45}
-.chk input{margin-top:1px;width:18px;height:18px;accent-color:var(--o);flex:none}
-.sheet .btn{width:100%;margin-top:18px}
-.sheet .close{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
-.sheet .close svg{width:15px;height:15px;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.chk{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:#fff;margin-top:18px;line-height:1.45;cursor:pointer}
+.chk input{flex:none;width:20px;height:20px;margin-top:0;border-radius:6px;background:#fff;border:0;-webkit-appearance:none;appearance:none;display:grid;place-items:center;cursor:pointer}
+.chk input:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A4100' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.chk input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn-light{background:#fff;color:var(--o-dd)}
+.btn-light:hover{background:#FFF6EC}
+.sheet .btn{width:100%;margin-top:20px}
+.sheet .close{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.sheet .close svg{width:15px;height:15px;stroke:#fff;stroke-width:2;stroke-linecap:round}
 .done-box{display:none;text-align:center;padding:24px 0 6px}
-.done-box .tick{width:56px;height:56px;border-radius:50%;background:var(--o);display:grid;place-items:center;margin:0 auto 16px}
-.done-box .tick svg{width:24px;height:24px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done-box .tick{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 16px}
+.done-box .tick svg{width:24px;height:24px;stroke:var(--o-d);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .done-box h3{padding-right:0}
-.done-box pre{text-align:left;white-space:pre-wrap;font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;user-select:all}
+.done-box .sub b{color:#fff}
+.done-box pre{text-align:left;white-space:pre-wrap;font:inherit;font-size:14px;background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:16px;user-select:all}
 .sent .form-box{display:none}.sent .done-box{display:block}
+
+/* ---------- invito alla prova (dopo 2 minuti) ---------- */
+.promo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;max-width:440px;margin:0 auto;border-radius:24px;padding:22px 20px 18px;color:#fff;background:linear-gradient(160deg,#F38A1D 0%,var(--o) 48%,#D96600 100%);box-shadow:0 24px 50px -20px rgba(90,40,0,.55),0 2px 6px rgba(60,30,0,.12);overflow:hidden;transform:translateY(calc(100% + 40px));opacity:0;visibility:hidden;transition:transform .6s var(--ease),opacity .4s,visibility 0s .6s}
+.promo.on{transform:none;opacity:1;visibility:visible;transition:transform .6s var(--ease),opacity .4s}
+.promo .px-deco{position:absolute;right:0;top:0;width:120px;height:84px;pointer-events:none}
+.promo .eyebrow{color:#FFE7CF;margin-bottom:10px;position:relative}
+.promo .eyebrow::before{background:#fff}
+.promo h3{position:relative;font-size:23px;line-height:1.16;font-weight:800;letter-spacing:-.032em;max-width:13em;text-wrap:balance}
+.promo p{position:relative;font-size:14.5px;line-height:1.5;color:#FFF4E8;margin-top:8px;max-width:26em}
+.promo-act{position:relative;display:flex;align-items:center;gap:6px;margin-top:18px}
+.promo-act .btn{height:48px;padding:0 26px}
+.promo-later{height:48px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:700;color:#FFF1E2;transition:background .2s}
+.promo-later:hover{background:rgba(255,255,255,.14)}
 
 @media (min-width:860px){
   :root{--pad:28px}
   .wrap{max-width:760px}
   .h2{font-size:42px}
   .hero h1{font-size:56px}
-  .hero .btn-hero{width:auto;display:inline-flex;padding:0 36px}
   .vision .ink{font-size:34px}.vision .ink+.ink{font-size:26px}
   .sec{padding:120px 0}
   .stat .n{font-size:48px}
-  .tri-box svg,.onto svg{max-width:520px;margin:0 auto}
+  .tri-box svg{max-width:520px;margin:0 auto}
   .aud-tabs{grid-template-columns:repeat(4,1fr)}
   .aud-tab:nth-child(-n+2){border-bottom:0}
   .aud-tab:nth-child(odd){border-right:0}
@@ -392,10 +339,11 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
   .menu-list .ml{font-size:24px}
   .sheet{left:50%;right:auto;width:540px;transform:translate(-50%,110%);border-radius:24px;bottom:24px}
   .sheet-open .sheet{transform:translate(-50%,0)}
+  .promo{left:auto;right:24px;bottom:24px;width:420px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}.layer{opacity:1;transform:none}
+  .rv{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -406,7 +354,7 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a href="#top" class="brand" aria-label="Occhio al Bando, torna all'inizio"><img class="logo-img" src="assets/occhio-logo.png" alt="Occhio al Bando"></a>
-    <a href="#prova" class="pill">Inizia ora</a>
+    <a href="#prova" class="pill" data-open-sheet>Inizia ora</a>
     <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
   <div class="hdr-bar"><i id="progress"></i></div>
@@ -419,12 +367,11 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
       <li><a href="#come-funziona"><span class="mn">2</span><span class="ml">Il metodo</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><a href="#per-chi"><span class="mn">3</span><span class="ml">A chi serve</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       <li><a href="#prova"><span class="mn">4</span><span class="ml">Prova gratuita</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#tecnologia"><span class="mn">5</span><span class="ml">Tecnologia</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#faq"><span class="mn">6</span><span class="ml">Domande</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li><a href="#contatti"><span class="mn">7</span><span class="ml">Contatti</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#faq"><span class="mn">5</span><span class="ml">FAQ</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#contatti"><span class="mn">6</span><span class="ml">Contatti</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
     </ol>
     <div class="menu-foot">
-      <a href="#prova" class="btn btn-orange">Inizia gratis</a>
+      <a href="#prova" class="btn btn-orange" data-open-sheet>Inizia gratis</a>
       <a class="m38-credit" href="https://move38lab.com" target="_blank" rel="noopener"><span>In collaborazione con</span><img src="assets/move38-logo-black.png" alt="Move38 Lab"></a>
     </div>
   </div>
@@ -438,7 +385,7 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
     <div class="h-pill in" style="--d:.2s">Paghi a risultato, nessun canone mensile</div>
     <h1 data-split>Un ufficio bandi per ogni ente, anche il più piccolo.</h1>
     <p class="sub in" style="--d:.75s">Occhio al Bando legge ogni bando appena esce, lo abbina agli enti che segui e prepara la pratica. Il progettista decide e firma.</p>
-    <a class="btn btn-hero in" style="--d:.9s" href="#prova">Inizia gratis</a>
+    <a class="btn btn-hero in" style="--d:.9s" href="#prova" data-open-sheet>Inizia gratis</a>
   </div>
   <div class="wrap" style="position:relative;z-index:1">
     <div class="frame">
@@ -532,31 +479,27 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
     <h2 class="h2 rv" style="--d:60ms">Oggi il terzo settore. <span>Domani ogni ufficio.</span></h2>
     <div class="aud rv" style="--d:100ms" id="aud">
       <div class="aud-tabs" role="tablist" aria-label="Per chi">
-        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">01</span><span class="t">Terzo settore</span></button>
-        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">02</span><span class="t">Finanza agevolata</span></button>
-        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">03</span><span class="t">Uffici commerciali</span></button>
-        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">04</span><span class="t">Professioni d'ufficio</span></button>
+        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">1</span><span class="t">Terzo settore</span></button>
+        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">2</span><span class="t">Finanza agevolata</span></button>
+        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">3</span><span class="t">Uffici commerciali</span></button>
+        <button class="aud-tab" role="tab" aria-selected="false"><span class="trk"><i></i></span><span class="num">4</span><span class="t">Professioni d'ufficio</span></button>
       </div>
       <div class="aud-panels">
         <div class="aud-panel" role="tabpanel">
-          <span class="badge">Disponibile oggi</span>
           <p class="aud-lead"><strong>CSV, consorzi e progettisti</strong> che seguono molti enti insieme.</p>
-          <ol class="aud-steps"><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Un ufficio bandi completo per ogni ente seguito</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Più domande preparate con le stesse persone</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Gli enti piccoli ricevono il servizio senza costi</li></ol>
+          <ul class="aud-list"><li>Un ufficio bandi completo per ogni ente seguito</li><li>Più domande preparate con le stesse persone</li><li>Gli enti piccoli ricevono il servizio senza costi</li></ul>
         </div>
         <div class="aud-panel" role="tabpanel">
-          <span class="badge later">In prospettiva</span>
           <p class="aud-lead">Consulenti e imprese che cercano <strong>come finanziare un progetto.</strong></p>
-          <ol class="aud-steps"><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Bandi e agevolazioni per le imprese</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Ricerca di capitali per i progetti</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Stesso motore, stessa ontologia di dominio</li></ol>
+          <ul class="aud-list"><li>Bandi e agevolazioni per le imprese</li><li>Ricerca di capitali per i progetti</li><li>Lo stesso motore, su un nuovo dominio</li></ul>
         </div>
         <div class="aud-panel" role="tabpanel">
-          <span class="badge later">In prospettiva</span>
           <p class="aud-lead">Uffici commerciali che cercano <strong>i clienti giusti, al momento giusto.</strong></p>
-          <ol class="aud-steps"><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Segnali letti ogni giorno, non a campione</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Abbinamento tra offerta e potenziali clienti</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Contatti preparati, decisi da una persona</li></ol>
+          <ul class="aud-list"><li>Segnali letti ogni giorno, non a campione</li><li>Abbinamento tra offerta e potenziali clienti</li><li>Contatti preparati, decisi da una persona</li></ul>
         </div>
         <div class="aud-panel" role="tabpanel">
-          <span class="badge later">In prospettiva</span>
           <p class="aud-lead">Ogni lavoro d'ufficio <strong>che si può osservare, misurare e automatizzare.</strong></p>
-          <ol class="aud-steps"><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Si osserva il lavoro com'è fatto oggi</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Si misura dove si perde tempo</li><li class="aud-step"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Si automatizza, con l'esperto che corregge</li></ol>
+          <ul class="aud-list"><li>Si osserva il lavoro com'è fatto oggi</li><li>Si misura dove si perde tempo</li><li>Si automatizza, con l'esperto che corregge</li></ul>
         </div>
       </div>
       <p class="aud-foot">Oggi lavoriamo con il terzo settore. Gli altri ambiti usano lo stesso metodo e sono la nostra direzione.</p>
@@ -583,70 +526,29 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
   </div>
 </section>
 
-<!-- ============ TECNOLOGIA ============ -->
-<section class="sec" id="tecnologia" style="padding-top:8px">
-  <div class="wrap">
-    <div class="eyebrow rv">Tecnologia</div>
-    <h2 class="h2 rv" style="--d:60ms">Un'ontologia del mestiere. <span>Ogni pezzo collegato agli altri.</span></h2>
-    <p class="lead rv" style="--d:100ms">Bandi, enti, pratiche ed esiti non sono documenti sparsi: sono oggetti collegati, con le loro regole. È questo che permette al sistema di ragionare come chi fa il mestiere.</p>
-    <div class="onto rv" style="--d:140ms">
-      <svg id="onto" viewBox="0 0 340 344" role="img" aria-label="Ontologia: bando, ente, moduli AI e lavoro, collegati tra loro"></svg>
-      <div class="onto-legend"><span><i></i>Dati</span><span><i class="m"></i>Moduli AI</span><span><i class="p"></i>Persone</span></div>
-      <div class="onto-info" id="onto-info" aria-live="polite"></div>
-    </div>
-
-    <div class="berg" id="berg">
-      <div class="eyebrow">I livelli</div>
-      <h3>Un'intelligenza <span>incrementale, proprietaria, specifica.</span></h3>
-      <div class="berg-box">
-        <div class="berg-cap">Quello che usi</div>
-        <div class="berg-stack">
-          <div class="layer l0" style="--w:62%;--d:0ms">Ufficio agentico autonomo<small>legge, abbina, prepara</small></div>
-          <div class="water">Sotto la superficie</div>
-          <div class="layer l1" style="--w:76%;--d:110ms">Apprendimento continuo<small>correzioni, esiti, segnali d'uso</small></div>
-          <div class="layer l2" style="--w:86%;--d:220ms">Memoria proprietaria<small>quello che il sistema ha imparato</small></div>
-          <div class="layer l3" style="--w:94%;--d:330ms">Ontologia di dominio<small>bandi, enti, requisiti, pratiche</small></div>
-          <div class="layer l4" style="--w:100%;--d:440ms">LLM generalisti<small>modelli di base, sostituibili</small></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="data-note rv"><span class="sh"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><strong>I dati sono del cliente.</strong> Il CSV o il consorzio è titolare del trattamento, Occhio al Bando ne è responsabile. Le parti comuni del sistema migliorano solo con il consenso scritto del cliente, e solo in forma anonima e aggregata.</div></div>
-  </div>
-</section>
-
-<!-- ============ DOMANDE ============ -->
+<!-- ============ FAQ ============ -->
 <section class="sec" id="faq" style="padding-top:8px">
   <div class="wrap">
-    <div class="eyebrow rv">Domande</div>
+    <div class="eyebrow rv">FAQ</div>
     <h2 class="h2 rv" style="--d:60ms">Rischi, aspettative, <span>dubbi frequenti.</span></h2>
-    <div class="faq-list" id="faq-list">
-      <div class="fg rv">
-        <button class="fg-head" aria-expanded="false"><span class="fg-num">01</span><span><h3>Affidabilità e controllo</h3><p>Errori, responsabilità, chi decide davvero.</p></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="fg-body"><div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>E se l'AI sbaglia un requisito o una scadenza?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Ogni dato estratto riporta la pagina del bando da cui viene, così si controlla in pochi secondi. Quando un requisito non ha una prova, il sistema lo segnala invece di darlo per buono. E nessuna domanda parte senza la firma del progettista.</p></div></div></div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Sostituisce il progettista?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>No. Toglie il lavoro ripetitivo: leggere, confrontare, mettere in ordine i documenti. Il progettista decide, corregge e firma, e può seguire più enti con la stessa cura.</p></div></div></div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Chi è responsabile della domanda presentata?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Chi la firma: l'ente e il progettista che lo segue. Occhio al Bando prepara e controlla, ma la decisione finale è sempre di una persona.</p></div></div></div>
-          <div class="pad"></div>
-        </div></div>
+    <div class="faq" id="faq-list">
+      <div class="fgrp rv" role="group" aria-labelledby="fg0">
+        <h3 class="fgrp-t" id="fg0">Affidabilità e controllo</h3>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq00"><span>E se l'AI sbaglia un requisito o una scadenza?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq00"><div><p>Ogni dato estratto riporta la pagina del bando da cui viene, così si controlla in pochi secondi. Quando un requisito non ha una prova, il sistema lo segnala invece di darlo per buono. E nessuna domanda parte senza la firma del progettista.</p></div></div></div>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq01"><span>Sostituisce il progettista?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq01"><div><p>No. Toglie il lavoro ripetitivo: leggere, confrontare, mettere in ordine i documenti. Il progettista decide, corregge e firma, e può seguire più enti con la stessa cura.</p></div></div></div>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq02"><span>Chi è responsabile della domanda presentata?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq02"><div><p>Chi la firma: l'ente e il progettista che lo segue. Occhio al Bando prepara e controlla, ma la decisione finale è sempre di una persona.</p></div></div></div>
       </div>
-      <div class="fg rv" style="--d:60ms">
-        <button class="fg-head" aria-expanded="false"><span class="fg-num">02</span><span><h3>Risultati e aspettative</h3><p>Cosa aspettarsi, da subito e nel tempo.</p></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="fg-body"><div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Garantisce che i nostri progetti vengano finanziati?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>No, e nessuno può garantirlo. Quello che cambia è il tempo: meno ore per leggere e preparare, più tempo per il contenuto del progetto e per partecipare a bandi a cui oggi si rinuncia.</p></div></div></div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Quanto tempo ci vuole per vedere un risultato?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Un bando si legge in circa un minuto. Per questo la prova dura 14 giorni: bastano per vedere il sistema al lavoro sui tuoi enti e sui bandi che ti interessano.</p></div></div></div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Come migliora nel tempo?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Impara dalle correzioni del progettista, dagli esiti delle domande e da come viene usato. Ogni pratica lo rende più preciso e più autonomo sul tuo modo di lavorare.</p></div></div></div>
-          <div class="pad"></div>
-        </div></div>
+      <div class="fgrp rv" role="group" aria-labelledby="fg1">
+        <h3 class="fgrp-t" id="fg1">Risultati e aspettative</h3>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq10"><span>Garantisce che i nostri progetti vengano finanziati?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq10"><div><p>No, e nessuno può garantirlo. Quello che cambia è il tempo: meno ore per leggere e preparare, più tempo per il contenuto del progetto e per partecipare a bandi a cui oggi si rinuncia.</p></div></div></div>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq11"><span>Quanto tempo ci vuole per vedere un risultato?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq11"><div><p>Un bando si legge in circa un minuto. Per questo la prova dura 14 giorni: bastano per vedere il sistema al lavoro sui tuoi enti e sui bandi che ti interessano.</p></div></div></div>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq12"><span>Come migliora nel tempo?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq12"><div><p>Impara dalle correzioni del progettista, dagli esiti delle domande e da come viene usato. Ogni pratica lo rende più preciso e più autonomo sul tuo modo di lavorare.</p></div></div></div>
       </div>
-      <div class="fg rv" style="--d:120ms">
-        <button class="fg-head" aria-expanded="false"><span class="fg-num">03</span><span><h3>Dati e collaborazione</h3><p>Di chi sono i dati, come si prova, cosa resta a te.</p></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="fg-body"><div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Di chi sono i dati degli enti?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Del cliente. Il CSV o il consorzio è titolare del trattamento, Occhio al Bando è responsabile del trattamento e li usa solo per il servizio.</p></div></div></div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>I nostri dati aiutano altri clienti?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>Solo se lo autorizzi per iscritto, e solo in forma anonima e aggregata. Senza il tuo consenso, quello che il sistema impara dal tuo lavoro resta tuo.</p></div></div></div>
-          <div class="fq"><button class="fq-head" aria-expanded="false"><span>Serve un team tecnico per usarlo?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body"><div><p>No. Si usa dal browser, anche dal telefono. Durante la prova lo configuriamo insieme a te.</p></div></div></div>
-          <div class="pad"></div>
-        </div></div>
+      <div class="fgrp rv" role="group" aria-labelledby="fg2">
+        <h3 class="fgrp-t" id="fg2">Dati e collaborazione</h3>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq20"><span>Di chi sono i dati degli enti?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq20"><div><p>Del cliente. Il CSV o il consorzio è titolare del trattamento, Occhio al Bando è responsabile del trattamento e li usa solo per il servizio.</p></div></div></div>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq21"><span>I nostri dati aiutano altri clienti?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq21"><div><p>Solo se lo autorizzi per iscritto, e solo in forma anonima e aggregata. Senza il tuo consenso, quello che il sistema impara dal tuo lavoro resta tuo.</p></div></div></div>
+        <div class="fq"><button class="fq-head" aria-expanded="false" aria-controls="fq22"><span>Serve un team tecnico per usarlo?</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="fq-body" id="fq22"><div><p>No. Si usa dal browser, anche dal telefono. Durante la prova lo configuriamo insieme a te.</p></div></div></div>
       </div>
     </div>
   </div>
@@ -673,6 +575,7 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
   <div class="grab"></div>
   <button class="close" id="sheet-close" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="form-box">
+    <div class="eyebrow" id="sheet-k">Prova gratuita</div>
     <h3 id="sheet-title">Richiedi la <span>prova gratuita</span></h3>
     <p class="sub" id="sheet-sub">14 giorni di collaborazione gratuita. Lasciaci i tuoi recapiti: ti ricontattiamo per parlarne e fissare l'avvio.</p>
     <form id="form" novalidate>
@@ -685,11 +588,23 @@ html.anim .hero.go .req .ic{animation:hpop .5s var(--ease) both;animation-delay:
       <label class="fld"><span>Chi sei</span><select name="ruolo"><option>CSV o consorzio</option><option>Progettista</option><option>Ente del terzo settore</option><option>Impresa o consulente</option><option>Altro</option></select></label>
       <label class="fld"><span>Messaggio (facoltativo)</span><textarea name="msg" placeholder="Quanti enti segui, quali bandi ti interessano…"></textarea></label>
       <label class="chk"><input type="checkbox" name="ok" required><span>Acconsento a essere ricontattato da Move38 Lab per questa richiesta.</span></label>
-      <button class="btn btn-orange" type="submit">Invia la richiesta</button>
+      <button class="btn btn-light" type="submit">Invia la richiesta</button>
     </form>
   </div>
-  <div class="done-box"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3>Ultimo passo: <span>inviaci la richiesta.</span></h3><p class="sub">Se la tua app di posta si è aperta, premi Invia. Altrimenti copia il testo e mandalo a <b style="user-select:all">team@move38lab.com</b>.</p><pre id="req-text"></pre><button class="btn btn-dark" id="copy-req" type="button">Copia il testo</button></div>
+  <div class="done-box"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3>Ultimo passo: <span>inviaci la richiesta.</span></h3><p class="sub">Se la tua app di posta si è aperta, premi Invia. Altrimenti copia il testo e mandalo a <b style="user-select:all">team@move38lab.com</b>.</p><pre id="req-text"></pre><button class="btn btn-light" id="copy-req" type="button">Copia il testo</button></div>
 </div>
+
+<!-- ============ INVITO ALLA PROVA ============ -->
+<aside class="promo" id="promo" role="dialog" aria-modal="false" aria-labelledby="promo-title" aria-hidden="true">
+  <svg class="px-deco" viewBox="0 0 120 84" aria-hidden="true"></svg>
+  <div class="eyebrow">Prova gratuita</div>
+  <h3 id="promo-title">14 giorni per provarlo sui tuoi enti.</h3>
+  <p>Lo configuriamo insieme a te. Alla fine decidi tu se continuare.</p>
+  <div class="promo-act">
+    <button class="btn btn-light" id="promo-go" type="button">Inizia gratis</button>
+    <button class="promo-later" id="promo-later" type="button">Non ora</button>
+  </div>
+</aside>
 
 <script>
 (()=>{
@@ -699,6 +614,7 @@ const NS='http://www.w3.org/2000/svg';
 const mk=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
 const CONTACT='team@move38lab.com';
 const root=document.documentElement;
+const store={get:k=>{try{return sessionStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}}};
 
 /* header: sfondo e barra di avanzamento */
 const hdr=$('#hdr'),prog=$('#progress');
@@ -778,86 +694,48 @@ Object.entries(POLES).forEach(([k,p])=>{
   tri.append(g);
 });
 
-/* per chi: riquadri che avanzano da soli */
-const tabs=$$('.aud-tab'),panels=$$('.aud-panel'),STEP=3200;let ai=0,si=0,timer=null,audVisible=false;
-const track=animate=>{tabs.forEach((t,k)=>{const b=$('.trk i',t);b.style.transition='none';b.style.width=k===ai?(si/3*100)+'%':'0%'});
-  if(animate){const b=$('.trk i',tabs[ai]);b.offsetWidth;b.style.transition=`width ${STEP}ms linear`;b.style.width=((si+1)/3*100)+'%'}};
-const showTab=i=>{ai=i;si=0;tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});panels.forEach((p,k)=>p.classList.toggle('on',k===i));runStep()};
-const runStep=()=>{clearTimeout(timer);const st=$$('.aud-step',panels[ai]);st.forEach((s,k)=>{s.classList.toggle('done',k<si);s.classList.toggle('on',k===si)});
-  const go=audVisible&&!RM;track(go);if(!go)return;timer=setTimeout(()=>{si++;if(si>=st.length)showTab((ai+1)%tabs.length);else runStep()},STEP)};
-tabs.forEach((t,i)=>t.addEventListener('click',()=>showTab(i)));
-new IntersectionObserver(es=>es.forEach(e=>{audVisible=e.isIntersecting;if(audVisible)runStep();else{clearTimeout(timer);track(false)}}),{threshold:.35}).observe($('#aud'));
+/* per chi: i riquadri avanzano da soli finché non se ne tocca uno */
+const tabs=$$('.aud-tab'),panels=$$('.aud-panel'),DWELL=6500;let ai=0,timer=null,audVisible=false,manual=false;
+const track=run=>{tabs.forEach((t,k)=>{const b=$('.trk i',t);b.style.transition='none';b.style.width='0%'});
+  if(!run)return;const b=$('.trk i',tabs[ai]);b.offsetWidth;b.style.transition=`width ${DWELL}ms linear`;b.style.width='100%'};
+const schedule=()=>{clearTimeout(timer);const run=audVisible&&!RM&&!manual;track(run);if(run)timer=setTimeout(()=>showTab((ai+1)%tabs.length),DWELL)};
+const showTab=i=>{ai=i;tabs.forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});panels.forEach((p,k)=>{p.classList.toggle('on',k===i);p.setAttribute('aria-hidden',k!==i)});schedule()};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{manual=true;showTab(i)}));
+new IntersectionObserver(es=>es.forEach(e=>{audVisible=e.isIntersecting;schedule()}),{threshold:.35}).observe($('#aud'));
 showTab(0);
 
-/* ontologia */
-const onto=$('#onto'),info=$('#onto-info');
-const G=[
- {id:'gb',label:'BANDO',name:'Bando',x:4,y:4,w:160,h:122},
- {id:'ge',label:'ENTE',name:'Ente',x:176,y:4,w:160,h:122},
- {id:'ga',label:'MODULI AI',name:'Moduli AI',x:4,y:146,w:332,h:86,ai:1},
- {id:'gl',label:'LAVORO',name:'Lavoro',x:4,y:254,w:332,h:86},
-];
-const NW=92,NH=40;
-const N=[
- {id:'bando',g:'gb',label:'Bando',x:16,y:30,w:136,k:'Bando',d:'Il testo del bando, letto appena esce. Ogni dato estratto riporta la pagina da cui viene.'},
- {id:'req',g:'gb',label:'Requisiti',x:16,y:76,w:136,k:'Bando',d:'Chi può partecipare, con quali vincoli, entro quali scadenze e con quali spese ammissibili. Ogni condizione diventa verificabile.'},
- {id:'prof',g:'ge',label:'Profilo dell’ente',x:188,y:30,w:136,k:'Ente',d:'Chi è l’ente, dove opera, cosa fa e cosa ha già realizzato: quello che serve per capire se un bando fa al caso suo.'},
- {id:'doc',g:'ge',label:'Documenti',x:188,y:76,w:136,k:'Ente',d:'Gli allegati richiesti, raccolti dall’ente e controllati sulla checklist della pratica.'},
- {id:'lett',g:'ga',label:'Lettura',x:16,y:176,t:'ai',k:'Modulo AI',d:'Legge il bando in circa un minuto e per meno di 4 centesimi, ed estrae requisiti, scadenze e spese ammissibili.'},
- {id:'abb',g:'ga',label:'Abbinamento',x:124,y:176,t:'ai',k:'Modulo AI',d:'Confronta ogni requisito con il profilo di ogni ente e spiega il perché del giudizio. Se manca una prova, lo segnala.'},
- {id:'mem',g:'ga',label:'Memoria',x:232,y:176,t:'ai',k:'Modulo AI',d:'Raccoglie correzioni ed esiti. È la parte che cresce con l’uso e rende il sistema più preciso e più autonomo.'},
- {id:'progt',g:'gl',label:'Progettista',x:16,y:284,t:'per',k:'Persona',d:'Decide, corregge e firma. Ogni sua correzione diventa memoria per il sistema.'},
- {id:'prat',g:'gl',label:'Pratica',x:124,y:284,k:'Lavoro',d:'Documenti, checklist e scadenze di una domanda, in un unico posto. Ogni ente ha un canale diretto con il progettista.'},
- {id:'esito',g:'gl',label:'Esito',x:232,y:284,k:'Lavoro',d:'Finanziata o no: il risultato della domanda torna nella memoria e affina gli abbinamenti successivi.'},
-];
-const E2=[
- ['gb','lett','M62 126V176'],
- ['gb','abb','M146 126V176'],
- ['ge','abb','M194 126V176'],
- ['lett','abb','M108 196H124'],
- ['mem','abb','M232 196H216'],
- ['abb','prat','M170 216V284'],
- ['mem','esito','M278 216V284'],
- ['progt','prat','M108 304H124'],
- ['prat','esito','M216 304H232'],
-];
-const NM={};N.forEach(n=>NM[n.id]=n);const GM={};G.forEach(g=>GM[g.id]=g);
-G.forEach(g=>{const e=mk('g',{class:'grp'+(g.ai?' ai':'')});e.append(mk('rect',{x:g.x,y:g.y,width:g.w,height:g.h,rx:14}),mk('text',g.ai?{x:g.x+g.w-12,y:g.y+17,'text-anchor':'end'}:{x:g.x+12,y:g.y+17},g.label));onto.append(e)});
-const cns=[];
-E2.forEach(([a,b,d])=>{const p=mk('path',{class:'cn',d});p.dataset.a=a;p.dataset.b=b;onto.append(p);
-  const m=d.match(/M([\d.]+) ([\d.]+)([VH])([\d.]+)/);const x1=+m[1],y1=+m[2],x2=m[3]==='H'?+m[4]:x1,y2=m[3]==='V'?+m[4]:y1;
-  const d1=mk('circle',{class:'cn-dot',cx:x1,cy:y1,r:2.6}),d2=mk('circle',{class:'cn-dot',cx:x2,cy:y2,r:2.6});[d1,d2].forEach(c=>{c.dataset.a=a;c.dataset.b=b;onto.append(c)});cns.push(p,d1,d2)});
-const nodes={};
-const ONTO_DEF='<div class="k">Tocca un elemento</div><h4>Come si collega tutto</h4><p>Ogni riquadro è un oggetto che il sistema conosce. Toccane uno per vedere cosa fa e con cosa è collegato.</p>';
-info.innerHTML=ONTO_DEF;
-N.forEach(n=>{const w=n.w||NW;const g=mk('g',{class:'nd'+(n.t?' '+n.t:''),tabindex:'0',role:'button','aria-label':n.label});
-  g.append(mk('rect',{x:n.x,y:n.y,width:w,height:NH,rx:10}),mk('text',{x:n.x+w/2,y:n.y+NH/2+4.5},n.label));onto.append(g);nodes[n.id]=g;
-  const act=()=>{const was=g.classList.contains('sel');Object.values(nodes).forEach(x=>x.classList.remove('sel','dim'));cns.forEach(c=>c.classList.remove('lit'));
-    if(was){onto.classList.remove('focus');info.innerHTML=ONTO_DEF;return}
-    const keys=[n.id,n.g];const nb=new Set();
-    cns.forEach(c=>{const a=c.dataset.a,b=c.dataset.b;if(keys.includes(a)||keys.includes(b)){c.classList.add('lit');[a,b].forEach(z=>{if(!keys.includes(z))nb.add(z)})}});
-    const near=new Set([n.id]);nb.forEach(z=>{if(GM[z])N.filter(q=>q.g===z).forEach(q=>near.add(q.id));else near.add(z)});
-    Object.entries(nodes).forEach(([k,x])=>{if(!near.has(k))x.classList.add('dim')});g.classList.add('sel');onto.classList.add('focus');
-    const rel=[...nb].map(z=>GM[z]?('gruppo '+GM[z].name):NM[z].label).join(', ');
-    info.innerHTML=`<div class="k">${n.k}</div><h4>${n.label}</h4><p>${n.d}</p>${rel?`<div class="rel">Collegato a: ${rel}</div>`:''}`};
-  g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
-
-/* livelli */
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#berg').classList.add('in')}),{threshold:.25}).observe($('#berg'));
-
-/* domande */
-$$('.fg-head').forEach(b=>b.addEventListener('click',()=>{const g=b.parentElement,o=!g.classList.contains('open');$$('.fg').forEach(x=>{x.classList.remove('open');$('.fg-head',x).setAttribute('aria-expanded','false')});if(o){g.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+/* faq */
 $$('.fq-head').forEach(b=>b.addEventListener('click',()=>{const o=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
 
 /* modulo */
 const sheet=$('#sheet');
-const open=mode=>{sheet.classList.remove('sent');const c=mode==='contatto';$('#sheet-title').innerHTML=c?'Scrivici, <span>ti ricontattiamo</span>':'Richiedi la <span>prova gratuita</span>';$('#sheet-sub').textContent=c?'Lasciaci i tuoi recapiti e due righe su cosa ti serve.':'14 giorni di collaborazione gratuita. Lasciaci i tuoi recapiti: ti ricontattiamo per parlarne e fissare l’avvio.';sheet.dataset.mode=mode||'prova';document.body.classList.add('sheet-open');root.style.overflow='hidden';setTimeout(()=>$('input',sheet).focus({preventScroll:true}),450)};
+const sheetOpen=()=>document.body.classList.contains('sheet-open');
+const open=mode=>{setMenu(false);hidePromo();sheet.classList.remove('sent');const c=mode==='contatto';$('#sheet-k').textContent=c?'Contatti':'Prova gratuita';$('#sheet-title').innerHTML=c?'Scrivici, <span>ti ricontattiamo.</span>':'Richiedi la <span>prova gratuita.</span>';$('#sheet-sub').textContent=c?'Lasciaci i tuoi recapiti e due righe su cosa ti serve.':'14 giorni di collaborazione gratuita. Lasciaci i tuoi recapiti: ti ricontattiamo per parlarne e fissare l’avvio.';sheet.dataset.mode=mode||'prova';sheet.scrollTop=0;document.body.classList.add('sheet-open');root.style.overflow='hidden';setTimeout(()=>$('input',sheet).focus({preventScroll:true}),450)};
 const close=()=>{document.body.classList.remove('sheet-open');root.style.overflow=''};
-$$('[data-open-sheet]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.mode)));
+$$('[data-open-sheet]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open(b.dataset.mode)}));
 $('#sheet-close').onclick=close;$('#sheet-bg').onclick=close;
-addEventListener('keydown',e=>{if(e.key==='Escape'){close();setMenu(false)}});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f));const sub=sheet.dataset.mode==='contatto'?'Contatto da Occhio al Bando':'Richiesta prova gratuita di 14 giorni · Occhio al Bando';const body=`Nome: ${d.nome} ${d.cognome}\nEmail: ${d.email}\nOrganizzazione: ${d.org||'-'}\nChi sono: ${d.ruolo}\n\n${d.msg||''}`;$('#req-text').textContent=`A: ${CONTACT}\nOggetto: ${sub}\n\n${body}`;sheet.classList.add('sent');try{location.href=`mailto:${CONTACT}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`}catch(_){}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();setMenu(false);hidePromo()}});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f));const sub=sheet.dataset.mode==='contatto'?'Contatto da Occhio al Bando':'Richiesta prova gratuita di 14 giorni · Occhio al Bando';const body=`Nome: ${d.nome} ${d.cognome}\nEmail: ${d.email}\nOrganizzazione: ${d.org||'-'}\nChi sono: ${d.ruolo}\n\n${d.msg||''}`;$('#req-text').textContent=`A: ${CONTACT}\nOggetto: ${sub}\n\n${body}`;sheet.classList.add('sent');store.set('oab-sent','1');hidePromo();try{location.href=`mailto:${CONTACT}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`}catch(_){}});
 $('#copy-req').addEventListener('click',e=>{const t=$('#req-text').textContent;const b=e.currentTarget;const ok=()=>{b.textContent='Copiato'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok).catch(()=>{getSelection().selectAllChildren($('#req-text'))});else getSelection().selectAllChildren($('#req-text'))});
+
+/* invito alla prova: una volta per visita, dopo 2 minuti di pagina visibile (?banner=5 per provarlo in 5 secondi) */
+const promo=$('#promo');
+const deco=$('.px-deco',promo),pr=[[9,0,.5],[10,0,.28],[11,0,.42],[12,0,.2],[8,1,.22],[10,1,.38],[11,1,.18],[12,1,.34],[9,2,.16],[11,2,.26],[12,2,.14],[10,3,.12],[12,3,.2],[11,4,.1],[7,0,.14],[12,5,.08]];
+pr.forEach(([x,y,a])=>deco.append(mk('rect',{x:x*9-6,y:y*9+6,width:7,height:7,fill:'#fff','fill-opacity':a})));
+function hidePromo(){if(!promo.classList.contains('on'))return;promo.classList.remove('on');promo.setAttribute('aria-hidden','true')}
+const qs=new URLSearchParams(location.search),testDelay=+qs.get('banner');
+const DELAY=(testDelay>0&&testDelay<600?testDelay:120)*1000;
+const trialCard=$('.trial-card');
+const trialInView=()=>{const r=trialCard.getBoundingClientRect();return r.top<innerHeight*.75&&r.bottom>innerHeight*.25};
+let seen=0,last=performance.now();
+const tickPromo=()=>{const now=performance.now();if(!document.hidden)seen+=now-last;last=now;
+  if(store.get('oab-sent')||store.get('oab-promo')){clearInterval(pt);return}
+  if(seen<DELAY||sheetOpen()||document.body.classList.contains('menu-open')||trialInView())return;
+  clearInterval(pt);store.set('oab-promo','1');promo.setAttribute('aria-hidden','false');promo.classList.add('on')};
+const pt=setInterval(tickPromo,500);
+$('#promo-go').addEventListener('click',()=>open('prova'));
+$('#promo-later').addEventListener('click',hidePromo);
+burger.addEventListener('click',hidePromo);
 })();
 </script>
 <script>
@@ -879,7 +757,7 @@ function cells(){
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
     const px=ox+x*st,py=oy+y*st,mx=px+sz/2,my=py+sz/2;
     if(mx>L&&mx<R&&my>T&&my<Bt)continue;
-    const v=Math.pow(my/h,1.35);                 /* sfuma verso l'alto */
+    const v=Math.pow(Math.max(0,(my/h-.03)/.97),1.05);  /* sfuma verso l'alto, a partire da sopra la scheda */
     const edge=Math.min(x,cols-1-x)<=1?.25:0;     /* bordi laterali un po' piu pieni */
     const dens=Math.min(1,v*1.25+edge*v);
     const th=(B4[y&3][x&3]+.5)/16*.55+nz()*.45;
